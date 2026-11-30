@@ -35,6 +35,11 @@ case "$suite" in
         module=test_matmul
         expected=firmware_multiplies_matrix
         ;;
+    timing)
+        day=DAY07; label='timed matrix multiply'
+        module=test_matrix_timing
+        expected=timed_matrix_job
+        ;;
     *) printf 'Unknown test suite: %s\n' "$suite" >&2; exit 2 ;;
 esac
 trap 'rc=$?; printf "\nDOT4_%s_EXIT=%s\n" "$day" "$rc"' EXIT
@@ -72,7 +77,7 @@ else
     mkdir -p "$workspace/rtl"
     cp "$mount_dir/dot4.sv" "$workspace/rtl/dot4.sv"
 fi
-if [ "$suite" = soc ] || [ "$suite" = compare ] || [ "$suite" = matmul ]; then
+if [ "$suite" = soc ] || [ "$suite" = compare ] || [ "$suite" = matmul ] || [ "$suite" = timing ]; then
     mkdir -p "$workspace/rtl/vendor"
     cp "$mount_dir/picorv32.v" "$workspace/rtl/vendor/"
     cp "$mount_dir/dot4_pcpi.sv" "$mount_dir/dot4_soc.sv" "$workspace/rtl/"
@@ -83,8 +88,11 @@ if [ "$suite" = soc ] || [ "$suite" = compare ] || [ "$suite" = matmul ]; then
         cp "$mount_dir/test_soc.py" "$soc_dir/"
         cp "$mount_dir/test_latency.py" "$test_dir/"
         cp "$mount_dir/fw.hex" "$soc_dir/fw.hex"
-    elif [ "$suite" = matmul ]; then
+    elif [ "$suite" = matmul ] || [ "$suite" = timing ]; then
         cp "$mount_dir/test_soc.py" "$mount_dir/matrix_fixtures.json" "$test_dir/"
+        if [ "$suite" = timing ]; then
+            cp "$mount_dir/test_matmul.py" "$test_dir/"
+        fi
     else
         cp "$mount_dir/fw.hex" "$test_dir/fw.hex"
     fi
@@ -156,6 +164,15 @@ elif [ "$suite" = matmul ]; then
         run_test "$test_dir" "K${depth}_SERIAL" 0 "K${depth}_SERIAL_" 0
         run_test "$test_dir" "K${depth}_PARALLEL" 1 "K${depth}_PARALLEL_" 0
     done
+elif [ "$suite" = timing ]; then
+    cp "$mount_dir/fw-scalar.hex" "$test_dir/fw.hex"
+    export DOT4_TIMED_MODE=scalar
+    run_test "$test_dir" SCALAR 0 SCALAR_ 0
+    cp "$mount_dir/fw-dot4.hex" "$test_dir/fw.hex"
+    export DOT4_TIMED_MODE=serial_dot4
+    run_test "$test_dir" SERIAL_DOT4 0 SERIAL_DOT4_ 0
+    export DOT4_TIMED_MODE=parallel_dot4
+    run_test "$test_dir" PARALLEL_DOT4 1 PARALLEL_DOT4_ 0
 else
     run_test "$test_dir" "$section" 0 '' 1
 fi

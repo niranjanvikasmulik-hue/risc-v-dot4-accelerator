@@ -12,7 +12,9 @@ Day 5 adds a four-multiplier mode selected with PARALLEL=1. Both modes pass the 
 
 Day 6 runs a signed INT8 matrix multiply on PicoRV32. Both DOT4 modes produce all 16 INT32 outputs for K=5 with nonzero tail padding and for the K=8 fixture used by the next milestone.
 
-## Day 1–6 schedule and results
+Day 7 adds an RV32M scalar baseline using signed byte loads and PicoRV32's fast multiplier. The timing test compares one K=8 trial per mode and counts rising edges between accepted start and done writes.
+
+## Day 1–7 schedule and results
 
 | Day | Schedule PDF |
 | --- | --- |
@@ -22,6 +24,7 @@ Day 6 runs a signed INT8 matrix multiply on PicoRV32. Both DOT4 modes produce al
 | 4 | [PicoRV32 integration](docs/schedule/day-04-dec-12-picorv32-integration.pdf) |
 | 5 | [Parallel datapath](docs/schedule/day-05-dec-13-parallel-datapath.pdf) |
 | 6 | [Matrix multiply](docs/schedule/day-06-dec-14-matrix-multiply.pdf) |
+| 7 | [Scalar baseline](docs/schedule/day-07-dec-15-scalar-baseline.pdf) |
 
 The [verification archive](docs/evidence/README.md) contains the simulator logs, test reports, VCD waveforms, and built firmware from the Windows workstation.
 
@@ -47,6 +50,9 @@ The [verification archive](docs/evidence/README.md) contains the simulator logs,
 - [Day 6 matrix multiply report](docs/day-06-matrix-multiply-report.pdf)
 - [Day 6 step-by-step walkthrough](docs/day-06-step-by-step.pdf)
 - [Verified Day 6 signed matrices and instruction encodings](docs/day-06-results.txt)
+- [Day 7 scalar baseline report](docs/day-07-scalar-baseline-report.pdf)
+- [Day 7 step-by-step walkthrough](docs/day-07-step-by-step.pdf)
+- [Day 7 accepted marker edges and results](docs/day-07-results.txt)
 
 ## Run on Linux
 
@@ -110,6 +116,27 @@ for k in 5 8; do
 done
 ```
 
+Run the Day 7 timing test with the fixed K=8 fixture. Build both kernels and
+stage the same DOT4 ROM for its serial and parallel runs.
+
+```bash
+for kernel in scalar dot4; do
+  python firmware/build_fw.py --source "firmware/matmul_$kernel.S" \
+    --matrix-k 8 --output-dir "build/day07/$kernel"
+done
+for mode in scalar serial_dot4 parallel_dot4; do
+  kernel=dot4
+  parallel=0
+  case "$mode" in
+    scalar) kernel=scalar ;;
+    parallel_dot4) parallel=1 ;;
+  esac
+  cp "build/day07/$kernel/fw.hex" tests/soc/fw.hex
+  DOT4_TIMED_MODE="$mode" make -C tests/soc SIM=verilator PARALLEL="$parallel" \
+    DOT4_TRACE=0 COCOTB_TEST_MODULES=test_matrix_timing
+done
+```
+
 ## Rerun on the original Windows workstation
 
 Open a regular PowerShell terminal in this folder and run:
@@ -121,6 +148,7 @@ Open a regular PowerShell terminal in this folder and run:
 .\Run-Day04.ps1
 .\Run-Day05.ps1
 .\Run-Day06.ps1
+.\Run-Day07.ps1
 ```
 
 This uses the portable QEMU tools and Alpine guest under the original workspace's `work/` directory. The launcher stages the current source, runs the checks, saves local logs, and shuts the guest down. `-WorkspaceRoot` can point to that existing toolchain workspace if the repository is moved. To use the installed native Windows Icarus environment, run `.\Run-Day01.ps1 -Simulator Icarus`.
@@ -133,6 +161,8 @@ Day 5 assembles one firmware image in build/day05/ and runs both standalone and 
 
 Day 6 builds the K=5 and K=8 ROMs in `build/day06/` and runs each image in both modes. The four logs and XML reports in `logs/` use stems `day06-k5-serial`, `day06-k5-parallel`, `day06-k8-serial`, and `day06-k8-parallel`. The checked-in [matrix fixtures](tests/soc/matrix_fixtures.json) contain the inputs and signed golden outputs.
 
+Day 7 builds the scalar and DOT4 K=8 ROMs in `build/day07/` and runs scalar, serial DOT4, and parallel DOT4 in one guest session. The three logs and XML reports in `logs/` use stems `day07-scalar`, `day07-serial-dot4`, and `day07-parallel-dot4`. Each passing log includes the accepted marker edges, their cycle difference, the result matrix, and the counts of data reads and arithmetic writebacks.
+
 ## Files
 
 | Location | Purpose |
@@ -144,6 +174,7 @@ Day 6 builds the K=5 and K=8 ROMs in `build/day06/` and runs each image in both 
 | `rtl/vendor/` | Commit-pinned upstream PicoRV32 source and license |
 | `firmware/` and `tests/soc/` | Bare-metal smoke program, ROM builder, and CPU integration test |
 | `firmware/matmul_dot4.S` and `tests/soc/test_matmul.py` | 4-by-4 RV32 matrix kernel and transaction scoreboard |
+| `firmware/matmul_scalar.S` and `tests/soc/test_matrix_timing.py` | Scalar RV32M kernel and marker-to-marker timing test |
 | `dot4_reference.py` | Signed dot product, byte packing, and matrix reference |
 | `tools/windows/` | Scripts that stage and run the workspace-local Linux guest |
 | `docs/` | Reports, walkthroughs, verification records, and captured DOT4 traces |

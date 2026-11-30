@@ -11,6 +11,7 @@ VERILOG_SOURCES = $(PROJECT_ROOT)/rtl/vendor/picorv32.v \
 COCOTB_TOPLEVEL = dot4_soc
 COCOTB_TEST_MODULES = test_soc
 export PYTHONPATH := $(PROJECT_ROOT):$(PYTHONPATH)
+export DOT4_SOC_PARALLEL := $(PARALLEL)
 CUSTOM_SIM_DEPS += $(CURDIR)/fw.hex
 
 ifeq ($(SIM),verilator)

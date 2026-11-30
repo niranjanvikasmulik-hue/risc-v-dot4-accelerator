@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)]
     [string] $WorkspaceRoot,
     [Parameter(Mandatory)]
-    [ValidateSet('smoke', 'dot4', 'regression', 'soc', 'compare', 'matmul')]
+    [ValidateSet('smoke', 'dot4', 'regression', 'soc', 'compare', 'matmul', 'timing')]
     [string] $Suite
 )
 
@@ -14,7 +14,7 @@ $workspace = (Resolve-Path -LiteralPath $WorkspaceRoot).Path
 $tools = Join-Path $workspace 'work\dot4-toolchain'
 $day = @{
     smoke = 'day01'; dot4 = 'day02'; regression = 'day03'; soc = 'day04'; compare = 'day05'
-    matmul = 'day06'
+    matmul = 'day06'; timing = 'day07'
 }[$Suite]
 $build = Join-Path $workspace "work\dot4-$day-build"
 $logs = Join-Path $Project 'logs'
@@ -65,7 +65,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "Could not create the guest disk ($LASTEXITCODE)" }
     }
 
-    if ($Suite -in @('soc', 'compare', 'matmul')) {
+    if ($Suite -in @('soc', 'compare', 'matmul', 'timing')) {
         $prefix = Join-Path $tools 'riscv-host\ucrt64\bin\riscv64-unknown-elf-'
         $builder = Join-Path $Project 'firmware\build_fw.py'
         $firmware = Join-Path $Project "build\$day"
@@ -75,6 +75,13 @@ try {
                 $caseFirmware = Join-Path $firmware "k$matrixK"
                 & $python $builder --tool-prefix $prefix --source $source --matrix-k $matrixK --output-dir $caseFirmware
                 if ($LASTEXITCODE -ne 0) { throw "Firmware build for K=$matrixK failed ($LASTEXITCODE)" }
+            }
+        } elseif ($Suite -eq 'timing') {
+            foreach ($kernel in @('scalar', 'dot4')) {
+                $source = Join-Path $Project "firmware\matmul_$kernel.S"
+                $caseFirmware = Join-Path $firmware $kernel
+                & $python $builder --tool-prefix $prefix --source $source --matrix-k 8 --output-dir $caseFirmware
+                if ($LASTEXITCODE -ne 0) { throw "K=8 firmware build for $kernel failed ($LASTEXITCODE)" }
             }
         } else {
             & $python $builder --tool-prefix $prefix --output-dir $firmware
@@ -142,6 +149,14 @@ try {
             }
         }
         $matrixFiles
+    } elseif ($Suite -eq 'timing') {
+        $timingFiles = [ordered]@{ VERSIONS = 'day07-linux-tool-versions.txt' }
+        foreach ($mode in @('scalar', 'serial-dot4', 'parallel-dot4')) {
+            $key = $mode.ToUpperInvariant().Replace('-', '_')
+            $timingFiles[$key] = "day07-$mode.log"
+            $timingFiles["$($key)_RESULTS"] = "day07-$mode.xml"
+        }
+        $timingFiles
     } else {
         $comparisonFiles = [ordered]@{ VERSIONS = 'day05-linux-tool-versions.txt' }
         foreach ($kind in @('unit', 'soc')) {

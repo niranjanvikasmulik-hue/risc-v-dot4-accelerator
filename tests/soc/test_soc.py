@@ -33,9 +33,10 @@ class Pcpi(NamedTuple):
     ready: bool
     wr: bool
     rd: int
+    fast_mul_rd: int | None = None
 
 
-async def cycle(dut, *, resetn=True):
+async def cycle(dut, *, resetn=True, sample_fast_mul=False):
     await Timer(5, unit="ns")
     dut.clk.value = 0
     dut.resetn.value = int(resetn)
@@ -51,11 +52,15 @@ async def cycle(dut, *, resetn=True):
             memory = Memory(int(dut.mem_addr.value), strobe, int(data),
                             bool(dut.mem_instr.value))
         if dut.pcpi_valid.value:
+            fast_mul_rd = None
+            if sample_fast_mul and dut.cpu.pcpi_mul_ready.value:
+                assert dut.cpu.pcpi_mul_wr.value
+                fast_mul_rd = int(dut.cpu.pcpi_mul_rd.value)
             pcpi = Pcpi(
                 int(dut.pcpi_insn.value), int(dut.pcpi_rs1.value),
                 int(dut.pcpi_rs2.value), bool(dut.pcpi_wait.value),
                 bool(dut.pcpi_ready.value), bool(dut.pcpi_wr.value),
-                int(dut.pcpi_rd.value),
+                int(dut.pcpi_rd.value), fast_mul_rd,
             )
         markers = bool(dut.marker_start.value), bool(dut.marker_stop.value)
 

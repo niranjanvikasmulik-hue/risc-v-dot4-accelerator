@@ -1,0 +1,49 @@
+RISC-V DOT4 accelerator
+Day 7 scalar baseline and full-job timing
+
+Windows entry point    .\Run-Day07.ps1
+Guest exit             DOT4_DAY07_EXIT=0
+Simulation             Verilator 5.042, cocotb 2.0.1, Alpine Linux 3.23.4
+Workload               A 4 by 8, B 8 by 4, signed INT8 inputs and INT32 C
+Fixture                tests/soc/matrix_fixtures.json entry 8
+
+The test preloads the same packed A rows and B columns before reset release.
+PicoRV32 uses ENABLE_FAST_MUL=1 and the same aligned RAM interface in all modes.
+C begins at 0x10000200 and ends at 0x1000023c.
+
+Start is the accepted full-word store at 0x10000400.
+Done is the accepted full-word store at 0x10000404.
+Cycle 1 is the first rising edge after reset release.
+Job cycles = done cycle minus start cycle. Setup and the post-done check are outside this interval.
+
+Mode                 Start   1st read   Last store   Done   Job cycles
+Scalar RV32M            20         43         3401   3427         3407
+Serial DOT4             20         43         1673   1699         1679
+Parallel DOT4           20         43         1609   1635         1615
+
+Mode                 Data reads    Fast mul WB       DOT4 WB       C stores
+Scalar RV32M                256             128                 0          16
+Serial DOT4                  64               0                32          16
+Parallel DOT4                64               0                32          16
+
+All three runs matched the 16-word signed Python reference, had exactly two
+accepted marker stores, and ended with trap=0.
+
+Signed C in row order
+     326 -1032  1207   448
+     202    -4  -107   -85
+     131  -105   -10   -24
+     -32  -113   130   110
+
+ROM verification
+  Scalar  41 program words, with lb offsets 0 to 3 and RV32M mul.
+          mul encoding 0x03ee8fb3 at PC 0x34, 0x44, 0x54, and 0x64.
+  DOT4    29 program words. The same image runs both DOT4 modes.
+          Its raw binary matches the verified Day 6 K=8 image.
+
+fw.bin SHA-256
+  scalar  3b614b116abd9db27b9517f389b6e4d6207d722b78defec76af2f419e69c1112
+  dot4    dee6592c0e90a0e88c4cd4489b5800449406a89ff104eb9d45753e6a96804f7f
+
+Three logs, three XML reports, both firmware builds, and tool versions
+are under docs/evidence/day07/.
