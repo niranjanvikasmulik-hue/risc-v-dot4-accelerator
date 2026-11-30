@@ -1,0 +1,4 @@
+mask=0xf result=65536 serial_first_valid=6 parallel_first_valid=4
+mask=0x1 result=7620 serial_first_valid=6 parallel_first_valid=4
+PASS registered timing-top smoke test
+tests/timing/test_timing.sv:76: $finish called at 330000 (1ps)

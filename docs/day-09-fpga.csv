@@ -1,0 +1,3 @@
+mode,PARALLEL,LUT4,TRELLIS_FF,MULT18X18D,CCU2C,routed_TRELLIS_COMB,routed_TRELLIS_FF,routed_MULT18X18D,routed_TRELLIS_IO,target_mhz,fmax_mhz,period_ns,slack_ns,timing,path_start,path_end
+serial,0,122,200,1,9,146,200,1,106,50,77.298,12.937,7.063,PASS,core.serial_datapath.lane_base_TRELLIS_FF_Q.Q,core.rsp_result_TRELLIS_FF_Q_17.M
+parallel,1,157,245,4,9,181,245,4,106,50,134.246,7.449,12.551,PASS,core.parallel_datapath.products_by_lane[0].lane_a_TRELLIS_FF_Q_4.Q,core.parallel_datapath.products[0]_TRELLIS_FF_Q.DI

@@ -1,0 +1,56 @@
+RISC-V DOT4 accelerator
+Day 9 ECP5 synthesis and routed timing
+
+Top                dot4_timing (registered standalone unit)
+Device             LFE5U-25F-6CABGA256
+Constraint         50 MHz / 20.000 ns
+Placement seed     42 in both runs
+I/O placement      Automatically assigned pins
+Tools              Yosys 0.71 (b4c586fd3), nextpnr 0.11.1
+Run command        .\Run-Day09.ps1
+
+Measured item                        Serial    Parallel
+PARALLEL                                  0           1
+Mapped LUT4                             122         157
+Mapped TRELLIS_FF                       200         245
+Mapped MULT18X18D                         1           4
+Mapped CCU2C                              9           9
+Routed TRELLIS_COMB                     146         181
+Routed TRELLIS_IO                       106         106
+Fmax (MHz)                           77.298     134.246
+Critical path (ns)                   12.937       7.449
+Margin to 20 ns (ns)                  7.063      12.551
+Timing at 50 MHz                       PASS        PASS
+
+Clock domain        posedge $glbnet$clk$TRELLIS_IO_IN
+
+Critical-path segment (ns)           Serial    Parallel
+clk-to-q                              0.525       0.525
+logic                                 6.236       4.163
+routing                               6.176       2.761
+setup                                 0.000       0.000
+
+Serial path begins at the lane selection register, crosses lane-selection
+logic, one multiplier and carry-chain accumulation, and ends at the core
+result register. The parallel critical path goes from a captured lane
+operand through the lane multiplier and mask logic to its product register.
+
+Critical path endpoints
+  Serial launch      core.serial_datapath.lane_base_TRELLIS_FF_Q.Q
+  Serial capture     core.rsp_result_TRELLIS_FF_Q_17.M
+  Parallel launch    core.parallel_datapath.products_by_lane[0].lane_a_TRELLIS_FF_Q_4.Q
+  Parallel capture   core.parallel_datapath.products[0]_TRELLIS_FF_Q.DI
+
+Verification
+  Both timing.json and routed.config files reproduced byte for byte.
+  Mapped cell counts agree with the complete Yosys stat logs. Both nextpnr
+  logs show normal completion and both routed same-clock paths pass 50 MHz.
+  The Icarus wrapper smoke test checked full-mask 65536 and one-lane 7620.
+  It checks held results and first sampled valid at 6 serial or 4 parallel
+  clocks after the input sampling edge.
+
+The FPGA results describe the standalone registered unit and its routed
+clock. The Day 8 firmware cycle counts describe complete simulated matrix jobs.
+
+FPGA CSV           docs/day-09-fpga.csv
+Run evidence       docs/evidence/day09/

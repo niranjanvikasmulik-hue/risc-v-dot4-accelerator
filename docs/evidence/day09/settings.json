@@ -1,0 +1,72 @@
+{
+  "top": "dot4_timing",
+  "device": "LFE5U-25F-6CABGA256",
+  "target_mhz": 50,
+  "placer_seed": 42,
+  "pins": "automatically assigned, no LPF",
+  "source_format": "UTF-8 with LF line endings",
+  "sources_sha256": {
+    "rtl/dot4.sv": "88ce6b8ee39473698fd748da833d62543875b726aca479a8b7d91e987239e8a9",
+    "rtl/dot4_timing.sv": "d63e48a6b3fcdbd8010a1eb69295581b78cf3bcba5ec0bd41f90b053036b1e3f"
+  },
+  "commands": {
+    "serial": {
+      "yosys": [
+        "yowasp-yosys.exe",
+        "-l",
+        "yosys.log",
+        "-p",
+        "read_verilog -sv dot4.sv dot4_timing.sv; chparam -set PARALLEL 0 dot4_timing; synth_ecp5 -top dot4_timing -json unit.json; stat"
+      ],
+      "nextpnr": [
+        "yowasp-nextpnr-ecp5.exe",
+        "--25k",
+        "--package",
+        "CABGA256",
+        "--speed",
+        "6",
+        "--freq",
+        "50",
+        "--seed",
+        "42",
+        "--lpf-allow-unconstrained",
+        "--timing-allow-fail",
+        "--json",
+        "unit.json",
+        "--report",
+        "timing.json",
+        "--textcfg",
+        "routed.config"
+      ]
+    },
+    "parallel": {
+      "yosys": [
+        "yowasp-yosys.exe",
+        "-l",
+        "yosys.log",
+        "-p",
+        "read_verilog -sv dot4.sv dot4_timing.sv; chparam -set PARALLEL 1 dot4_timing; synth_ecp5 -top dot4_timing -json unit.json; stat"
+      ],
+      "nextpnr": [
+        "yowasp-nextpnr-ecp5.exe",
+        "--25k",
+        "--package",
+        "CABGA256",
+        "--speed",
+        "6",
+        "--freq",
+        "50",
+        "--seed",
+        "42",
+        "--lpf-allow-unconstrained",
+        "--timing-allow-fail",
+        "--json",
+        "unit.json",
+        "--report",
+        "timing.json",
+        "--textcfg",
+        "routed.config"
+      ]
+    }
+  }
+}

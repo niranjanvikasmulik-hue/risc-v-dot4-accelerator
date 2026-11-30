@@ -1,0 +1,1558 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv dot4.sv dot4_timing.sv; chparam -set PARALLEL 1 dot4_timing; synth_ecp5 -top dot4_timing -json unit.json; stat' --
+
+1. Executing Verilog-2005 frontend: dot4.sv
+Parsing SystemVerilog input from `dot4.sv' to AST representation.
+Generating RTLIL representation for module `\dot4'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: dot4_timing.sv
+Parsing SystemVerilog input from `dot4_timing.sv' to AST representation.
+Generating RTLIL representation for module `\dot4_timing'.
+Successfully finished Verilog frontend.
+Parameter \PARALLEL = 1
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\dot4_timing'.
+Parameter \PARALLEL = 1
+Generating RTLIL representation for module `$paramod\dot4_timing\PARALLEL=s32'00000000000000000000000000000001'.
+
+4. Executing SYNTH_LATTICE pass.
+
+4.1. Executing Verilog-2005 frontend: /share/lattice/cells_sim_ecp5.v
+Parsing Verilog input from `/share/lattice/cells_sim_ecp5.v' to AST representation.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\$__ABC9_LUT5'.
+Generating RTLIL representation for module `\$__ABC9_LUT6'.
+Generating RTLIL representation for module `\$__ABC9_LUT7'.
+Generating RTLIL representation for module `\L6MUX21'.
+Generating RTLIL representation for module `\TRELLIS_RAM16X2'.
+Generating RTLIL representation for module `\PFUMX'.
+Generating RTLIL representation for module `\TRELLIS_DPR16X4'.
+Generating RTLIL representation for module `\DPR16X4C'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\TRELLIS_FF'.
+Generating RTLIL representation for module `\TRELLIS_IO'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\TRELLIS_COMB'.
+Generating RTLIL representation for module `\VLO'.
+Generating RTLIL representation for module `\VHI'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Generating RTLIL representation for module `\CCU2C'.
+Generating RTLIL representation for module `\DP16KD'.
+Successfully finished Verilog frontend.
+
+4.2. Executing Verilog-2005 frontend: /share/lattice/cells_bb_ecp5.v
+Parsing Verilog input from `/share/lattice/cells_bb_ecp5.v' to AST representation.
+Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\PUR'.
+Generating RTLIL representation for module `\SGSR'.
+Generating RTLIL representation for module `\PDPW16KD'.
+Generating RTLIL representation for module `\MULT18X18D'.
+Generating RTLIL representation for module `\ALU54B'.
+Generating RTLIL representation for module `\CLKDIVF'.
+Generating RTLIL representation for module `\PCSCLKDIV'.
+Generating RTLIL representation for module `\DCSC'.
+Generating RTLIL representation for module `\DCCA'.
+Generating RTLIL representation for module `\ECLKSYNCB'.
+Generating RTLIL representation for module `\ECLKBRIDGECS'.
+Generating RTLIL representation for module `\DELAYF'.
+Generating RTLIL representation for module `\DELAYG'.
+Generating RTLIL representation for module `\USRMCLK'.
+Generating RTLIL representation for module `\DQSBUFM'.
+Generating RTLIL representation for module `\DDRDLLA'.
+Generating RTLIL representation for module `\DLLDELD'.
+Generating RTLIL representation for module `\IDDRX1F'.
+Generating RTLIL representation for module `\IDDRX2F'.
+Generating RTLIL representation for module `\IDDR71B'.
+Generating RTLIL representation for module `\IDDRX2DQA'.
+Generating RTLIL representation for module `\ODDRX1F'.
+Generating RTLIL representation for module `\ODDRX2F'.
+Generating RTLIL representation for module `\ODDR71B'.
+Generating RTLIL representation for module `\OSHX2A'.
+Generating RTLIL representation for module `\TSHX2DQA'.
+Generating RTLIL representation for module `\TSHX2DQSA'.
+Generating RTLIL representation for module `\ODDRX2DQA'.
+Generating RTLIL representation for module `\ODDRX2DQSB'.
+Generating RTLIL representation for module `\EHXPLLL'.
+Generating RTLIL representation for module `\DTR'.
+Generating RTLIL representation for module `\OSCG'.
+Generating RTLIL representation for module `\EXTREFB'.
+Generating RTLIL representation for module `\JTAGG'.
+Generating RTLIL representation for module `\DCUA'.
+Successfully finished Verilog frontend.
+
+4.3. Executing HIERARCHY pass (managing design hierarchy).
+
+4.3.1. Analyzing design hierarchy..
+Top module:  \dot4_timing
+Used module:     \dot4
+Parameter \PARALLEL = 1'1
+
+4.3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\dot4'.
+Parameter \PARALLEL = 1'1
+Generating RTLIL representation for module `$paramod\dot4\PARALLEL=1'1'.
+Warning: Replacing memory \parallel_datapath.products with list of registers. See dot4.sv:41
+
+4.3.3. Analyzing design hierarchy..
+Top module:  \dot4_timing
+Used module:     $paramod\dot4\PARALLEL=1'1
+
+4.3.4. Analyzing design hierarchy..
+Top module:  \dot4_timing
+Used module:     $paramod\dot4\PARALLEL=1'1
+Removing unused module `\dot4'.
+Removed 1 unused modules.
+
+4.4. Executing PROC pass (convert processes to netlists).
+
+4.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $dot4.sv:39$proc$273 in module $paramod\dot4\PARALLEL=1'1.
+Marked 1 switch rules as full_case in process $dot4.sv:39$proc$269 in module $paramod\dot4\PARALLEL=1'1.
+Marked 1 switch rules as full_case in process $dot4.sv:39$proc$265 in module $paramod\dot4\PARALLEL=1'1.
+Marked 1 switch rules as full_case in process $dot4.sv:39$proc$261 in module $paramod\dot4\PARALLEL=1'1.
+Removed 1 dead cases from process $dot4.sv:82$proc$260 in module $paramod\dot4\PARALLEL=1'1.
+Marked 2 switch rules as full_case in process $dot4.sv:82$proc$260 in module $paramod\dot4\PARALLEL=1'1.
+Removed a total of 1 dead cases.
+
+4.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 9 assignments to connections.
+
+4.4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~14 debug messages>
+
+4.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\dot4_timing.$dot4_timing.sv:24$proc$26'.
+Creating decoders for process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$273'.
+     1/1: $0\parallel_datapath.products[3][15:0]
+Creating decoders for process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$269'.
+     1/1: $0\parallel_datapath.products[2][15:0]
+Creating decoders for process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$265'.
+     1/1: $0\parallel_datapath.products[1][15:0]
+Creating decoders for process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$261'.
+     1/1: $0\parallel_datapath.products[0][15:0]
+Creating decoders for process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:82$proc$260'.
+     1/5: $0\mask_q[3:0]
+     2/5: $0\b_q[31:0]
+     3/5: $0\a_q[31:0]
+     4/5: $0\state[1:0]
+     5/5: $0\rsp_result[31:0]
+
+4.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\dot4_timing.\req_ready' using process `\dot4_timing.$dot4_timing.sv:24$proc$26'.
+  created $dff cell `$procdff$349' with positive edge clock.
+Creating register for signal `\dot4_timing.\rsp_valid' using process `\dot4_timing.$dot4_timing.sv:24$proc$26'.
+  created $dff cell `$procdff$350' with positive edge clock.
+Creating register for signal `\dot4_timing.\rsp_result' using process `\dot4_timing.$dot4_timing.sv:24$proc$26'.
+  created $dff cell `$procdff$351' with positive edge clock.
+Creating register for signal `\dot4_timing.\reset_q' using process `\dot4_timing.$dot4_timing.sv:24$proc$26'.
+  created $dff cell `$procdff$352' with positive edge clock.
+Creating register for signal `\dot4_timing.\req_valid_q' using process `\dot4_timing.$dot4_timing.sv:24$proc$26'.
+  created $dff cell `$procdff$353' with positive edge clock.
+Creating register for signal `\dot4_timing.\rsp_ready_q' using process `\dot4_timing.$dot4_timing.sv:24$proc$26'.
+  created $dff cell `$procdff$354' with positive edge clock.
+Creating register for signal `\dot4_timing.\req_a_q' using process `\dot4_timing.$dot4_timing.sv:24$proc$26'.
+  created $dff cell `$procdff$355' with positive edge clock.
+Creating register for signal `\dot4_timing.\req_b_q' using process `\dot4_timing.$dot4_timing.sv:24$proc$26'.
+  created $dff cell `$procdff$356' with positive edge clock.
+Creating register for signal `\dot4_timing.\req_mask_q' using process `\dot4_timing.$dot4_timing.sv:24$proc$26'.
+  created $dff cell `$procdff$357' with positive edge clock.
+Creating register for signal `$paramod\dot4\PARALLEL=1'1.\parallel_datapath.products[3]' using process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$273'.
+  created $dff cell `$procdff$358' with positive edge clock.
+Creating register for signal `$paramod\dot4\PARALLEL=1'1.\parallel_datapath.products[2]' using process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$269'.
+  created $dff cell `$procdff$359' with positive edge clock.
+Creating register for signal `$paramod\dot4\PARALLEL=1'1.\parallel_datapath.products[1]' using process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$265'.
+  created $dff cell `$procdff$360' with positive edge clock.
+Creating register for signal `$paramod\dot4\PARALLEL=1'1.\parallel_datapath.products[0]' using process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$261'.
+  created $dff cell `$procdff$361' with positive edge clock.
+Creating register for signal `$paramod\dot4\PARALLEL=1'1.\rsp_result' using process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:82$proc$260'.
+  created $dff cell `$procdff$362' with positive edge clock.
+Creating register for signal `$paramod\dot4\PARALLEL=1'1.\state' using process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:82$proc$260'.
+  created $dff cell `$procdff$363' with positive edge clock.
+Creating register for signal `$paramod\dot4\PARALLEL=1'1.\a_q' using process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:82$proc$260'.
+  created $dff cell `$procdff$364' with positive edge clock.
+Creating register for signal `$paramod\dot4\PARALLEL=1'1.\b_q' using process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:82$proc$260'.
+  created $dff cell `$procdff$365' with positive edge clock.
+Creating register for signal `$paramod\dot4\PARALLEL=1'1.\mask_q' using process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:82$proc$260'.
+  created $dff cell `$procdff$366' with positive edge clock.
+
+4.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `dot4_timing.$dot4_timing.sv:24$proc$26'.
+Found and cleaned up 2 empty switches in `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$273'.
+Removing empty process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$273'.
+Found and cleaned up 2 empty switches in `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$269'.
+Removing empty process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$269'.
+Found and cleaned up 2 empty switches in `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$265'.
+Removing empty process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$265'.
+Found and cleaned up 2 empty switches in `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$261'.
+Removing empty process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:39$proc$261'.
+Found and cleaned up 6 empty switches in `$paramod\dot4\PARALLEL=1'1.$dot4.sv:82$proc$260'.
+Removing empty process `$paramod\dot4\PARALLEL=1'1.$dot4.sv:82$proc$260'.
+Cleaned up 14 empty switches.
+
+4.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+Optimizing module $paramod\dot4\PARALLEL=1'1.
+<suppressed ~9 debug messages>
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module dot4_timing...
+Checking module $paramod\dot4\PARALLEL=1'1...
+Found and reported 0 problems.
+
+4.6. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\dot4\PARALLEL=1'1.
+<suppressed ~1 debug messages>
+
+4.7. Executing TRIBUF pass.
+
+4.8. Executing DEMINOUT pass (demote inout ports to input or output).
+
+4.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.10. Executing CHECK pass (checking for obvious problems).
+Checking module dot4_timing...
+Found and reported 0 problems.
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+Removed 1 unused cells and 50 unused wires.
+<suppressed ~2 debug messages>
+
+4.12. Executing OPT pass (performing simple optimizations).
+
+4.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 68 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Computing hashes of 58 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+<suppressed ~30 debug messages>
+Removed a total of 10 cells.
+
+4.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot4_timing..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+4.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot4_timing.
+Performed a total of 0 changes.
+
+4.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 58 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+4.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot4_timing..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+4.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot4_timing.
+Performed a total of 0 changes.
+
+4.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 58 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+
+4.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.12.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.13. Executing FSM pass (extract and optimize FSM).
+
+4.13.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register dot4_timing.core.state.
+
+4.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\core.state' from module `\dot4_timing'.
+  found $dff cell for state register: $flatten\core.$procdff$363
+  root of input selection tree: $flatten\core.$0\state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \reset_q
+  found ctrl input: \core_rsp_valid
+  found ctrl input: \core.publish
+  found ctrl input: $flatten\core.$dot4.sv:42$eq$262_Y
+  found ctrl input: \core.req_ready
+  found ctrl input: \rsp_ready_q
+  found state code: 2'00
+  found state code: 2'10
+  found state code: 2'11
+  found ctrl input: \core.capture
+  found state code: 2'01
+  found ctrl output: $flatten\core.$dot4.sv:42$eq$262_Y
+  found ctrl output: \core.publish
+  found ctrl output: \core_rsp_valid
+  found ctrl output: \core.req_ready
+  ctrl inputs: { \core.capture \rsp_ready_q \reset_q }
+  ctrl outputs: { \core.req_ready \core.publish $flatten\core.$0\state[1:0] $flatten\core.$dot4.sv:42$eq$262_Y \core_rsp_valid }
+  transition:       2'00 3'0-0 ->       2'00 6'100000
+  transition:       2'00 3'1-0 ->       2'01 6'100100
+  transition:       2'00 3'--1 ->       2'00 6'100000
+  transition:       2'10 3'-00 ->       2'10 6'001001
+  transition:       2'10 3'-10 ->       2'00 6'000001
+  transition:       2'10 3'--1 ->       2'00 6'000001
+  transition:       2'01 3'--0 ->       2'11 6'001110
+  transition:       2'01 3'--1 ->       2'00 6'000010
+  transition:       2'11 3'--0 ->       2'10 6'011000
+  transition:       2'11 3'--1 ->       2'00 6'010000
+
+4.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\core.state$368' from module `\dot4_timing'.
+
+4.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+Removed 9 unused cells and 9 unused wires.
+<suppressed ~10 debug messages>
+
+4.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\core.state$368' from module `\dot4_timing'.
+  Removing unused output signal $flatten\core.$0\state[1:0] [0].
+  Removing unused output signal $flatten\core.$0\state[1:0] [1].
+
+4.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\core.state$368' from module `\dot4_timing' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+
+4.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\core.state$368' from module `dot4_timing':
+-------------------------------------
+
+  Information on FSM $fsm$\core.state$368 (\core.state):
+
+  Number of input signals:    3
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \reset_q
+    1: \rsp_ready_q
+    2: \core.capture
+
+  Output signals:
+    0: \core_rsp_valid
+    1: $flatten\core.$dot4.sv:42$eq$262_Y
+    2: \core.publish
+    3: \core.req_ready
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 3'0-0   ->     0 4'1000
+      1:     0 3'--1   ->     0 4'1000
+      2:     0 3'1-0   ->     2 4'1000
+      3:     1 3'-10   ->     0 4'0001
+      4:     1 3'--1   ->     0 4'0001
+      5:     1 3'-00   ->     1 4'0001
+      6:     2 3'--1   ->     0 4'0010
+      7:     2 3'--0   ->     3 4'0010
+      8:     3 3'--1   ->     0 4'0100
+      9:     3 3'--0   ->     1 4'0100
+
+-------------------------------------
+
+4.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\core.state$368' from module `\dot4_timing'.
+
+4.14. Executing OPT pass (performing simple optimizations).
+
+4.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+<suppressed ~5 debug messages>
+
+4.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 64 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Computing hashes of 63 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot4_timing..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~31 debug messages>
+
+4.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot4_timing.
+Performed a total of 0 changes.
+
+4.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 63 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\core.$procdff$362 ($dff) from module dot4_timing (D = $flatten\core.$procmux$344_Y, Q = \core.rsp_result, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$406 ($sdff) from module dot4_timing (D = { \core.result_sum [17] \core.result_sum [17] \core.result_sum [17] \core.result_sum [17] \core.result_sum [17] \core.result_sum [17] \core.result_sum [17] \core.result_sum [17] \core.result_sum [17] \core.result_sum [17] \core.result_sum [17] \core.result_sum [17] \core.result_sum [17] \core.result_sum [17] \core.result_sum }, Q = \core.rsp_result).
+Adding SRST signal on $flatten\core.$procdff$361 ($dff) from module dot4_timing (D = $flatten\core.$procmux$295_Y, Q = \core.parallel_datapath.products[0], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$408 ($sdff) from module dot4_timing (D = $flatten\core.$dot4.sv:43$ternary$264_Y, Q = \core.parallel_datapath.products[0]).
+Adding SRST signal on $flatten\core.$procdff$360 ($dff) from module dot4_timing (D = $flatten\core.$procmux$290_Y, Q = \core.parallel_datapath.products[1], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$410 ($sdff) from module dot4_timing (D = $flatten\core.$dot4.sv:43$ternary$268_Y, Q = \core.parallel_datapath.products[1]).
+Adding SRST signal on $flatten\core.$procdff$359 ($dff) from module dot4_timing (D = $flatten\core.$procmux$285_Y, Q = \core.parallel_datapath.products[2], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$412 ($sdff) from module dot4_timing (D = $flatten\core.$dot4.sv:43$ternary$272_Y, Q = \core.parallel_datapath.products[2]).
+Adding SRST signal on $flatten\core.$procdff$358 ($dff) from module dot4_timing (D = $flatten\core.$procmux$280_Y, Q = \core.parallel_datapath.products[3], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$414 ($sdff) from module dot4_timing (D = $flatten\core.$dot4.sv:43$ternary$276_Y, Q = \core.parallel_datapath.products[3]).
+Adding SRST signal on $flatten\core.$procdff$364 ($dff) from module dot4_timing (D = $flatten\core.$procmux$325_Y, Q = \core.a_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$416 ($sdff) from module dot4_timing (D = \req_a_q, Q = \core.a_q).
+Adding SRST signal on $flatten\core.$procdff$365 ($dff) from module dot4_timing (D = $flatten\core.$procmux$315_Y, Q = \core.b_q, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$420 ($sdff) from module dot4_timing (D = \req_b_q, Q = \core.b_q).
+Adding SRST signal on $flatten\core.$procdff$366 ($dff) from module dot4_timing (D = $flatten\core.$procmux$305_Y, Q = \core.mask_q, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$424 ($sdff) from module dot4_timing (D = \req_mask_q, Q = \core.mask_q).
+
+4.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+Removed 19 unused cells and 25 unused wires.
+<suppressed ~20 debug messages>
+
+4.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot4_timing..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot4_timing.
+Performed a total of 0 changes.
+
+4.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 47 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Computing hashes of 45 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+4.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.14.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot4_timing..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot4_timing.
+Performed a total of 0 changes.
+
+4.14.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 45 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.14.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+
+4.14.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.14.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.15. Executing WREDUCE pass (reducing word size of cells).
+Converting cell dot4_timing.$flatten\core.$dot4.sv:52$add$279 ($add) from unsigned to signed.
+Removed top 1 bits (of 18) from port A of cell dot4_timing.$flatten\core.$dot4.sv:52$add$279 ($add).
+Removed top 1 bits (of 18) from port B of cell dot4_timing.$flatten\core.$dot4.sv:52$add$279 ($add).
+Converting cell dot4_timing.$flatten\core.$dot4.sv:50$add$278 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell dot4_timing.$flatten\core.$dot4.sv:50$add$278 ($add).
+Removed top 1 bits (of 17) from port B of cell dot4_timing.$flatten\core.$dot4.sv:50$add$278 ($add).
+Converting cell dot4_timing.$flatten\core.$dot4.sv:48$add$277 ($add) from unsigned to signed.
+Removed top 1 bits (of 17) from port A of cell dot4_timing.$flatten\core.$dot4.sv:48$add$277 ($add).
+Removed top 1 bits (of 17) from port B of cell dot4_timing.$flatten\core.$dot4.sv:48$add$277 ($add).
+Removed top 14 bits (of 32) from FF cell dot4_timing.$auto$ff.cc:337:slice$407 ($sdffe).
+Removed top 14 bits (of 32) from FF cell dot4_timing.$procdff$351 ($dff).
+
+4.16. Executing PEEPOPT pass (run peephole optimizers).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+
+4.18. Executing SHARE pass (SAT-based resource sharing).
+Found 4 cells in module dot4_timing that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\core.$dot4.sv:43$mul$263 ($mul):
+    Found 1 activation_patterns using ctrl signal \core.mask_q [0].
+    Found 3 candidates: $flatten\core.$dot4.sv:43$mul$271 $flatten\core.$dot4.sv:43$mul$267 $flatten\core.$dot4.sv:43$mul$275
+    Analyzing resource sharing with $flatten\core.$dot4.sv:43$mul$271 ($mul):
+      Found 1 activation_patterns using ctrl signal \core.mask_q [2].
+      Activation pattern for cell $flatten\core.$dot4.sv:43$mul$263: \core.mask_q [0] = 1'1
+      Activation pattern for cell $flatten\core.$dot4.sv:43$mul$271: \core.mask_q [2] = 1'1
+      Size of SAT problem: 0 cells, 12 variables, 27 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \core.mask_q [2] \core.mask_q [0] } = 2'11
+    Analyzing resource sharing with $flatten\core.$dot4.sv:43$mul$267 ($mul):
+      Found 1 activation_patterns using ctrl signal \core.mask_q [1].
+      Activation pattern for cell $flatten\core.$dot4.sv:43$mul$263: \core.mask_q [0] = 1'1
+      Activation pattern for cell $flatten\core.$dot4.sv:43$mul$267: \core.mask_q [1] = 1'1
+      Size of SAT problem: 0 cells, 12 variables, 27 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: \core.mask_q [1:0] = 2'11
+    Analyzing resource sharing with $flatten\core.$dot4.sv:43$mul$275 ($mul):
+      Found 1 activation_patterns using ctrl signal \core.mask_q [3].
+      Activation pattern for cell $flatten\core.$dot4.sv:43$mul$263: \core.mask_q [0] = 1'1
+      Activation pattern for cell $flatten\core.$dot4.sv:43$mul$275: \core.mask_q [3] = 1'1
+      Size of SAT problem: 0 cells, 12 variables, 27 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \core.mask_q [3] \core.mask_q [0] } = 2'11
+  Analyzing resource sharing options for $flatten\core.$dot4.sv:43$mul$271 ($mul):
+    Found 1 activation_patterns using ctrl signal \core.mask_q [2].
+    Found 2 candidates: $flatten\core.$dot4.sv:43$mul$267 $flatten\core.$dot4.sv:43$mul$275
+    Analyzing resource sharing with $flatten\core.$dot4.sv:43$mul$267 ($mul):
+      Found 1 activation_patterns using ctrl signal \core.mask_q [1].
+      Activation pattern for cell $flatten\core.$dot4.sv:43$mul$271: \core.mask_q [2] = 1'1
+      Activation pattern for cell $flatten\core.$dot4.sv:43$mul$267: \core.mask_q [1] = 1'1
+      Size of SAT problem: 0 cells, 12 variables, 27 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: \core.mask_q [2:1] = 2'11
+    Analyzing resource sharing with $flatten\core.$dot4.sv:43$mul$275 ($mul):
+      Found 1 activation_patterns using ctrl signal \core.mask_q [3].
+      Activation pattern for cell $flatten\core.$dot4.sv:43$mul$271: \core.mask_q [2] = 1'1
+      Activation pattern for cell $flatten\core.$dot4.sv:43$mul$275: \core.mask_q [3] = 1'1
+      Size of SAT problem: 0 cells, 12 variables, 27 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: \core.mask_q [3:2] = 2'11
+  Analyzing resource sharing options for $flatten\core.$dot4.sv:43$mul$267 ($mul):
+    Found 1 activation_patterns using ctrl signal \core.mask_q [1].
+    Found 1 candidates: $flatten\core.$dot4.sv:43$mul$275
+    Analyzing resource sharing with $flatten\core.$dot4.sv:43$mul$275 ($mul):
+      Found 1 activation_patterns using ctrl signal \core.mask_q [3].
+      Activation pattern for cell $flatten\core.$dot4.sv:43$mul$267: \core.mask_q [1] = 1'1
+      Activation pattern for cell $flatten\core.$dot4.sv:43$mul$275: \core.mask_q [3] = 1'1
+      Size of SAT problem: 0 cells, 12 variables, 27 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \core.mask_q [3] \core.mask_q [1] } = 2'11
+  Analyzing resource sharing options for $flatten\core.$dot4.sv:43$mul$275 ($mul):
+    Found 1 activation_patterns using ctrl signal \core.mask_q [3].
+    No candidates found.
+
+4.19. Executing TECHMAP pass (map to technology primitives).
+
+4.19.1. Executing Verilog-2005 frontend: /share/cmp2lut.v
+Parsing Verilog input from `/share/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+4.19.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~6 debug messages>
+
+4.20. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+
+4.22. Executing TECHMAP pass (map to technology primitives).
+
+4.22.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+4.22.2. Continuing TECHMAP pass.
+Using template $paramod$cc733e0dbb038034434917c1e0de96998ec4103f\_80_mul for cells of type $mul.
+No more expansions possible.
+<suppressed ~73 debug messages>
+
+4.23. Executing TECHMAP pass (map to technology primitives).
+
+4.23.1. Executing Verilog-2005 frontend: /share/lattice/dsp_map_18x18.v
+Parsing Verilog input from `/share/lattice/dsp_map_18x18.v' to AST representation.
+Generating RTLIL representation for module `$__MUL18X18'.
+Successfully finished Verilog frontend.
+
+4.23.2. Continuing TECHMAP pass.
+Using template $paramod$ea686d7c43b0ae12a4f0d39aec4e01bcc4449b23$__MUL18X18 for cells of type $__MUL18X18.
+No more expansions possible.
+<suppressed ~24 debug messages>
+
+4.24. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module dot4_timing:
+  creating $macc model for $flatten\core.$dot4.sv:48$add$277 ($add).
+  creating $macc model for $flatten\core.$dot4.sv:52$add$279 ($add).
+  creating $macc model for $flatten\core.$dot4.sv:50$add$278 ($add).
+  merging $macc model for $flatten\core.$dot4.sv:48$add$277 into $flatten\core.$dot4.sv:52$add$279.
+  merging $macc model for $flatten\core.$dot4.sv:50$add$278 into $flatten\core.$dot4.sv:52$add$279.
+  creating $macc cell for $flatten\core.$dot4.sv:52$add$279: $auto$alumacc.cc:427:replace_macc$436
+  created 0 $alu and 1 $macc cells.
+
+4.25. Executing OPT pass (performing simple optimizations).
+
+4.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 45 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.25.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot4_timing..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.25.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot4_timing.
+Performed a total of 0 changes.
+
+4.25.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 45 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.25.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.25.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+Removed 2 unused cells and 34 unused wires.
+<suppressed ~5 debug messages>
+
+4.25.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.25.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.25.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot4_timing..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.25.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot4_timing.
+Performed a total of 0 changes.
+
+4.25.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 43 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.25.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.25.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+
+4.25.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.25.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.26. Executing MEMORY pass.
+
+4.26.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.26.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.26.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.26.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.26.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.26.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+
+4.26.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.26.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.26.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+
+4.26.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.27. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+
+4.28. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+4.29. Executing TECHMAP pass (map to technology primitives).
+
+4.29.1. Executing Verilog-2005 frontend: /share/lattice/lutrams_map_trellis.v
+Parsing Verilog input from `/share/lattice/lutrams_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$__TRELLIS_DPR16X4_'.
+Successfully finished Verilog frontend.
+
+4.29.2. Executing Verilog-2005 frontend: /share/lattice/brams_map_16kd.v
+Parsing Verilog input from `/share/lattice/brams_map_16kd.v' to AST representation.
+Generating RTLIL representation for module `$__DP16KD_'.
+Generating RTLIL representation for module `$__PDPW16KD_'.
+Successfully finished Verilog frontend.
+
+4.29.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~5 debug messages>
+
+4.30. Executing OPT pass (performing simple optimizations).
+
+4.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 43 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.30.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.30.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+
+4.30.5. Finished fast OPT passes.
+
+4.31. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.32. Executing OPT pass (performing simple optimizations).
+
+4.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 43 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.32.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot4_timing..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot4_timing.
+Performed a total of 0 changes.
+
+4.32.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 43 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.32.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.32.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+
+4.32.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.32.9. Finished fast OPT passes. (There is nothing left to do.)
+
+4.33. Executing TECHMAP pass (map to technology primitives).
+
+4.33.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.33.2. Executing Verilog-2005 frontend: /share/lattice/arith_map_ccu2c.v
+Parsing Verilog input from `/share/lattice/arith_map_ccu2c.v' to AST representation.
+Generating RTLIL representation for module `\_80_ccu2c_alu'.
+Successfully finished Verilog frontend.
+
+4.33.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \core.parallel_datapath.products[0] (16 bits, signed)
+  add \core.parallel_datapath.products[1] (16 bits, signed)
+  add \core.parallel_datapath.products[2] (16 bits, signed)
+  add \core.parallel_datapath.products[3] (16 bits, signed)
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010010 for cells of type $fa.
+Using template $paramod$12350b8c8422a70d10b7db4eaae1202a7148b784\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~195 debug messages>
+
+4.34. Executing OPT pass (performing simple optimizations).
+
+4.34.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+<suppressed ~31 debug messages>
+
+4.34.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 588 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Computing hashes of 584 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Computing hashes of 580 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Computing hashes of 578 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Computing hashes of 576 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Computing hashes of 574 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Computing hashes of 573 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+<suppressed ~45 debug messages>
+Removed a total of 15 cells.
+
+4.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+Removed 66 unused cells and 83 unused wires.
+<suppressed ~67 debug messages>
+
+4.34.5. Finished fast OPT passes.
+
+4.35. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+
+4.36. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+4.37. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 507 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.38. Executing TECHMAP pass (map to technology primitives).
+
+4.38.1. Executing Verilog-2005 frontend: /share/lattice/cells_map_trellis.v
+Parsing Verilog input from `/share/lattice/cells_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NN_'.
+Generating RTLIL representation for module `$_DFFE_PN_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP0N_'.
+Generating RTLIL representation for module `$_DFFE_NP1N_'.
+Generating RTLIL representation for module `$_DFFE_PP0N_'.
+Generating RTLIL representation for module `$_DFFE_PP1N_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0N_'.
+Generating RTLIL representation for module `$_SDFFE_NP1N_'.
+Generating RTLIL representation for module `$_SDFFE_PP0N_'.
+Generating RTLIL representation for module `$_SDFFE_PP1N_'.
+Generating RTLIL representation for module `$_ALDFF_NP_'.
+Generating RTLIL representation for module `$_ALDFF_PP_'.
+Generating RTLIL representation for module `$_ALDFFE_NPN_'.
+Generating RTLIL representation for module `$_ALDFFE_NPP_'.
+Generating RTLIL representation for module `$_ALDFFE_PPN_'.
+Generating RTLIL representation for module `$_ALDFFE_PPP_'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Successfully finished Verilog frontend.
+
+4.38.2. Continuing TECHMAP pass.
+Using template $paramod$_DFF_P_\_TECHMAP_WIREINIT_Q_=1'x for cells of type $_DFF_P_.
+Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
+No more expansions possible.
+<suppressed ~325 debug messages>
+
+4.39. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.40. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+4.41. Executing LATTICE_GSR pass (implement FF init values).
+Handling GSR in dot4_timing.
+
+4.42. Executing ATTRMVCP pass (move or copy attributes).
+
+4.43. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+Removed 0 unused cells and 1280 unused wires.
+<suppressed ~1 debug messages>
+
+4.44. Executing CHECK pass (checking for obvious problems).
+Checking module dot4_timing...
+Found and reported 0 problems.
+
+4.45. Executing TECHMAP pass (map to technology primitives).
+
+4.45.1. Executing Verilog-2005 frontend: /share/lattice/latches_map.v
+Parsing Verilog input from `/share/lattice/latches_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+4.45.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+4.46. Executing ABC9 pass.
+
+4.46.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.46.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.46.3. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module dot4_timing.
+Found 0 SCCs.
+
+4.46.4. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.46.5. Executing TECHMAP pass (map to technology primitives).
+
+4.46.5.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.46.5.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~166 debug messages>
+
+4.46.6. Executing OPT pass (performing simple optimizations).
+
+4.46.6.1. Executing OPT_EXPR pass (perform const folding).
+
+4.46.6.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+4.46.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+4.46.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+4.46.6.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+4.46.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.46.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+4.46.6.8. Executing OPT_EXPR pass (perform const folding).
+
+4.46.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+4.46.7. Executing TECHMAP pass (map to technology primitives).
+
+4.46.7.1. Executing Verilog-2005 frontend: /share/abc9_map.v
+Parsing Verilog input from `/share/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+4.46.7.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+4.46.8. Executing Verilog-2005 frontend: /share/abc9_model.v
+Parsing Verilog input from `/share/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+4.46.9. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+4.46.10. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.46.11. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+4.46.12. Executing TECHMAP pass (map to technology primitives).
+
+4.46.12.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.46.12.2. Continuing TECHMAP pass.
+Using template $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C for cells of type $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\LUT2\INIT=4'1010 for cells of type LUT2.
+Using template $paramod\LUT4\INIT=16'1001011010101010 for cells of type LUT4.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~204 debug messages>
+
+4.46.13. Executing OPT pass (performing simple optimizations).
+
+4.46.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+<suppressed ~18 debug messages>
+
+4.46.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 59 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Computing hashes of 57 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.46.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot4_timing..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.46.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot4_timing.
+Performed a total of 0 changes.
+
+4.46.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 57 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.46.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.46.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+Removed 0 unused cells and 55 unused wires.
+<suppressed ~1 debug messages>
+
+4.46.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.46.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.46.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot4_timing..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.46.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot4_timing.
+Performed a total of 0 changes.
+
+4.46.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot4_timing'.
+Computing hashes of 57 cells of `\dot4_timing'.
+Finding duplicate cells in `\dot4_timing'.
+Removed a total of 0 cells.
+
+4.46.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.46.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot4_timing..
+
+4.46.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot4_timing.
+
+4.46.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.46.14. Executing AIGMAP pass (map logic to AIG).
+Module dot4_timing: replaced 168 cells with 1059 new cells, skipped 339 cells.
+  replaced 3 cell types:
+      64 $_MUX_
+      39 $_OR_
+      65 $_XOR_
+  not replaced 6 cell types:
+      73 $_AND_
+       7 $_NOT_
+       1 $scopeinfo
+     245 TRELLIS_FF
+       4 MULT18X18D
+       9 $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C
+
+4.46.14.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.46.14.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.46.14.3. Executing XAIGER2 backend.
+<suppressed ~276 debug messages>
+Extracted 860 AND gates and 0 wires from module `dot4_timing' to a netlist network with 488 inputs and 1065 outputs.
+
+4.46.14.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+4.46.14.5. Executing ABC9.
+Running ABC command: "/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+
+4.46.14.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 1099 unused cells and 1756 unused wires.
+
+4.46.14.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:      127
+ABC RESULTS:   $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C cells:        9
+ABC RESULTS:           input signals:      190
+ABC RESULTS:          output signals:        3
+<suppressed ~1445 debug messages>
+Removing temp directory.
+
+4.46.15. Executing TECHMAP pass (map to technology primitives).
+
+4.46.15.1. Executing Verilog-2005 frontend: /share/abc9_unmap.v
+Parsing Verilog input from `/share/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Successfully finished Verilog frontend.
+
+4.46.15.2. Continuing TECHMAP pass.
+Using template $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C for cells of type $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C.
+No more expansions possible.
+<suppressed ~16 debug messages>
+Removed 18 unused cells and 1772 unused wires.
+
+4.47. Executing TECHMAP pass (map to technology primitives).
+
+4.47.1. Executing Verilog-2005 frontend: /share/lattice/cells_map_trellis.v
+Parsing Verilog input from `/share/lattice/cells_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NN_'.
+Generating RTLIL representation for module `$_DFFE_PN_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP0N_'.
+Generating RTLIL representation for module `$_DFFE_NP1N_'.
+Generating RTLIL representation for module `$_DFFE_PP0N_'.
+Generating RTLIL representation for module `$_DFFE_PP1N_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0N_'.
+Generating RTLIL representation for module `$_SDFFE_NP1N_'.
+Generating RTLIL representation for module `$_SDFFE_PP0N_'.
+Generating RTLIL representation for module `$_SDFFE_PP1N_'.
+Generating RTLIL representation for module `$_ALDFF_NP_'.
+Generating RTLIL representation for module `$_ALDFF_PP_'.
+Generating RTLIL representation for module `$_ALDFFE_NPN_'.
+Generating RTLIL representation for module `$_ALDFFE_NPP_'.
+Generating RTLIL representation for module `$_ALDFFE_PPN_'.
+Generating RTLIL representation for module `$_ALDFFE_PPP_'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+4.47.2. Continuing TECHMAP pass.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11101000 for cells of type $lut.
+Using template $paramod$ed4b624f477a67dbd878e676981471b9a7808c29$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01101001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001110 for cells of type $lut.
+Using template $paramod$d704909b24ebbe3f82d771b5ab5299b1549fa53b$lut for cells of type $lut.
+Using template $paramod$354c6e12bb192c5ea1375ea4c9e81a221c8f7991$lut for cells of type $lut.
+Using template $paramod$1b84c3622f88253034527cdfdb87ba6dead66b3f$lut for cells of type $lut.
+Using template $paramod$d70afe532c66c381db66176e68a0fd16e8677a90$lut for cells of type $lut.
+Using template $paramod$510a7340b4f60ca9990f7505cadf24dcdeae0f32$lut for cells of type $lut.
+Using template $paramod$69f20e0703606f2ffd2ee27cd26f815bd5eeb6e9$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$66bc065539321c4dea8166644e317a448e4a37af$lut for cells of type $lut.
+Using template $paramod$3f196e3a5ee5e8a0e5f9da849477d4eb227ce553$lut for cells of type $lut.
+Using template $paramod$b8251bd6a6009b7f8717eeee6d4ce1ee764681fb$lut for cells of type $lut.
+Using template $paramod$f5c97e291c8b48d9f1b4239d871ab7639e5a24ac$lut for cells of type $lut.
+Using template $paramod$4282def8dbd6df3d1248ad282c629bee684502c2$lut for cells of type $lut.
+Using template $paramod$fd904e9e35cfd343a9df248824bd3f1408724879$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~419 debug messages>
+
+4.48. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+Optimizing LUTs in dot4_timing.
+  Optimizing lut $auto$abc_ops_reintegrate.cc:722:reintegrate$5999.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+Removed 0 unused cells and 263 unused wires.
+
+4.49. Executing AUTONAME pass.
+Renamed 794 objects in module dot4_timing.
+<suppressed ~794 debug messages>
+
+4.50. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `dot4_timing'. Setting top module to dot4_timing.
+
+4.50.1. Analyzing design hierarchy..
+Top module:  \dot4_timing
+
+4.50.2. Analyzing design hierarchy..
+Top module:  \dot4_timing
+Removed 0 unused modules.
+
+4.51. Printing statistics.
+
+=== dot4_timing ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      387 wires
+      821 wire bits
+      387 public wires
+      821 public wire bits
+       10 ports
+      106 port bits
+        5 cells
+        1   $scopeinfo
+        4   MULT18X18D
+      441 submodules
+        9   CCU2C
+        9   L6MUX21
+      157   LUT4
+       21   PFUMX
+      245   TRELLIS_FF
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+        5 dot4_timing
+
+        +----------Count including submodules.
+        | 
+      387 wires
+      821 wire bits
+      387 public wires
+      821 public wire bits
+       10 ports
+      106 port bits
+        - memories
+        - memory bits
+        - processes
+        5 cells
+        1   $scopeinfo
+        4   MULT18X18D
+      441 submodules
+        9   CCU2C
+        9   L6MUX21
+      157   LUT4
+       21   PFUMX
+      245   TRELLIS_FF
+
+4.52. Executing CHECK pass (checking for obvious problems).
+Checking module dot4_timing...
+Found and reported 0 problems.
+
+4.53. Executing JSON backend.
+
+5. Printing statistics.
+
+=== dot4_timing ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      387 wires
+      821 wire bits
+      387 public wires
+      821 public wire bits
+       10 ports
+      106 port bits
+      446 cells
+        1   $scopeinfo
+        9   CCU2C
+        9   L6MUX21
+      157   LUT4
+        4   MULT18X18D
+       21   PFUMX
+      245   TRELLIS_FF
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: aa5912f7c4, time: 0.64s, user: 0.64s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 51% 22x read_verilog (0 sec), 10% 1x abc9_exe (0 sec), ...

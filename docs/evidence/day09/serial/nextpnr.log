@@ -1,0 +1,251 @@
+
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:       140/24288     0%
+Info:         logic LUTs:    122/24288     0%
+Info:         carry LUTs:     18/24288     0%
+Info:           RAM LUTs:      0/ 3036     0%
+Info:          RAMW LUTs:      0/ 6072     0%
+
+Info:      Total DFFs:       200/24288     0%
+
+Info: Packing IOs..
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     22 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net clk$TRELLIS_IO_IN to global network
+Info: Checksum: 0xd390be80
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:     106/    197    53%
+Info: 	                DCCA:       1/     56     1%
+Info: 	              DP16KD:       0/     56     0%
+Info: 	          MULT18X18D:       1/     28     3%
+Info: 	              ALU54B:       0/     14     0%
+Info: 	             EHXPLLL:       0/      2     0%
+Info: 	             EXTREFB:       0/      1     0%
+Info: 	                DCUA:       0/      1     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    128     0%
+Info: 	            SIOLOGIC:       0/     69     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/      8     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	          TRELLIS_FF:     200/  24288     0%
+Info: 	        TRELLIS_COMB:     146/  24288     0%
+Info: 	        TRELLIS_RAMW:       0/   3036     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 241 cells, random placement wirelen = 14920.
+Info:     at initial placer iter 0, wirelen = 4345
+Info:     at initial placer iter 1, wirelen = 4274
+Info:     at initial placer iter 2, wirelen = 4244
+Info:     at initial placer iter 3, wirelen = 4254
+Info: Running main analytical placer, max placement attempts per cell = 25764.
+Info:     at iteration #1, type ALL: wirelen solved = 4231, spread = 4452, legal = 4510; time = 0.01s
+Info: HeAP Placer Time: 0.05s
+Info:   of which solving equations: 0.02s
+Info:   of which spreading cells: 0.00s
+Info:   of which strict legalisation: 0.00s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 170, wirelen = 4510
+Info:   at iteration #5: temp = 0.000000, timing cost = 154, wirelen = 3680
+Info:   at iteration #10: temp = 0.000000, timing cost = 143, wirelen = 3645
+Info:   at iteration #12: temp = 0.000000, timing cost = 145, wirelen = 3637 
+Info: SA placement time 0.14s
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 76.21 MHz (PASS at 50.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 5.44 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 7.89 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 2 endpoint(s)
+Info:          + represents [1,2) endpoint(s)
+Info: [  6879,   7498) |******+
+Info: [  7498,   8117) |********+
+Info: [  8117,   8736) |**+
+Info: [  8736,   9355) |+
+Info: [  9355,   9974) | 
+Info: [  9974,  10593) | 
+Info: [ 10593,  11212) | 
+Info: [ 11212,  11831) | 
+Info: [ 11831,  12450) | 
+Info: [ 12450,  13069) | 
+Info: [ 13069,  13688) | 
+Info: [ 13688,  14307) | 
+Info: [ 14307,  14926) | 
+Info: [ 14926,  15545) |*********+
+Info: [ 15545,  16164) |*************+
+Info: [ 16164,  16783) |************************************************************ 
+Info: [ 16783,  17402) |******************************+
+Info: [ 17402,  18021) |*************+
+Info: [ 18021,  18640) |************+
+Info: [ 18640,  19259) |****+
+Info: Checksum: 0x5bfaf3e5
+Info: Routing globals...
+Info:     routing clock net $glbnet$clk$TRELLIS_IO_IN using global 0
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 976 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      389        575 |  389   575 |       412|       0.25       0.25|
+Info:       1688 |      646        986 |  257   411 |         0|       0.21       0.46|
+Info: Routing complete.
+Info: Router1 time 0.46s
+Info: Checksum: 0xb8735263
+
+Info: Critical path report for clock '$glbnet$clk$TRELLIS_IO_IN' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source core.serial_datapath.lane_base_TRELLIS_FF_Q.Q
+Info:    routing  1.28  1.81 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_A1_LUT4_Z_C[4] (24,12) -> (25,16)
+Info:                          Sink core.serial_datapath.product_MULT18X18D_P9_B6_PFUMX_Z_C0_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  2.05 Source core.serial_datapath.product_MULT18X18D_P9_B6_PFUMX_Z_C0_LUT4_Z.F
+Info:    routing  0.79  2.84 Net core.serial_datapath.product_MULT18X18D_P9_B6_PFUMX_Z_C0[4] (25,16) -> (24,15)
+Info:                          Sink core.serial_datapath.product_MULT18X18D_P9_B6_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  3.09 Source core.serial_datapath.product_MULT18X18D_P9_B6_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.77  3.87 Net core.serial_datapath.product_MULT18X18D_P9_B6 (24,15) -> (23,13)
+Info:                          Sink core.serial_datapath.product_MULT18X18D_P9.B6
+Info:      logic  3.93  7.79 Source core.serial_datapath.product_MULT18X18D_P9.P7
+Info:    routing  1.50  9.29 Net core.serial_datapath.product[7] (23,13) -> (23,17)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.D
+Info:                          Defined in:
+Info:                               dot4.sv:59.29-59.36
+Info:      logic  0.24  9.53 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:    routing  0.00  9.53 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A1_L6MUX21_Z_D1_PFUMX_Z_ALUT (23,17) -> (23,17)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:141.30-141.32
+Info:      logic  0.17  9.69 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  9.69 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A1_L6MUX21_Z_D1 (23,17) -> (23,17)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /share/lattice/cells_map_trellis.v:141.38-141.40
+Info:      logic  0.24  9.94 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.09  11.03 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A1 (23,17) -> (22,15)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.A
+Info:      logic  0.45  11.48 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.48 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (22,15) -> (22,15)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               dot4.sv:67.29-67.77
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.55 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.55 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (22,15) -> (22,15)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.55 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.55 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (22,15) -> (22,15)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               dot4.sv:67.29-67.77
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.62 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.62 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (22,15) -> (22,15)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.62 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.62 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (22,15) -> (22,15)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               dot4.sv:67.29-67.77
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.69 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.69 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (22,15) -> (22,15)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.69 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.69 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT_CIN (22,15) -> (23,15)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               dot4.sv:67.29-67.77
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.76 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.76 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT$CCU2_FCI_INT (23,15) -> (23,15)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.76 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.76 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_CIN (23,15) -> (23,15)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               dot4.sv:67.29-67.77
+Info:                               /share/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /share/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.44  12.20 Source core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1$CCU2_COMB0.F
+Info:    routing  0.74  12.94 Net core.rsp_result_TRELLIS_FF_Q_DI_CCU2C_S1_S0 (23,15) -> (24,15)
+Info:                          Sink core.rsp_result_TRELLIS_FF_Q_17.M
+Info:      setup  0.00  12.94 Source core.rsp_result_TRELLIS_FF_Q_17.M
+Info: 6.76 ns logic, 6.18 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk$TRELLIS_IO_IN':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source req_b[30]$tr_io.O
+Info:    routing  3.38  3.38 Net req_b[30]$TRELLIS_IO_IN (72,26) -> (29,17)
+Info:                          Sink core.req_b_TRELLIS_FF_Q.M
+Info:                          Defined in:
+Info:                               dot4_timing.sv:11.25-11.30
+Info:      setup  0.00  3.38 Source core.req_b_TRELLIS_FF_Q.M
+Info: 0.00 ns logic, 3.38 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk$TRELLIS_IO_IN' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source rsp_result_TRELLIS_FF_Q.Q
+Info:    routing  5.24  5.77 Net rsp_result[17]$TRELLIS_IO_OUT (23,17) -> (72,44)
+Info:                          Sink rsp_result[25]$tr_io.I
+Info:                          Defined in:
+Info:                               dot4_timing.sv:15.25-15.35
+Info: 0.52 ns logic, 5.24 ns routing
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 77.30 MHz (PASS at 50.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 3.38 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 5.77 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 2 endpoint(s)
+Info:          + represents [1,2) endpoint(s)
+Info: [  7063,   7654) |*****+
+Info: [  7654,   8245) |********+
+Info: [  8245,   8836) |**+
+Info: [  8836,   9427) |+
+Info: [  9427,  10018) | 
+Info: [ 10018,  10609) | 
+Info: [ 10609,  11200) | 
+Info: [ 11200,  11791) | 
+Info: [ 11791,  12382) | 
+Info: [ 12382,  12973) | 
+Info: [ 12973,  13564) | 
+Info: [ 13564,  14155) | 
+Info: [ 14155,  14746) | 
+Info: [ 14746,  15337) | 
+Info: [ 15337,  15928) | 
+Info: [ 15928,  16519) |*********+
+Info: [ 16519,  17110) |*************************+
+Info: [ 17110,  17701) |************************************************************ 
+Info: [ 17701,  18292) |*******************************+
+Info: [ 18292,  18883) |******************+
+
+Info: Program finished normally.

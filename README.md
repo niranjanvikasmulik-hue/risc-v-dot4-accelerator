@@ -16,7 +16,9 @@ Day 7 adds an RV32M scalar baseline using signed byte loads and PicoRV32's fast 
 
 Day 8 repeats the scalar, serial DOT4, and parallel DOT4 measurements at K=8 and K=17. The benchmark collector checks both trials for each mode before publishing a CSV with job cycles and speedup versus scalar at the same K.
 
-## Day 1–8 schedule and results
+Day 9 maps and routes the registered DOT4 unit on the Lattice ECP5 LFE5U-25F, CABGA256, speed grade 6. Both modes pass the 50 MHz target. The FPGA comparison reports synthesized resources and the routed register-to-register clock limit.
+
+## Day 1–9 schedule and results
 
 | Day | Schedule PDF |
 | --- | --- |
@@ -28,6 +30,7 @@ Day 8 repeats the scalar, serial DOT4, and parallel DOT4 measurements at K=8 and
 | 6 | [Matrix multiply](docs/schedule/day-06-dec-14-matrix-multiply.pdf) |
 | 7 | [Scalar baseline](docs/schedule/day-07-dec-15-scalar-baseline.pdf) |
 | 8 | [Cycle benchmarks](docs/schedule/day-08-dec-16-cycle-benchmarks.pdf) |
+| 9 | [FPGA synthesis and timing](docs/schedule/day-09-dec-17-fpga-synthesis-and-timing.pdf) |
 
 The [verification archive](docs/evidence/README.md) contains the simulator logs, test reports, VCD waveforms, and built firmware from the Windows workstation.
 
@@ -60,6 +63,10 @@ The [verification archive](docs/evidence/README.md) contains the simulator logs,
 - [Day 8 step-by-step walkthrough](docs/day-08-step-by-step.pdf)
 - [Day 8 cycle and speedup CSV](docs/day-08-cycles.csv)
 - [Day 8 benchmark results and methodology](docs/day-08-results.txt)
+- [Day 9 FPGA resource and timing report](docs/day-09-fpga-timing-report.pdf)
+- [Day 9 step-by-step walkthrough](docs/day-09-step-by-step.pdf)
+- [Day 9 FPGA comparison CSV](docs/day-09-fpga.csv)
+- [Day 9 synthesis and route results](docs/day-09-results.txt)
 
 ## Run on Linux
 
@@ -179,6 +186,40 @@ Rebuild the CSV from the archived evidence with Python on Windows or Linux.
 python benchmark_cycles.py --logs docs/evidence/day08 --firmware docs/evidence/day08/firmware --output build/day08/archive-check.csv
 ```
 
+## Run the Day 9 FPGA flow
+
+On the original Windows workstation, the prepared environment is under
+`work/dot4-day09-tools/venv` in the workspace. Run the launcher from the project root.
+
+```powershell
+.\Run-Day09.ps1
+```
+
+To prepare a separate environment for Day 9, use 64-bit Python and the pinned
+package list. Set `$ws` to the workspace containing the `work/` directory.
+
+```powershell
+$ws = (Resolve-Path ..\..).Path
+$fpgaVenv = Join-Path $ws 'work\dot4-day09-tools\venv'
+python -m venv $fpgaVenv
+$fpgaPython = Join-Path $fpgaVenv 'Scripts\python.exe'
+& $fpgaPython -m pip install --only-binary=:all: -r requirements-fpga.txt
+.\Run-Day09.ps1 -WorkspaceRoot $ws
+```
+
+On Linux, use the pinned YoWASP tools in an active Python environment or specify
+the native tool names as shown below. The runner uses the same target, clock
+constraint, and seed for both modes.
+
+```bash
+python run_day09.py --yosys yosys --nextpnr nextpnr-ecp5
+```
+
+The default output is `build/day09/`. It contains `comparison.csv`,
+`settings.json`, tool versions, and each mode's synthesis and route outputs.
+The timing top samples the DOT4 unit's pins at both register boundaries.
+Route reports use automatically assigned pins and describe this standalone block.
+
 ## Files
 
 | Location | Purpose |
@@ -192,6 +233,7 @@ python benchmark_cycles.py --logs docs/evidence/day08 --firmware docs/evidence/d
 | `firmware/matmul_dot4.S` and `tests/soc/test_matmul.py` | 4-by-4 RV32 matrix kernel and transaction scoreboard |
 | `firmware/matmul_scalar.S` and `tests/soc/test_matrix_timing.py` | Scalar RV32M kernel and marker-to-marker timing test |
 | `benchmark_cycles.py` | Validates the twelve Day 8 trials and writes the cycle and speedup CSV |
+| `rtl/dot4_timing.sv` and `run_day09.py` | Registered timing top and controlled ECP5 synthesis and routing flow |
 | `dot4_reference.py` | Signed dot product, byte packing, and matrix reference |
 | `tools/windows/` | Scripts that stage and run the workspace-local Linux guest |
 | `docs/` | Reports, walkthroughs, verification records, and captured DOT4 traces |
