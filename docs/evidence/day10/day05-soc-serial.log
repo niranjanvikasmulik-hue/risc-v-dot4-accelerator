@@ -1,0 +1,33 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/opt/dot4-project/tests/compare_soc'
+/usr/bin/verilator -cc --exe -Mdir sim_build/parallel-0 --top-module dot4_soc -GPARALLEL="1'b0" --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/opt/dot4-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/dot4-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator" --trace --trace-structs --trace-depth 2 /opt/dot4-project/rtl/vendor/picorv32.v /opt/dot4-project/rtl/dot4.sv /opt/dot4-project/rtl/dot4_pcpi.sv /opt/dot4-project/rtl/dot4_soc.sv /opt/dot4-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.042 2025-11-02 rev UNKNOWN.REV
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 0.003 s (elab=0.000, cvt=0.000, bld=0.000); cpu 0.002 s on 1 threads; alloced 15.527 MB
+rm -f results.xml
+COCOTB_TEST_MODULES=test_soc COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=dot4_soc TOPLEVEL_LANG=verilog \
+         sim_build/parallel-0/Vtop  --trace --trace-structs --trace-depth 2   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.16 interpreter at /opt/dot4-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO    [49m[39m cocotb                             Running on Verilator version 5.042 2025-11-02[49m[39m
+     0.00ns INFO    [49m[39m cocotb                             Seeding Python random module with 1796041202[49m[39m
+     0.00ns INFO    [49m[39m cocotb                             Initialized cocotb v2.0.1 from /opt/dot4-venv/lib/python3.12/site-packages/cocotb[49m[39m
+     0.00ns INFO    [49m[39m cocotb.regression                  pytest not found, install it to enable better AssertionError messages[49m[39m
+     0.00ns INFO    [49m[39m cocotb                             Running tests[49m[39m
+     0.00ns INFO    [49m[39m cocotb.regression                  [34mrunning[49m[39m test_soc.firmware_stores_dot4_result (1/1)[49m[39m
+   340.00ns INFO    [49m[39m cocotb.dot4_soc                    PCPI writeback 0x00010000 on cycle 31[49m[39m
+   400.00ns INFO    [49m[39m cocotb.dot4_soc                    RAM store 0x00010000 -> 0x10000200 on cycle 37[49m[39m
+   570.00ns INFO    [49m[39m cocotb.dot4_soc                    PASS firmware: pcpi_writebacks=1 wait_edges=5 ram_stores=1 markers=2 loop_fetches=4 trap=0 RAM[128]=0x00010000[49m[39m
+   570.00ns INFO    [49m[39m cocotb.regression                  test_soc.firmware_stores_dot4_result [32mpassed[49m[39m[49m[39m
+   570.00ns INFO    [49m[39m cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_soc.firmware_stores_dot4_result  [32m PASS [49m[39m        570.00           0.01      63617.70  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                        570.00           0.01      44999.03  **
+                                                        **********************************************************************************************
+                                                        [49m[39m
+- :0: Verilog $finish
+make[1]: Leaving directory '/opt/dot4-project/tests/compare_soc'
+Verified cocotb results.xml: one passing PicoRV32 firmware test

@@ -1,4 +1,4 @@
-# Day 1–9 verification archive
+# Day 1–10 verification archive
 
 These files record the completed simulation runs. The `dayNN-linux-tool-versions.txt` files record the Alpine guest tool versions. The Windows Icarus log uses `$WORKSPACE` in place of the local folder path. VCD files record simulator signals over time and can be opened in a waveform viewer such as GTKWave.
 
@@ -13,10 +13,11 @@ These files record the completed simulation runs. The `dayNN-linux-tool-versions
 | [Day 7](day07/) | Three timed K=8 mode runs, XML reports, and the scalar and DOT4 ROM builds |
 | [Day 8](day08/) | Two timed trials for every K=8 and K=17 mode, XML reports, tool versions, and ROM builds |
 | [Day 9](day09/) | Yosys and nextpnr logs, both timing reports, mapped netlists, routed configurations, and the wrapper smoke test |
+| [Day 10](day10/) | Clean-run regression and benchmark evidence, raw waveform, and annotated stall capture |
 
 The `firmware/` folders contain the RISC-V assembly output for Days 4 through 8. The `fw.hex` file is the simulation ROM image. The `fw.lst` file contains the disassembly. The ELF, object file, and raw binary come from the same firmware build as the ROM image in each folder.
 
-The daily [results summaries](../../README.md#day-19-schedule-and-results) explain what each run checked. The [matrix fixtures](../../tests/soc/matrix_fixtures.json) contain the exact inputs and expected results. The [Day 8 CSV](../day-08-cycles.csv) aggregates the twelve trial records.
+The daily [results summaries](../sprint.md#day-110-schedule-and-results) explain what each run checked. The [matrix fixtures](../../tests/soc/matrix_fixtures.json) contain the exact inputs and expected results. The [Day 8 CSV](../day-08-cycles.csv) aggregates the twelve trial records.
 
 Day 9's `unit.json.gz` and `routed.config.gz` expand to the original Yosys
 netlists and nextpnr Trellis text configurations. The timing JSON and tool logs

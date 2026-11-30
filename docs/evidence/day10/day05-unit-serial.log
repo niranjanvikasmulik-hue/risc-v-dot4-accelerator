@@ -1,0 +1,44 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/opt/dot4-project/tests/compare'
+/usr/bin/verilator -cc --exe -Mdir sim_build/parallel-0 --top-module dot4 -GPARALLEL="1'b0" --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/opt/dot4-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/dot4-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator" --trace --trace-structs /opt/dot4-project/rtl/dot4.sv /opt/dot4-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.042 2025-11-02 rev UNKNOWN.REV
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 0.004 s (elab=0.000, cvt=0.000, bld=0.000); cpu 0.001 s on 1 threads; alloced 15.527 MB
+rm -f results.xml
+COCOTB_TEST_MODULES=test_dot4_regression,test_latency COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=dot4 TOPLEVEL_LANG=verilog \
+         sim_build/parallel-0/Vtop  --trace --trace-structs   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.16 interpreter at /opt/dot4-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO    [49m[39m cocotb                             Running on Verilator version 5.042 2025-11-02[49m[39m
+     0.00ns INFO    [49m[39m cocotb                             Seeding Python random module with 1796041196[49m[39m
+     0.00ns INFO    [49m[39m cocotb                             Initialized cocotb v2.0.1 from /opt/dot4-venv/lib/python3.12/site-packages/cocotb[49m[39m
+     0.00ns INFO    [49m[39m cocotb.regression                  pytest not found, install it to enable better AssertionError messages[49m[39m
+     0.00ns INFO    [49m[39m cocotb                             Running tests[49m[39m
+     0.00ns INFO    [49m[39m cocotb.regression                  [34mrunning[49m[39m test_dot4_regression.check_masks_extremes_and_seed (1/4)[49m[39m
+  2060.00ns INFO    [49m[39m cocotb.dot4                        PASS arithmetic: masks=16 extremes=2 seeded=16 matched=34 seed=0xd074 mask5=16386[49m[39m
+  2060.00ns INFO    [49m[39m cocotb.regression                  test_dot4_regression.check_masks_extremes_and_seed [32mpassed[49m[39m[49m[39m
+  2060.00ns INFO    [49m[39m cocotb.regression                  [34mrunning[49m[39m test_dot4_regression.check_three_cycle_stall (2/4)[49m[39m
+  2230.00ns INFO    [49m[39m cocotb.dot4                        PASS stall: held_edges=3 first_consumed=1 total_consumed=2[49m[39m
+  2230.00ns INFO    [49m[39m cocotb.regression                  test_dot4_regression.check_three_cycle_stall [32mpassed[49m[39m[49m[39m
+  2230.00ns INFO    [49m[39m cocotb.regression                  [34mrunning[49m[39m test_dot4_regression.check_reset_cancels_request (3/4)[49m[39m
+  2470.00ns INFO    [49m[39m cocotb.dot4                        PASS reset: age=2 canceled=1 quiet_edges=12 fresh_consumed=1[49m[39m
+  2470.00ns INFO    [49m[39m cocotb.regression                  test_dot4_regression.check_reset_cancels_request [32mpassed[49m[39m[49m[39m
+  2470.00ns INFO    [49m[39m cocotb.regression                  [34mrunning[49m[39m test_latency.measure_unit_latency (4/4)[49m[39m
+  2540.00ns INFO    [49m[39m cocotb.dot4                        LATENCY PARALLEL=0 full_mask clocks=4 word=0x00010000[49m[39m
+  2600.00ns INFO    [49m[39m cocotb.dot4                        LATENCY PARALLEL=0 partial_mask clocks=4 word=0x00004002[49m[39m
+  2600.00ns INFO    [49m[39m cocotb.regression                  test_latency.measure_unit_latency [32mpassed[49m[39m[49m[39m
+  2600.00ns INFO    [49m[39m cocotb.regression                  ************************************************************************************************************
+                                                        ** TEST                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************************
+                                                        ** test_dot4_regression.check_masks_extremes_and_seed  [32m PASS [49m[39m       2060.00           0.03      67316.43  **
+                                                        ** test_dot4_regression.check_three_cycle_stall        [32m PASS [49m[39m        170.00           0.00     161027.93  **
+                                                        ** test_dot4_regression.check_reset_cancels_request    [32m PASS [49m[39m        240.00           0.00     188543.35  **
+                                                        ** test_latency.measure_unit_latency                   [32m PASS [49m[39m        130.00           0.00      77550.78  **
+                                                        ************************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                     2600.00           0.04      58240.29  **
+                                                        ************************************************************************************************************
+                                                        [49m[39m
+- :0: Verilog $finish
+make[1]: Leaving directory '/opt/dot4-project/tests/compare'
+Verified cocotb results.xml: 4 passing DOT4 comparison tests
