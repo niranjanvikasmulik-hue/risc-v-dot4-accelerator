@@ -82,6 +82,13 @@ automatically assigned pins. Both implementations meet the 50 MHz constraint.
 
 [Clean-run FPGA CSV](docs/day-10-fpga.csv) · [Netlists, timing paths, and tool logs](docs/evidence/day09/)
 
+## SIMT sprint follow-on
+
+[Day 11 baseline review](docs/evidence/day11/README.md) tracks one K=17
+result through the fixture, firmware, and RTL before the SIMT design work.
+It includes the [implementation report](docs/day-11-baseline-report.pdf)
+and [step-by-step guide](docs/day-11-step-by-step.pdf).
+
 ## Project files
 
 - [Two-minute demo and resume bullets](docs/demo.md)

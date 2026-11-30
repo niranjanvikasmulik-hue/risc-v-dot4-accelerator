@@ -1,0 +1,7 @@
+mode,M,N,K,seed,job_cycles,speedup_vs_scalar
+scalar,4,4,8,fixed,3407,1.000000
+serial_dot4,4,4,8,fixed,1679,2.029184
+parallel_dot4,4,4,8,fixed,1615,2.109598
+scalar,4,4,17,1708,6591,1.000000
+serial_dot4,4,4,17,1708,3183,2.070688
+parallel_dot4,4,4,17,1708,3023,2.180284

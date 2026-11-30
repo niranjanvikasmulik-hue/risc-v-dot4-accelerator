@@ -1,0 +1,23 @@
+K=17 fixture, seed 1708, C[0,0]
+Group  A word      B word      Mask  DOT4 sum  Running sum
+    0  0x8761ba21  0x627feabc  0xf       -243         -243
+    1  0x16e3931e  0xc9bc88b2  0xf      11502        11259
+    2  0x3c26fc61  0xc361b803  0xf        605        11864
+    3  0x059e95c0  0x516d0c62  0xf     -17833        -5969
+    4  0x63636381  0x636363c4  0x1       7620         1651
+Tail: mask 0x1 = 7620, mask 0xf = 37023, excluded padding = 29403
+ROM at byte PC 0x54: 0x03ee8f8b, opcode 0x0b, mask 0x1
+Accepted marker edges: 3043 - 20 = 3023 cycles
+Verified signed C:
+   1651   20167   35335   15079
+  22635   41513   -6434  -28770
+  16745     876   -6141   -6821
+  15002    9892   17277   23298
+
+Parallel unit backpressure (standalone VCD)
+Edge/ns   valid  ready  request ready  result before edge  outcome
+1430.001      1      0              0               16386  held
+1440.001      1      0              0               16386  held
+1450.001      1      0              0               16386  held
+1460.001      1      1              0               16386  transferred
+PASS: matrix trace, ROM decode, accepted markers, and stall edges match the saved evidence.

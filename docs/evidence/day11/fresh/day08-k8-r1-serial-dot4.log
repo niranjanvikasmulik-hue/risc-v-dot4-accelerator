@@ -1,0 +1,35 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/opt/dot4-project/tests/benchmark'
+/usr/bin/verilator -cc --exe -Mdir sim_build/parallel-0-no-trace --top-module dot4_soc -GPARALLEL="1'b0" --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/opt/dot4-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/dot4-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator"  /opt/dot4-project/rtl/vendor/picorv32.v /opt/dot4-project/rtl/dot4.sv /opt/dot4-project/rtl/dot4_pcpi.sv /opt/dot4-project/rtl/dot4_soc.sv /opt/dot4-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.042 2025-11-02 rev UNKNOWN.REV
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 0.003 s (elab=0.000, cvt=0.000, bld=0.000); cpu 0.003 s on 1 threads; alloced 15.527 MB
+rm -f results.xml
+COCOTB_TEST_MODULES=test_matrix_timing COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=dot4_soc TOPLEVEL_LANG=verilog \
+         sim_build/parallel-0-no-trace/Vtop     
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.16 interpreter at /opt/dot4-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO    [49m[39m cocotb                             Running on Verilator version 5.042 2025-11-02[49m[39m
+     0.00ns INFO    [49m[39m cocotb                             Seeding Python random module with 1796046611[49m[39m
+     0.00ns INFO    [49m[39m cocotb                             Initialized cocotb v2.0.1 from /opt/dot4-venv/lib/python3.12/site-packages/cocotb[49m[39m
+     0.00ns INFO    [49m[39m cocotb.regression                  pytest not found, install it to enable better AssertionError messages[49m[39m
+     0.00ns INFO    [49m[39m cocotb                             Running tests[49m[39m
+     0.00ns INFO    [49m[39m cocotb.regression                  [34mrunning[49m[39m test_matrix_timing.timed_matrix_job (1/1)[49m[39m
+     0.00ns INFO    [49m[39m cocotb.dot4_soc                    K=8 masks=['0xf', '0xf'] packed_vector_bytes=8[49m[39m
+  1161.00ns INFO    [49m[39m cocotb.dot4_soc                    Checked C[0,0] first at 0x10000200 = 326[49m[39m
+ 17141.00ns INFO    [49m[39m cocotb.dot4_soc                    Signed C = [[326, -1032, 1207, 448], [202, -4, -107, -85], [131, -105, -10, -24], [-32, -113, 130, 110]][49m[39m
+ 17141.00ns INFO    [49m[39m cocotb.dot4_soc                    ROM sha256=9f12e34ef549e34250d098db53c0962fd9e73805323329c59eb82a55989276db[49m[39m
+ 17141.00ns INFO    [49m[39m cocotb.dot4_soc                    PASS timed mode=serial_dot4 K=8 start_cycle=20 first_read_cycle=43 last_store_cycle=1673 done_cycle=1699 job_cycles=1679 data_reads=64 dot4_writebacks=32 fast_mul_writebacks=0 c_stores=16 markers=2 trap=0[49m[39m
+ 17141.00ns INFO    [49m[39m cocotb.regression                  test_matrix_timing.timed_matrix_job [32mpassed[49m[39m[49m[39m
+ 17141.00ns INFO    [49m[39m cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_matrix_timing.timed_matrix_job  [32m PASS [49m[39m      17141.00           0.30      57095.61  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                     17141.00           0.31      55783.29  **
+                                                        *********************************************************************************************
+                                                        [49m[39m
+- :0: Verilog $finish
+make[1]: Leaving directory '/opt/dot4-project/tests/benchmark'
+Verified cocotb results.xml: one passing cycle benchmark test
