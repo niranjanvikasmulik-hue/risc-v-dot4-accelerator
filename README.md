@@ -10,7 +10,9 @@ Day 4 boots an RV32 PicoRV32 core and runs a custom DOT4 instruction over PCPI. 
 
 Day 5 adds a four-multiplier mode selected with PARALLEL=1. Both modes pass the same scoreboard and PicoRV32 firmware test. From the accepted request edge to first valid with response ready high, serial mode takes four clocks and parallel mode takes two.
 
-## Day 1–5 schedule and results
+Day 6 runs a signed INT8 matrix multiply on PicoRV32. Both DOT4 modes produce all 16 INT32 outputs for K=5 with nonzero tail padding and for the K=8 fixture used by the next milestone.
+
+## Day 1–6 schedule and results
 
 | Day | Schedule PDF |
 | --- | --- |
@@ -19,6 +21,7 @@ Day 5 adds a four-multiplier mode selected with PARALLEL=1. Both modes pass the 
 | 3 | [Scoreboard and stalls](docs/schedule/day-03-dec-11-scoreboard-and-stalls.pdf) |
 | 4 | [PicoRV32 integration](docs/schedule/day-04-dec-12-picorv32-integration.pdf) |
 | 5 | [Parallel datapath](docs/schedule/day-05-dec-13-parallel-datapath.pdf) |
+| 6 | [Matrix multiply](docs/schedule/day-06-dec-14-matrix-multiply.pdf) |
 
 The [verification archive](docs/evidence/README.md) contains the simulator logs, test reports, VCD waveforms, and built firmware from the Windows workstation.
 
@@ -41,6 +44,9 @@ The [verification archive](docs/evidence/README.md) contains the simulator logs,
 - [Day 5 step-by-step walkthrough](docs/day-05-step-by-step.pdf)
 - [Verified Day 5 result and latency counts](docs/day-05-results.txt)
 - [Day 5 serial waveform](docs/day-05-unit-serial.vcd) and [parallel waveform](docs/day-05-unit-parallel.vcd)
+- [Day 6 matrix multiply report](docs/day-06-matrix-multiply-report.pdf)
+- [Day 6 step-by-step walkthrough](docs/day-06-step-by-step.pdf)
+- [Verified Day 6 signed matrices and instruction encodings](docs/day-06-results.txt)
 
 ## Run on Linux
 
@@ -89,6 +95,21 @@ The Python runner also supports a separate build directory.
 python run_day01.py --sim verilator --build-dir build/day01
 ```
 
+Run the Day 6 matrix fixtures with the same SoC Makefile and RISC-V cross-binutils.
+Build one ROM per value of K and use that ROM for both modes.
+
+```bash
+for k in 5 8; do
+  python firmware/build_fw.py --source firmware/matmul_dot4.S \
+    --matrix-k "$k" --output-dir "build/day06/k$k"
+  cp "build/day06/k$k/fw.hex" tests/soc/fw.hex
+  for mode in 0 1; do
+    DOT4_MATRIX_K="$k" make -C tests/soc SIM=verilator PARALLEL="$mode" \
+      DOT4_TRACE=0 COCOTB_TEST_MODULES=test_matmul
+  done
+done
+```
+
 ## Rerun on the original Windows workstation
 
 Open a regular PowerShell terminal in this folder and run:
@@ -99,6 +120,7 @@ Open a regular PowerShell terminal in this folder and run:
 .\Run-Day03.ps1
 .\Run-Day04.ps1
 .\Run-Day05.ps1
+.\Run-Day06.ps1
 ```
 
 This uses the portable QEMU tools and Alpine guest under the original workspace's `work/` directory. The launcher stages the current source, runs the checks, saves local logs, and shuts the guest down. `-WorkspaceRoot` can point to that existing toolchain workspace if the repository is moved. To use the installed native Windows Icarus environment, run `.\Run-Day01.ps1 -Simulator Icarus`.
@@ -108,6 +130,8 @@ The Day 2 command exports logs/day02-verilator-dot4.log, logs/day02-results.xml,
 Day 4 assembles the firmware with the workspace's Windows cross-binutils, leaves the binary, disassembly, and ROM image in build/day04/, and exports its log, XML, and PCPI capture to logs/.
 
 Day 5 assembles one firmware image in build/day05/ and runs both standalone and SoC configurations in one guest session. The four sets of log, XML, and VCD files in logs/ use the names day05-unit-serial, day05-unit-parallel, day05-soc-serial, and day05-soc-parallel.
+
+Day 6 builds the K=5 and K=8 ROMs in `build/day06/` and runs each image in both modes. The four logs and XML reports in `logs/` use stems `day06-k5-serial`, `day06-k5-parallel`, `day06-k8-serial`, and `day06-k8-parallel`. The checked-in [matrix fixtures](tests/soc/matrix_fixtures.json) contain the inputs and signed golden outputs.
 
 ## Files
 
@@ -119,6 +143,7 @@ Day 5 assembles one firmware image in build/day05/ and runs both standalone and 
 | `rtl/dot4_pcpi.sv` and `rtl/dot4_soc.sv` | PicoRV32 coprocessor bridge, boot ROM, RAM, and marker decode |
 | `rtl/vendor/` | Commit-pinned upstream PicoRV32 source and license |
 | `firmware/` and `tests/soc/` | Bare-metal smoke program, ROM builder, and CPU integration test |
+| `firmware/matmul_dot4.S` and `tests/soc/test_matmul.py` | 4-by-4 RV32 matrix kernel and transaction scoreboard |
 | `dot4_reference.py` | Signed dot product, byte packing, and matrix reference |
 | `tools/windows/` | Scripts that stage and run the workspace-local Linux guest |
 | `docs/` | Reports, walkthroughs, verification records, and captured DOT4 traces |

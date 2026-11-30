@@ -1,0 +1,52 @@
+RISC-V DOT4 accelerator
+Day 6 matrix multiply verification
+
+Windows command   .\Run-Day06.ps1
+Guest exit        DOT4_DAY06_EXIT=0
+Simulator         Verilator 5.042 with cocotb 2.0.1 on Alpine 3.23.4
+Firmware build    GNU Binutils 2.47.20260726, RV32IM / ILP32
+
+K    Masks per output   ROM program   Serial                 Parallel
+5    0xf, 0x1           33 words      16/16 signed C passed  16/16 signed C passed
+8    0xf, 0xf           29 words      16/16 signed C passed  16/16 signed C passed
+
+Each test observed 64 accepted input loads, 32 accepted PCPI writebacks,
+16 accepted full-word stores, one accepted start write, one accepted done
+write, and no CPU trap. The scoreboard compared the PCPI mask, both packed
+operands, and each result word. It checked C[0,0] first and then read all
+16 signed words back from RAM. Both datapaths executed the same ROM per K.
+
+RAM start addresses
+  packed A rows     0x10000000
+  packed B columns  0x10000100
+  signed C words    0x10000200 through 0x1000023c
+  start and done    0x10000400 and 0x10000404
+
+K=5 signed C
+    346  -1070   1238    428
+     28     16    -17    -73
+     21   -100     80     61
+      6    -68     15      5
+
+K=8 signed C
+    326  -1032   1207    448
+    202     -4   -107    -85
+    131   -105    -10    -24
+    -32   -113    130    110
+
+For K=5, C[0,0] uses a tail word pair of 0x63636307 and 0x636363fb.
+Mask 0x1 enables 7 * -5 = -35. If mask 0xf were used on that tail,
+three extra 99 * 99 products would yield a tail of 29368 and a total
+of 29749. Both hardware runs observed mask 0x1 and stored 346.
+
+Instruction words
+  K=5  PC 0x34 = 0x1fee8f8b (mask 0xf), PC 0x54 = 0x03ee8f8b (mask 0x1)
+  K=8  PC 0x34 = 0x1fee8f8b (mask 0xf), executed twice for each output
+
+Raw binary SHA-256
+  K=5  0cc9f4b7b9a75f90473791af1801d469097306bbe276ff0b2407f403b3df11fc
+  K=8  dee6592c0e90a0e88c4cd4489b5800449406a89ff104eb9d45753e6a96804f7f
+
+Inputs and expected C    tests/soc/matrix_fixtures.json
+Archived logs and XML    docs/evidence/day06/
+Archived ROMs            docs/evidence/day06/firmware/k5/ and k8/

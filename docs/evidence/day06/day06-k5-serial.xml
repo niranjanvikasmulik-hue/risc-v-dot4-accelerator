@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796032326" />
+    <testcase name="firmware_multiplies_matrix" classname="test_matmul" file="/opt/dot4-project/tests/matmul/test_matmul.py" lineno="52" time="0.13855195045471191" sim_time_ns="14901.0" ratio_time="107548.10705368343" />
+  </testsuite>
+</testsuites>

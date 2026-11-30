@@ -1,6 +1,7 @@
 SIM ?= verilator
 PARALLEL ?= 0
-SIM_BUILD ?= sim_build/parallel-$(PARALLEL)
+DOT4_TRACE ?= 1
+SIM_BUILD ?= sim_build/parallel-$(PARALLEL)$(if $(filter 0,$(DOT4_TRACE)),-no-trace)
 TOPLEVEL_LANG = verilog
 PROJECT_ROOT := $(abspath ../..)
 VERILOG_SOURCES = $(PROJECT_ROOT)/rtl/vendor/picorv32.v \
@@ -14,7 +15,9 @@ CUSTOM_SIM_DEPS += $(CURDIR)/fw.hex
 
 ifeq ($(SIM),verilator)
 COMPILE_ARGS += -GPARALLEL="1'b$(PARALLEL)"
+ifeq ($(DOT4_TRACE),1)
 EXTRA_ARGS += --trace --trace-structs --trace-depth 2
+endif
 endif
 
 include $(shell cocotb-config --makefiles)/Makefile.sim

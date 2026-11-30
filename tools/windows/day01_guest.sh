@@ -30,6 +30,11 @@ case "$suite" in
         module=test_dot4_regression
         expected="$regression_checks measure_unit_latency"
         ;;
+    matmul)
+        day=DAY06; label='DOT4 matrix multiply'
+        module=test_matmul
+        expected=firmware_multiplies_matrix
+        ;;
     *) printf 'Unknown test suite: %s\n' "$suite" >&2; exit 2 ;;
 esac
 trap 'rc=$?; printf "\nDOT4_%s_EXIT=%s\n" "$day" "$rc"' EXIT
@@ -67,7 +72,7 @@ else
     mkdir -p "$workspace/rtl"
     cp "$mount_dir/dot4.sv" "$workspace/rtl/dot4.sv"
 fi
-if [ "$suite" = soc ] || [ "$suite" = compare ]; then
+if [ "$suite" = soc ] || [ "$suite" = compare ] || [ "$suite" = matmul ]; then
     mkdir -p "$workspace/rtl/vendor"
     cp "$mount_dir/picorv32.v" "$workspace/rtl/vendor/"
     cp "$mount_dir/dot4_pcpi.sv" "$mount_dir/dot4_soc.sv" "$workspace/rtl/"
@@ -78,6 +83,8 @@ if [ "$suite" = soc ] || [ "$suite" = compare ]; then
         cp "$mount_dir/test_soc.py" "$soc_dir/"
         cp "$mount_dir/test_latency.py" "$test_dir/"
         cp "$mount_dir/fw.hex" "$soc_dir/fw.hex"
+    elif [ "$suite" = matmul ]; then
+        cp "$mount_dir/test_soc.py" "$mount_dir/matrix_fixtures.json" "$test_dir/"
     else
         cp "$mount_dir/fw.hex" "$test_dir/fw.hex"
     fi
@@ -98,9 +105,10 @@ run_test() (
     test_section=$2
     mode=$3
     artifact_prefix=$4
+    trace_enabled=$5
     printf '\nDOT4_%s_BEGIN\n' "$test_section"
     rm -f results.xml dump.vcd
-    make -j2 SIM=verilator "PARALLEL=$mode" "COCOTB_TEST_MODULES=$module"
+    make -j2 SIM=verilator "PARALLEL=$mode" "COCOTB_TEST_MODULES=$module" "DOT4_TRACE=$trace_enabled"
     python - "$expected" "$label" <<'PY'
 import sys
 from xml.etree.ElementTree import parse
@@ -120,27 +128,36 @@ print(f"Verified cocotb results.xml: {quantity} passing {label} test{suffix}")
 PY
     printf 'DOT4_%s_END\n' "$test_section"
     if [ "$suite" != smoke ]; then
-        test -s dump.vcd
         printf '\nDOT4_%sRESULTS_BEGIN\n' "$artifact_prefix"
         cat results.xml
         printf '\nDOT4_%sRESULTS_END\n' "$artifact_prefix"
-        printf '\nDOT4_%sVCD_BEGIN\n' "$artifact_prefix"
-        cat dump.vcd
-        printf '\nDOT4_%sVCD_END\n' "$artifact_prefix"
+        if [ "$trace_enabled" = 1 ]; then
+            test -s dump.vcd
+            printf '\nDOT4_%sVCD_BEGIN\n' "$artifact_prefix"
+            cat dump.vcd
+            printf '\nDOT4_%sVCD_END\n' "$artifact_prefix"
+        fi
     fi
 )
 
 if [ "$suite" = compare ]; then
     module=test_dot4_regression,test_latency
-    run_test "$test_dir" UNIT_SERIAL 0 UNIT_SERIAL_
-    run_test "$test_dir" UNIT_PARALLEL 1 UNIT_PARALLEL_
+    run_test "$test_dir" UNIT_SERIAL 0 UNIT_SERIAL_ 1
+    run_test "$test_dir" UNIT_PARALLEL 1 UNIT_PARALLEL_ 1
     module=test_soc
     expected=firmware_stores_dot4_result
     label='PicoRV32 firmware'
-    run_test "$soc_dir" SOC_SERIAL 0 SOC_SERIAL_
-    run_test "$soc_dir" SOC_PARALLEL 1 SOC_PARALLEL_
+    run_test "$soc_dir" SOC_SERIAL 0 SOC_SERIAL_ 1
+    run_test "$soc_dir" SOC_PARALLEL 1 SOC_PARALLEL_ 1
+elif [ "$suite" = matmul ]; then
+    for depth in 5 8; do
+        cp "$mount_dir/fw-k$depth.hex" "$test_dir/fw.hex"
+        export DOT4_MATRIX_K=$depth
+        run_test "$test_dir" "K${depth}_SERIAL" 0 "K${depth}_SERIAL_" 0
+        run_test "$test_dir" "K${depth}_PARALLEL" 1 "K${depth}_PARALLEL_" 0
+    done
 else
-    run_test "$test_dir" "$section" 0 ''
+    run_test "$test_dir" "$section" 0 '' 1
 fi
 if [ "$suite" = smoke ]; then
     printf '\nDOT4_REFERENCE_BEGIN\n'

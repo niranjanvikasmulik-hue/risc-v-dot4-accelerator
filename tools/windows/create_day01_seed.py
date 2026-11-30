@@ -22,7 +22,7 @@ def main():
     parser.add_argument("project", type=Path)
     parser.add_argument("image", type=Path)
     parser.add_argument("--toolchain-root", type=Path, required=True)
-    parser.add_argument("--suite", choices=("smoke", "dot4", "regression", "soc", "compare"),
+    parser.add_argument("--suite", choices=("smoke", "dot4", "regression", "soc", "compare", "matmul"),
                         default="smoke")
     args = parser.parse_args()
 
@@ -45,13 +45,16 @@ power_state:
   timeout: 30
 """
     metadata = f"instance-id: dot4-{uuid4().hex}\nlocal-hostname: dot4-local\n"
-    test_folder = "dot4" if args.suite in ("regression", "compare") else args.suite
+    test_folder = {"regression": "dot4", "compare": "dot4", "matmul": "soc"}.get(
+        args.suite, args.suite
+    )
     test_name = {
         "smoke": "test_smoke_register.py",
         "dot4": "test_dot4.py",
         "regression": "test_dot4_regression.py",
         "soc": "test_soc.py",
         "compare": "test_dot4_regression.py",
+        "matmul": "test_matmul.py",
     }[args.suite]
     files = {
         "REFERENCE.PY": args.project / "dot4_reference.py",
@@ -64,17 +67,24 @@ power_state:
         files["REGISTER.SV"] = args.project / "tests/smoke/smoke_register.sv"
     else:
         files["DOT4.SV"] = args.project / "rtl/dot4.sv"
-    if args.suite in ("soc", "compare"):
+    if args.suite in ("soc", "compare", "matmul"):
         files["BRIDGE.SV"] = args.project / "rtl/dot4_pcpi.sv"
         files["SOC.SV"] = args.project / "rtl/dot4_soc.sv"
         files["PICO.V"] = args.project / "rtl/vendor/picorv32.v"
+    if args.suite in ("soc", "compare"):
         day = "day05" if args.suite == "compare" else "day04"
         files["FW.HEX"] = args.project / "build" / day / "fw.hex"
     if args.suite == "compare":
         files["LATENCY.PY"] = args.project / "tests/dot4/test_latency.py"
         files["SOCMAKE."] = args.project / "tests/soc/Makefile"
         files["SOCTEST.PY"] = args.project / "tests/soc/test_soc.py"
+    if args.suite == "matmul":
+        files["SOCTEST.PY"] = args.project / "tests/soc/test_soc.py"
+        files["MATRIX.JSN"] = args.project / "tests/soc/matrix_fixtures.json"
+        for depth in (5, 8):
+            files[f"FWK{depth}.HEX"] = args.project / "build" / "day06" / f"k{depth}" / "fw.hex"
 
+    disc_names = {"SOCMAKE.": "soc.Makefile", "FWK5.HEX": "fw-k5.hex", "FWK8.HEX": "fw-k8.hex"}
     iso = PyCdlib()
     iso.new(interchange_level=3, rock_ridge="1.09", joliet=3, vol_ident="CIDATA")
     add_bytes(iso, "USERDATA.", "user-data", config.encode())
@@ -83,7 +93,7 @@ power_state:
         data = path.read_bytes()
         if path.suffix in (".sv", ".v", ".py", ".hex") or path.name == "Makefile":
             data = data.replace(b"\r\n", b"\n")
-        name = "soc.Makefile" if short_name == "SOCMAKE." else path.name
+        name = disc_names.get(short_name, path.name)
         add_bytes(iso, short_name, name, data)
     iso.write(str(args.image))
     iso.close()

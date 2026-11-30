@@ -1,4 +1,4 @@
-"""Assemble the Day 4 ROM and emit a little-endian word image for readmemh."""
+"""Assemble a PicoRV32 program and emit a little-endian word image for readmemh."""
 
 import argparse
 from pathlib import Path
@@ -25,9 +25,14 @@ def write_hex(binary, image):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tool-prefix", default="riscv64-unknown-elf-")
+    parser.add_argument("--source", type=Path, default=Path(__file__).with_name("fw.S"))
+    parser.add_argument("--matrix-k", type=int, help="Define MATRIX_K for a matrix kernel")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    source = Path(__file__).with_name("fw.S").resolve()
+    if args.matrix_k is not None and not 1 <= args.matrix_k <= 64:
+        parser.error("--matrix-k must be between 1 and 64 for the 256-byte input regions")
+    source = args.source.resolve()
+    defines = ("--defsym", f"MATRIX_K={args.matrix_k}") if args.matrix_k is not None else ()
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     suffix = ".exe" if sys.platform == "win32" else ""
@@ -39,7 +44,7 @@ def main():
             executable = args.tool_prefix + tool + suffix
             subprocess.run([executable, *arguments], cwd=staging, check=True, **options)
 
-        run("as", "-march=rv32im", "-mabi=ilp32", "-o", "fw.o", source)
+        run("as", "-march=rv32im", "-mabi=ilp32", *defines, "-o", "fw.o", source)
         run("ld", "-m", "elf32lriscv", "-Ttext=0", "-e", "_start", "-o", "fw.elf", "fw.o")
         run("objcopy", "-O", "binary", "-j", ".text", "fw.elf", "fw.bin")
         with (staging / "fw.lst").open("w", encoding="utf-8") as listing:

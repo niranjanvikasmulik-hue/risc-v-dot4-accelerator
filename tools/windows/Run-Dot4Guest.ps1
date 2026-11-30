@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)]
     [string] $WorkspaceRoot,
     [Parameter(Mandatory)]
-    [ValidateSet('smoke', 'dot4', 'regression', 'soc', 'compare')]
+    [ValidateSet('smoke', 'dot4', 'regression', 'soc', 'compare', 'matmul')]
     [string] $Suite
 )
 
@@ -14,6 +14,7 @@ $workspace = (Resolve-Path -LiteralPath $WorkspaceRoot).Path
 $tools = Join-Path $workspace 'work\dot4-toolchain'
 $day = @{
     smoke = 'day01'; dot4 = 'day02'; regression = 'day03'; soc = 'day04'; compare = 'day05'
+    matmul = 'day06'
 }[$Suite]
 $build = Join-Path $workspace "work\dot4-$day-build"
 $logs = Join-Path $Project 'logs'
@@ -64,12 +65,21 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "Could not create the guest disk ($LASTEXITCODE)" }
     }
 
-    if ($Suite -in @('soc', 'compare')) {
+    if ($Suite -in @('soc', 'compare', 'matmul')) {
         $prefix = Join-Path $tools 'riscv-host\ucrt64\bin\riscv64-unknown-elf-'
         $builder = Join-Path $Project 'firmware\build_fw.py'
         $firmware = Join-Path $Project "build\$day"
-        & $python $builder --tool-prefix $prefix --output-dir $firmware
-        if ($LASTEXITCODE -ne 0) { throw "Firmware build failed ($LASTEXITCODE)" }
+        if ($Suite -eq 'matmul') {
+            $source = Join-Path $Project 'firmware\matmul_dot4.S'
+            foreach ($matrixK in @(5, 8)) {
+                $caseFirmware = Join-Path $firmware "k$matrixK"
+                & $python $builder --tool-prefix $prefix --source $source --matrix-k $matrixK --output-dir $caseFirmware
+                if ($LASTEXITCODE -ne 0) { throw "Firmware build for K=$matrixK failed ($LASTEXITCODE)" }
+            }
+        } else {
+            & $python $builder --tool-prefix $prefix --output-dir $firmware
+            if ($LASTEXITCODE -ne 0) { throw "Firmware build failed ($LASTEXITCODE)" }
+        }
     }
 
     $seed = Join-Path $tools "$day-seed.iso"
@@ -121,6 +131,17 @@ try {
             VCD = 'day04-pcpi.vcd'
             VERSIONS = 'day04-linux-tool-versions.txt'
         }
+    } elseif ($Suite -eq 'matmul') {
+        $matrixFiles = [ordered]@{ VERSIONS = 'day06-linux-tool-versions.txt' }
+        foreach ($matrixK in @(5, 8)) {
+            foreach ($mode in @('serial', 'parallel')) {
+                $key = 'K{0}_{1}' -f $matrixK, $mode.ToUpperInvariant()
+                $stem = 'day06-k{0}-{1}' -f $matrixK, $mode
+                $matrixFiles[$key] = "$stem.log"
+                $matrixFiles["$($key)_RESULTS"] = "$stem.xml"
+            }
+        }
+        $matrixFiles
     } else {
         $comparisonFiles = [ordered]@{ VERSIONS = 'day05-linux-tool-versions.txt' }
         foreach ($kind in @('unit', 'soc')) {
