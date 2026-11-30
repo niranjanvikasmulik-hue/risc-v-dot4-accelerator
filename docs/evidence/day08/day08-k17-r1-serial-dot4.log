@@ -1,0 +1,32 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/opt/dot4-project/tests/benchmark'
+rm -f results.xml
+COCOTB_TEST_MODULES=test_matrix_timing COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=dot4_soc TOPLEVEL_LANG=verilog \
+         sim_build/parallel-0-no-trace/Vtop     
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.16 interpreter at /opt/dot4-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.042 2025-11-02
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796035648
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /opt/dot4-venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_matrix_timing.timed_matrix_job (1/1)
+     0.00ns INFO     cocotb.dot4_soc                    K=17 masks=['0xf', '0xf', '0xf', '0xf', '0x1'] packed_vector_bytes=20
+     0.00ns INFO     cocotb.dot4_soc                    C[0,0] tail lhs=0x63636381 rhs=0x636363c4 masked=7620 full_mask=37023
+  2101.00ns INFO     cocotb.dot4_soc                    Checked C[0,0] first at 0x10000200 = 1651
+ 32181.00ns INFO     cocotb.dot4_soc                    Signed C = [[1651, 20167, 35335, 15079], [22635, 41513, -6434, -28770], [16745, 876, -6141, -6821], [15002, 9892, 17277, 23298]]
+ 32181.00ns INFO     cocotb.dot4_soc                    ROM sha256=9a5e6dc1bde126cadfd1f254251f094a1d31a54611de8a8b7a7de1857b0902ad
+ 32181.00ns INFO     cocotb.dot4_soc                    PASS timed mode=serial_dot4 K=17 start_cycle=20 first_read_cycle=43 last_store_cycle=3177 done_cycle=3203 job_cycles=3183 data_reads=160 dot4_writebacks=80 fast_mul_writebacks=0 c_stores=16 markers=2 trap=0
+ 32181.00ns INFO     cocotb.regression                  test_matrix_timing.timed_matrix_job passed
+ 32181.00ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_matrix_timing.timed_matrix_job   PASS       32181.00           0.46      70709.26  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                     32181.00           0.46      70481.11  **
+                                                        *********************************************************************************************
+                                                        
+- :0: Verilog $finish
+make[1]: Leaving directory '/opt/dot4-project/tests/benchmark'
+Verified cocotb results.xml: one passing cycle benchmark test

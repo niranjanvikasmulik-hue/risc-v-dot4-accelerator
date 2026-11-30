@@ -40,6 +40,11 @@ case "$suite" in
         module=test_matrix_timing
         expected=timed_matrix_job
         ;;
+    benchmark)
+        day=DAY08; label='cycle benchmark'
+        module=test_matrix_timing
+        expected=timed_matrix_job
+        ;;
     *) printf 'Unknown test suite: %s\n' "$suite" >&2; exit 2 ;;
 esac
 trap 'rc=$?; printf "\nDOT4_%s_EXIT=%s\n" "$day" "$rc"' EXIT
@@ -77,7 +82,8 @@ else
     mkdir -p "$workspace/rtl"
     cp "$mount_dir/dot4.sv" "$workspace/rtl/dot4.sv"
 fi
-if [ "$suite" = soc ] || [ "$suite" = compare ] || [ "$suite" = matmul ] || [ "$suite" = timing ]; then
+if [ "$suite" = soc ] || [ "$suite" = compare ] || [ "$suite" = matmul ] ||
+   [ "$suite" = timing ] || [ "$suite" = benchmark ]; then
     mkdir -p "$workspace/rtl/vendor"
     cp "$mount_dir/picorv32.v" "$workspace/rtl/vendor/"
     cp "$mount_dir/dot4_pcpi.sv" "$mount_dir/dot4_soc.sv" "$workspace/rtl/"
@@ -88,9 +94,9 @@ if [ "$suite" = soc ] || [ "$suite" = compare ] || [ "$suite" = matmul ] || [ "$
         cp "$mount_dir/test_soc.py" "$soc_dir/"
         cp "$mount_dir/test_latency.py" "$test_dir/"
         cp "$mount_dir/fw.hex" "$soc_dir/fw.hex"
-    elif [ "$suite" = matmul ] || [ "$suite" = timing ]; then
+    elif [ "$suite" = matmul ] || [ "$suite" = timing ] || [ "$suite" = benchmark ]; then
         cp "$mount_dir/test_soc.py" "$mount_dir/matrix_fixtures.json" "$test_dir/"
-        if [ "$suite" = timing ]; then
+        if [ "$suite" = timing ] || [ "$suite" = benchmark ]; then
             cp "$mount_dir/test_matmul.py" "$test_dir/"
         fi
     else
@@ -148,6 +154,19 @@ PY
     fi
 )
 
+run_timed_modes() (
+    firmware_stem=$1
+    section_prefix=$2
+    cp "$mount_dir/$firmware_stem-scalar.hex" "$test_dir/fw.hex"
+    export DOT4_TIMED_MODE=scalar
+    run_test "$test_dir" "$section_prefix"SCALAR 0 "$section_prefix"SCALAR_ 0
+    cp "$mount_dir/$firmware_stem-dot4.hex" "$test_dir/fw.hex"
+    export DOT4_TIMED_MODE=serial_dot4
+    run_test "$test_dir" "$section_prefix"SERIAL_DOT4 0 "$section_prefix"SERIAL_DOT4_ 0
+    export DOT4_TIMED_MODE=parallel_dot4
+    run_test "$test_dir" "$section_prefix"PARALLEL_DOT4 1 "$section_prefix"PARALLEL_DOT4_ 0
+)
+
 if [ "$suite" = compare ]; then
     module=test_dot4_regression,test_latency
     run_test "$test_dir" UNIT_SERIAL 0 UNIT_SERIAL_ 1
@@ -165,14 +184,15 @@ elif [ "$suite" = matmul ]; then
         run_test "$test_dir" "K${depth}_PARALLEL" 1 "K${depth}_PARALLEL_" 0
     done
 elif [ "$suite" = timing ]; then
-    cp "$mount_dir/fw-scalar.hex" "$test_dir/fw.hex"
-    export DOT4_TIMED_MODE=scalar
-    run_test "$test_dir" SCALAR 0 SCALAR_ 0
-    cp "$mount_dir/fw-dot4.hex" "$test_dir/fw.hex"
-    export DOT4_TIMED_MODE=serial_dot4
-    run_test "$test_dir" SERIAL_DOT4 0 SERIAL_DOT4_ 0
-    export DOT4_TIMED_MODE=parallel_dot4
-    run_test "$test_dir" PARALLEL_DOT4 1 PARALLEL_DOT4_ 0
+    export DOT4_MATRIX_K=8
+    run_timed_modes fw ''
+elif [ "$suite" = benchmark ]; then
+    for depth in 8 17; do
+        export DOT4_MATRIX_K=$depth
+        for trial in 1 2; do
+            run_timed_modes "fw-k$depth" "K${depth}_R${trial}_"
+        done
+    done
 else
     run_test "$test_dir" "$section" 0 '' 1
 fi

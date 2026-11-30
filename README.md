@@ -14,7 +14,9 @@ Day 6 runs a signed INT8 matrix multiply on PicoRV32. Both DOT4 modes produce al
 
 Day 7 adds an RV32M scalar baseline using signed byte loads and PicoRV32's fast multiplier. The timing test compares one K=8 trial per mode and counts rising edges between accepted start and done writes.
 
-## Day 1–7 schedule and results
+Day 8 repeats the scalar, serial DOT4, and parallel DOT4 measurements at K=8 and K=17. The benchmark collector checks both trials for each mode before publishing a CSV with job cycles and speedup versus scalar at the same K.
+
+## Day 1–8 schedule and results
 
 | Day | Schedule PDF |
 | --- | --- |
@@ -25,6 +27,7 @@ Day 7 adds an RV32M scalar baseline using signed byte loads and PicoRV32's fast 
 | 5 | [Parallel datapath](docs/schedule/day-05-dec-13-parallel-datapath.pdf) |
 | 6 | [Matrix multiply](docs/schedule/day-06-dec-14-matrix-multiply.pdf) |
 | 7 | [Scalar baseline](docs/schedule/day-07-dec-15-scalar-baseline.pdf) |
+| 8 | [Cycle benchmarks](docs/schedule/day-08-dec-16-cycle-benchmarks.pdf) |
 
 The [verification archive](docs/evidence/README.md) contains the simulator logs, test reports, VCD waveforms, and built firmware from the Windows workstation.
 
@@ -53,6 +56,10 @@ The [verification archive](docs/evidence/README.md) contains the simulator logs,
 - [Day 7 scalar baseline report](docs/day-07-scalar-baseline-report.pdf)
 - [Day 7 step-by-step walkthrough](docs/day-07-step-by-step.pdf)
 - [Day 7 accepted marker edges and results](docs/day-07-results.txt)
+- [Day 8 benchmark report](docs/day-08-benchmark-report.pdf)
+- [Day 8 step-by-step walkthrough](docs/day-08-step-by-step.pdf)
+- [Day 8 cycle and speedup CSV](docs/day-08-cycles.csv)
+- [Day 8 benchmark results and methodology](docs/day-08-results.txt)
 
 ## Run on Linux
 
@@ -149,6 +156,7 @@ Open a regular PowerShell terminal in this folder and run:
 .\Run-Day05.ps1
 .\Run-Day06.ps1
 .\Run-Day07.ps1
+.\Run-Day08.ps1
 ```
 
 This uses the portable QEMU tools and Alpine guest under the original workspace's `work/` directory. The launcher stages the current source, runs the checks, saves local logs, and shuts the guest down. `-WorkspaceRoot` can point to that existing toolchain workspace if the repository is moved. To use the installed native Windows Icarus environment, run `.\Run-Day01.ps1 -Simulator Icarus`.
@@ -163,6 +171,14 @@ Day 6 builds the K=5 and K=8 ROMs in `build/day06/` and runs each image in both 
 
 Day 7 builds the scalar and DOT4 K=8 ROMs in `build/day07/` and runs scalar, serial DOT4, and parallel DOT4 in one guest session. The three logs and XML reports in `logs/` use stems `day07-scalar`, `day07-serial-dot4`, and `day07-parallel-dot4`. Each passing log includes the accepted marker edges, their cycle difference, the result matrix, and the counts of data reads and arithmetic writebacks.
 
+Day 8 runs two independent simulation trials per mode and depth. It exports the twelve log and XML pairs in `logs/` and writes the verified table to `build/day08/cycles.csv`. Both DOT4 modes use the same ROM at each depth. The K=8 case uses the existing fixed fixture. The K=17 case uses the checked-in seed 1708 fixture with a one-lane tail.
+
+Rebuild the CSV from the archived evidence with Python on Windows or Linux.
+
+```text
+python benchmark_cycles.py --logs docs/evidence/day08 --firmware docs/evidence/day08/firmware --output build/day08/archive-check.csv
+```
+
 ## Files
 
 | Location | Purpose |
@@ -175,6 +191,7 @@ Day 7 builds the scalar and DOT4 K=8 ROMs in `build/day07/` and runs scalar, ser
 | `firmware/` and `tests/soc/` | Bare-metal smoke program, ROM builder, and CPU integration test |
 | `firmware/matmul_dot4.S` and `tests/soc/test_matmul.py` | 4-by-4 RV32 matrix kernel and transaction scoreboard |
 | `firmware/matmul_scalar.S` and `tests/soc/test_matrix_timing.py` | Scalar RV32M kernel and marker-to-marker timing test |
+| `benchmark_cycles.py` | Validates the twelve Day 8 trials and writes the cycle and speedup CSV |
 | `dot4_reference.py` | Signed dot product, byte packing, and matrix reference |
 | `tools/windows/` | Scripts that stage and run the workspace-local Linux guest |
 | `docs/` | Reports, walkthroughs, verification records, and captured DOT4 traces |

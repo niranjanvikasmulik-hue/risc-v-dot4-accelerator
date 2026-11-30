@@ -1,0 +1,52 @@
+
+fw.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	10000437          	lui	s0,0x10000
+   4:	00040493          	mv	s1,s0
+   8:	20040913          	addi	s2,s0,512 # 10000200 <__global_pointer$+0xfffe94c>
+   c:	00400993          	li	s3,4
+  10:	40042023          	sw	zero,1024(s0)
+  14:	10040a13          	addi	s4,s0,256
+  18:	00400a93          	li	s5,4
+  1c:	00048293          	mv	t0,s1
+  20:	000a0313          	mv	t1,s4
+  24:	00000393          	li	t2,0
+  28:	00400e13          	li	t3,4
+  2c:	00028e83          	lb	t4,0(t0)
+  30:	00030f03          	lb	t5,0(t1)
+  34:	03ee8fb3          	mul	t6,t4,t5
+  38:	01f383b3          	add	t2,t2,t6
+  3c:	00128e83          	lb	t4,1(t0)
+  40:	00130f03          	lb	t5,1(t1)
+  44:	03ee8fb3          	mul	t6,t4,t5
+  48:	01f383b3          	add	t2,t2,t6
+  4c:	00228e83          	lb	t4,2(t0)
+  50:	00230f03          	lb	t5,2(t1)
+  54:	03ee8fb3          	mul	t6,t4,t5
+  58:	01f383b3          	add	t2,t2,t6
+  5c:	00328e83          	lb	t4,3(t0)
+  60:	00330f03          	lb	t5,3(t1)
+  64:	03ee8fb3          	mul	t6,t4,t5
+  68:	01f383b3          	add	t2,t2,t6
+  6c:	00428293          	addi	t0,t0,4
+  70:	00430313          	addi	t1,t1,4
+  74:	fffe0e13          	addi	t3,t3,-1
+  78:	fa0e1ae3          	bnez	t3,2c <VECTOR_BYTES+0x18>
+  7c:	00028e83          	lb	t4,0(t0)
+  80:	00030f03          	lb	t5,0(t1)
+  84:	03ee8fb3          	mul	t6,t4,t5
+  88:	01f383b3          	add	t2,t2,t6
+  8c:	00792023          	sw	t2,0(s2)
+  90:	00490913          	addi	s2,s2,4
+  94:	014a0a13          	addi	s4,s4,20
+  98:	fffa8a93          	addi	s5,s5,-1
+  9c:	f80a90e3          	bnez	s5,1c <VECTOR_BYTES+0x8>
+  a0:	01448493          	addi	s1,s1,20
+  a4:	fff98993          	addi	s3,s3,-1
+  a8:	f60996e3          	bnez	s3,14 <VECTOR_BYTES>
+  ac:	40042223          	sw	zero,1028(s0)
+  b0:	0000006f          	j	b0 <VECTOR_BYTES+0x9c>

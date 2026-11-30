@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796035617" />
+    <testcase name="timed_matrix_job" classname="test_matrix_timing" file="/opt/dot4-project/tests/benchmark/test_matrix_timing.py" lineno="15" time="0.2191944122314453" sim_time_ns="17141.0" ratio_time="78199.98614700533" />
+  </testsuite>
+</testsuites>

@@ -23,7 +23,7 @@ def main():
     parser.add_argument("image", type=Path)
     parser.add_argument("--toolchain-root", type=Path, required=True)
     parser.add_argument(
-        "--suite", choices=("smoke", "dot4", "regression", "soc", "compare", "matmul", "timing"),
+        "--suite", choices=("smoke", "dot4", "regression", "soc", "compare", "matmul", "timing", "benchmark"),
         default="smoke",
     )
     args = parser.parse_args()
@@ -47,9 +47,10 @@ power_state:
   timeout: 30
 """
     metadata = f"instance-id: dot4-{uuid4().hex}\nlocal-hostname: dot4-local\n"
-    test_folder = {"regression": "dot4", "compare": "dot4", "matmul": "soc", "timing": "soc"}.get(
-        args.suite, args.suite
-    )
+    test_folder = {
+        "regression": "dot4", "compare": "dot4", "matmul": "soc",
+        "timing": "soc", "benchmark": "soc",
+    }.get(args.suite, args.suite)
     test_name = {
         "smoke": "test_smoke_register.py",
         "dot4": "test_dot4.py",
@@ -58,6 +59,7 @@ power_state:
         "compare": "test_dot4_regression.py",
         "matmul": "test_matmul.py",
         "timing": "test_matrix_timing.py",
+        "benchmark": "test_matrix_timing.py",
     }[args.suite]
     files = {
         "REFERENCE.PY": args.project / "dot4_reference.py",
@@ -70,7 +72,7 @@ power_state:
         files["REGISTER.SV"] = args.project / "tests/smoke/smoke_register.sv"
     else:
         files["DOT4.SV"] = args.project / "rtl/dot4.sv"
-    if args.suite in ("soc", "compare", "matmul", "timing"):
+    if args.suite in ("soc", "compare", "matmul", "timing", "benchmark"):
         files["BRIDGE.SV"] = args.project / "rtl/dot4_pcpi.sv"
         files["SOC.SV"] = args.project / "rtl/dot4_soc.sv"
         files["PICO.V"] = args.project / "rtl/vendor/picorv32.v"
@@ -81,14 +83,15 @@ power_state:
         files["LATENCY.PY"] = args.project / "tests/dot4/test_latency.py"
         files["SOCMAKE."] = args.project / "tests/soc/Makefile"
         files["SOCTEST.PY"] = args.project / "tests/soc/test_soc.py"
-    if args.suite in ("matmul", "timing"):
+    if args.suite in ("matmul", "timing", "benchmark"):
         files["SOCTEST.PY"] = args.project / "tests/soc/test_soc.py"
         files["MATRIX.JSN"] = args.project / "tests/soc/matrix_fixtures.json"
     if args.suite == "matmul":
         for depth in (5, 8):
             files[f"FWK{depth}.HEX"] = args.project / "build" / "day06" / f"k{depth}" / "fw.hex"
-    if args.suite == "timing":
+    if args.suite in ("timing", "benchmark"):
         files["MATMUL.PY"] = args.project / "tests/soc/test_matmul.py"
+    if args.suite == "timing":
         for kernel in ("scalar", "dot4"):
             files[f"{kernel.upper()}.HEX"] = args.project / "build" / "day07" / kernel / "fw.hex"
 
@@ -99,6 +102,13 @@ power_state:
         "SCALAR.HEX": "fw-scalar.hex",
         "DOT4.HEX": "fw-dot4.hex",
     }
+    if args.suite == "benchmark":
+        for depth in (8, 17):
+            for kernel in ("scalar", "dot4"):
+                short_name = f"{kernel[0].upper()}{depth}.HEX"
+                files[short_name] = args.project / "build/day08" / f"k{depth}" / kernel / "fw.hex"
+                disc_names[short_name] = f"fw-k{depth}-{kernel}.hex"
+
     iso = PyCdlib()
     iso.new(interchange_level=3, rock_ridge="1.09", joliet=3, vol_ident="CIDATA")
     add_bytes(iso, "USERDATA.", "user-data", config.encode())

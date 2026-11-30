@@ -1,0 +1,63 @@
+RISC-V DOT4 accelerator
+Day 8 cycle benchmarks
+
+Windows command       .\Run-Day08.ps1
+Guest exit            DOT4_DAY08_EXIT=0
+Simulation            Verilator 5.042, cocotb 2.0.1, Alpine Linux 3.23.4
+Workloads             M=N=4 at K=8 and K=17
+Fixtures              K=8 fixed manual input, K=17 seed 1708 and tail pad 99
+Trials                Two independent simulator processes per configuration
+Verification          All 12 matched signed C, each pair matched all four edges
+
+Start and done are accepted word stores at 0x10000400 and 0x10000404.
+Job cycles = done minus start. Fixture preload precedes reset release.
+Speedup = scalar job cycles / mode job cycles at the same depth.
+
+ K  Mode                  Start   Read 1  Last store    Done    Cycles      Speedup
+ 8  Scalar RV32M         20       43        3401    3427      3407     1.000000
+ 8  Serial DOT4          20       43        1673    1699      1679     2.029184
+ 8  Parallel DOT4        20       43        1609    1635      1615     2.109598
+17  Scalar RV32M         20       43        6585    6611      6591     1.000000
+17  Serial DOT4          20       43        3177    3203      3183     2.070688
+17  Parallel DOT4        20       43        3017    3043      3023     2.180284
+
+ K  Mode                 Data reads    Fast mul WB     DOT4 WB    C stores
+ 8  Scalar RV32M           256           128           0          16
+ 8  Serial DOT4             64             0          32          16
+ 8  Parallel DOT4           64             0          32          16
+17  Scalar RV32M           544           272           0          16
+17  Serial DOT4            160             0          80          16
+17  Parallel DOT4          160             0          80          16
+
+At K=8, packed DOT4 reduces input reads from 256 to 64 and replaces 128 scalar
+multiplies with 32 DOT4 instructions, giving serial DOT4 a 2.03x cycle speedup.
+The parallel datapath saves 64 clocks at K=8 and 160 at K=17 under identical
+DOT4 firmware per depth, matching two fewer unit-latency clocks per DOT4.
+
+K=17 uses masks 0xf, 0xf, 0xf, 0xf, 0x1 and a 20-byte input vector stride.
+The scalar tail executes one lb pair and one mul. The DOT4 tail at PC 0x54
+is 0x03ee8f8b. For C[0,0], the poisoned tail is 7620 with mask 0x1 and would
+be 37023 with mask 0xf. All six K=17 trials stored the same signed C matrix.
+
+Firmware SHA-256 (fw.hex uses normalized LF line endings)
+  K=8 scalar (41 program words)
+    fw.bin  3b614b116abd9db27b9517f389b6e4d6207d722b78defec76af2f419e69c1112
+    fw.hex  68c9e9c9f6137978f1236157dcaabe1865988e43349a976673df67a6fdfbda06
+  K=8 dot4 (29 program words)
+    fw.bin  dee6592c0e90a0e88c4cd4489b5800449406a89ff104eb9d45753e6a96804f7f
+    fw.hex  9f12e34ef549e34250d098db53c0962fd9e73805323329c59eb82a55989276db
+  K=17 scalar (45 program words)
+    fw.bin  0accd06c7465ffa02beabc215f0491fbe4fcb011109ef11f5e6fa67d40e6a9be
+    fw.hex  e103775196ff868eb313dfa6596e655d967217a6b7e22b9fb09d4d7a55b2619e
+  K=17 dot4 (33 program words)
+    fw.bin  c8e9b8041a3355750ad3822474c26df9d716a72526e9e678d87576b6a6ac2f08
+    fw.hex  9a5e6dc1bde126cadfd1f254251f094a1d31a54611de8a8b7a7de1857b0902ad
+
+The K=8 raw binaries match the Day 7 output. The two DOT4 variants use a
+single fw.hex per depth. The archived log and ROM checks rebuild the CSV
+byte for byte. The collector rejected five deliberately invalid copies of
+the evidence and preserved the previous output in each case.
+
+Results CSV            docs/day-08-cycles.csv
+Inputs and signed C    tests/soc/matrix_fixtures.json
+Run evidence           docs/evidence/day08/

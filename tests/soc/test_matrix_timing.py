@@ -1,14 +1,15 @@
-"""Time one correct K=8 matrix job between accepted marker writes."""
+"""Time one verified matrix job between accepted marker writes."""
 
+from hashlib import sha256
 import os
+from pathlib import Path
 
 import cocotb
 
-from test_matmul import check_matrix_job
+from test_matmul import SIZE, check_matrix_job
 
 
 PARALLEL_FOR_MODE = {"scalar": 0, "serial_dot4": 0, "parallel_dot4": 1}
-EXPECTED_COUNTS = {"scalar": (256, 0, 128, 16), "dot4": (64, 32, 0, 16)}
 
 
 @cocotb.test()
@@ -17,11 +18,18 @@ async def timed_matrix_job(dut):
     parallel = int(os.environ["DOT4_SOC_PARALLEL"])
     assert parallel == PARALLEL_FOR_MODE[mode], f"{mode} cannot run with PARALLEL={parallel}"
 
-    k = 8
+    k = int(os.environ.get("DOT4_MATRIX_K", "8"))
     scalar = mode == "scalar"
     run = await check_matrix_job(dut, k, scalar=scalar)
+    outputs = SIZE * SIZE
+    dot4_operations = 0 if scalar else outputs * ((k + 3) // 4)
+    fast_mul_operations = outputs * k if scalar else 0
+    operand_reads = 2 * (dot4_operations + fast_mul_operations)
     counts = (run.data_reads, run.dot4_writebacks, run.fast_mul_writebacks, run.c_stores)
-    assert counts == EXPECTED_COUNTS["scalar" if scalar else "dot4"]
+    assert counts == (operand_reads, dot4_operations, fast_mul_operations, outputs)
+
+    rom = Path("fw.hex").read_text(encoding="ascii")
+    dut._log.info("ROM sha256=%s", sha256(rom.encode("ascii")).hexdigest())
     job_cycles = run.done_cycle - run.start_cycle
     dut._log.info(
         "PASS timed mode=%s K=%d start_cycle=%d first_read_cycle=%d last_store_cycle=%d "
