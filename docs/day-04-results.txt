@@ -1,0 +1,33 @@
+RISC-V DOT4 accelerator
+Day 4 verification record | 30 November 2026
+
+PicoRV32 commit     ef203c2b0a3fb793280f5114941416c425c5b461
+Windows entry      .\Run-Day04.ps1
+Firmware tools     GNU RISC-V Binutils 2.47.20260726
+Simulation tools   Verilator 5.042, cocotb 2.0.1, Alpine Linux 3.23.4
+Test               firmware_stores_dot4_result
+Result             TESTS=1 PASS=1 FAIL=0 SKIP=0 at 570.00 ns
+Guest exit         DOT4_DAY04_EXIT=0
+
+  Event                                Simulated time
+  First accepted ROM fetch, address 0           60 ns
+  Accepted start marker, 0x10000400             260 ns
+  Bridge accepts the serial DOT4 request        290 ns
+  CPU accepts PCPI writeback of 0x00010000       340 ns
+  Accepted RAM store at 0x10000200              400 ns
+  Accepted stop marker, 0x10000404              450 ns
+
+The instruction word at ROM address 0x18 is 0x1e62838b. Both operands
+were 0x80808080 and the mask was 0xf. The bridge launched one operation.
+PCPI wait was sampled on five rising edges. The CPU then wrote t2
+once and issued one full-word RAM store of 65536. The RAM entry at
+word index 128 read back as 0x00010000. Both marker writes were
+acknowledged. Four loop fetches followed the stop marker, with no trap
+throughout the 570 ns simulation.
+
+Built firmware         build/day04/fw.o, fw.elf, fw.bin, fw.lst, fw.hex
+Saved full trace       docs/day-04-pcpi.vcd
+Fresh local run files  logs/day04-verilator-soc.log
+                       logs/day04-results.xml
+                       logs/day04-pcpi.vcd
+                       logs/day04-linux-tool-versions.txt

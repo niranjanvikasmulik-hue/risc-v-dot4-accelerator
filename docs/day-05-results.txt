@@ -1,0 +1,41 @@
+RISC-V DOT4 accelerator
+Day 5 parallel datapath verification
+
+Windows command     .\Run-Day05.ps1
+Simulation tools   Verilator 5.042, cocotb 2.0.1, Alpine Linux 3.23.4
+Simulated clock    10 ns period
+Guest exit         DOT4_DAY05_EXIT=0
+
+                        Serial             Parallel
+Compile-time setting    PARALLEL=0         PARALLEL=1
+RTL multipliers         1                  4
+Clocks to first valid   4                  2
+Full-mask result        0x00010000         0x00010000
+Partial-mask result     0x00004002         0x00004002
+Unit tests              4 pass, 0 fail     4 pass, 0 fail
+Firmware tests          1 pass, 0 fail     1 pass, 0 fail
+Reset during work       after 2 edges      after 1 edge
+
+Unit latency counts rising edges after the request handshake until
+rsp_valid first appears. The measurement keeps rsp_ready high and
+checks both full- and partial-mask inputs. The Day 3 regression in
+each mode checks all 16 masks, signed corners, 16 seeded pairs
+(seed 0xd074), three-edge backpressure, reset, and recovery.
+
+PicoRV32 event                     Serial          Parallel
+Engine request accepted             290 ns           290 ns
+CPU accepts PCPI writeback           340 ns           320 ns
+Accepted RAM store                  400 ns           380 ns
+PCPI wait edges                       5                3
+
+Both SoC runs use the same firmware image and custom instruction
+0x1e62838b. The byte-for-byte firmware comparison against Day 4 passed.
+Each run wrote back once, stored 65536 once at 0x10000200, verified RAM
+word 128, recorded both markers, and finished without a CPU trap.
+
+Saved unit waveforms  docs/day-05-unit-serial.vcd
+                      docs/day-05-unit-parallel.vcd
+Per-run evidence      logs/day05-unit-serial.{log,xml,vcd}
+                      logs/day05-unit-parallel.{log,xml,vcd}
+                      logs/day05-soc-serial.{log,xml,vcd}
+                      logs/day05-soc-parallel.{log,xml,vcd}

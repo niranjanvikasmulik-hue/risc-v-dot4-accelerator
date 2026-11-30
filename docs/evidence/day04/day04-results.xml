@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796019829" />
+    <testcase name="firmware_stores_dot4_result" classname="test_soc" file="/opt/dot4-project/tests/soc/test_soc.py" lineno="67" time="0.032192230224609375" sim_time_ns="570.0" ratio_time="17706.13579808034" />
+  </testsuite>
+</testsuites>

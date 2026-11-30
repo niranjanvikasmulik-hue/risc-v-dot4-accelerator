@@ -3,6 +3,12 @@ __pycache__/
 sim_build/
 results.xml
 *.vcd
+!docs/day-02-dot4.vcd
+!docs/day-03-dot4-regression.vcd
+!docs/day-04-pcpi.vcd
+!docs/day-05-unit-*.vcd
+!docs/evidence/**/*.vcd
+tests/soc/fw.*
 *.fst
 build/
 logs/

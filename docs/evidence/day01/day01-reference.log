@@ -1,0 +1,4 @@
+All four -128 x -128 products: 65536
+All lanes masked: 0
+Lanes 0 and 2 active: 16386
+One matrix result with poisoned tail padding: 346

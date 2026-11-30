@@ -1,0 +1,30 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/opt/dot4-project/tests/smoke'
+/usr/bin/verilator -cc --exe -Mdir sim_build --top-module smoke_register --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/opt/dot4-venv/lib/python3.12/site-packages/cocotb/libs -L/opt/dot4-venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator"  /opt/dot4-project/tests/smoke/smoke_register.sv /opt/dot4-venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.042 2025-11-02 rev UNKNOWN.REV
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 0.004 s (elab=0.000, cvt=0.000, bld=0.000); cpu 0.003 s on 1 threads; alloced 15.527 MB
+rm -f results.xml
+COCOTB_TEST_MODULES=test_smoke_register COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=smoke_register TOPLEVEL_LANG=verilog \
+         sim_build/Vtop     
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.16 interpreter at /opt/dot4-venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO    [49m[39m cocotb                             Running on Verilator version 5.042 2025-11-02[49m[39m
+     0.00ns INFO    [49m[39m cocotb                             Seeding Python random module with 1796019584[49m[39m
+     0.00ns INFO    [49m[39m cocotb                             Initialized cocotb v2.0.1 from /opt/dot4-venv/lib/python3.12/site-packages/cocotb[49m[39m
+     0.00ns INFO    [49m[39m cocotb.regression                  pytest not found, install it to enable better AssertionError messages[49m[39m
+     0.00ns INFO    [49m[39m cocotb                             Running tests[49m[39m
+     0.00ns INFO    [49m[39m cocotb.regression                  [34mrunning[49m[39m test_smoke_register.register_resets_captures_and_holds (1/1)[49m[39m
+    50.00ns INFO    [49m[39m cocotb.regression                  test_smoke_register.register_resets_captures_and_holds [32mpassed[49m[39m[49m[39m
+    50.00ns INFO    [49m[39m cocotb.regression                  ****************************************************************************************************************
+                                                        ** TEST                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************************
+                                                        ** test_smoke_register.register_resets_captures_and_holds  [32m PASS [49m[39m         50.00           0.00      32032.26  **
+                                                        ****************************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                           50.00           0.01       5796.76  **
+                                                        ****************************************************************************************************************
+                                                        [49m[39m
+- :0: Verilog $finish
+make[1]: Leaving directory '/opt/dot4-project/tests/smoke'
+Verified cocotb results.xml: one passing smoke test

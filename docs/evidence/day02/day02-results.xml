@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796019663" />
+    <testcase name="directed_vectors" classname="test_dot4" file="/opt/dot4-project/tests/dot4/test_dot4.py" lineno="69" time="0.00649714469909668" sim_time_ns="220.0" ratio_time="33861.02821914792" />
+  </testsuite>
+</testsuites>

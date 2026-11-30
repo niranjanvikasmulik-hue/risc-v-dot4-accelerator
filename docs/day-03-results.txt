@@ -1,0 +1,42 @@
+RISC-V DOT4 accelerator
+Day 3 verification record | 30 November 2026
+
+Run command on Windows    .\Run-Day03.ps1
+Run command on Linux      make -C tests/dot4 SIM=verilator COCOTB_TEST_MODULES=test_dot4_regression
+Environment               Alpine Linux 3.23.4, QEMU 11.1.3 with Windows WHPX
+Tools                     Verilator 5.042, cocotb 2.0.1, Python 3.12.16
+                          GCC 15.2.0, GNU Make 4.4.1
+Regression vector seed    0xd074
+Overall                   TESTS=3 PASS=3 FAIL=0 SKIP=0 at 2470.00 ns
+Guest exit                DOT4_DAY03_EXIT=0
+
+Test                                 Accepted   Retired   Canceled
+check_masks_extremes_and_seed              34        34          0
+check_three_cycle_stall                     2         2          0
+check_reset_cancels_request                 2         1          1
+Total                                      38        37          1
+
+Arithmetic
+  A=0x04807fff and B=0x03807ffe exercised every mask from 0x0 to 0xf.
+  Mask 0x5 returned 16386 (0x00004002). The signed extremes returned
+  65536 (0x00010000) and -65024 (0xffff0200). The 16 seeded pairs used
+  nonzero masks and matched the Python reference.
+
+Captured stall edges (ns on the complete VCD timeline)
+  First accepted    2080.001           First valid    2120.001
+  Held edges        2130.001, 2140.001, 2150.001
+  First retired     2160.001           Next accepted  2170.001
+  The second request stayed valid and blocked through release.
+  The first response held 0x00004002 and transferred exactly once.
+
+Captured reset edges (ns on the complete VCD timeline)
+  Accepted          2250.002           Reset sampled  2280.002
+  Reset followed two arithmetic edges and canceled one request.
+  After 12 quiet edges, a fresh request was accepted at 2410.002.
+  Its result was 0x00004002, retired at 2460.002.
+
+Saved full trace          docs/day-03-dot4-regression.vcd
+Fresh local run files    logs/day03-verilator-regression.log
+                         logs/day03-results.xml
+                         logs/day03-dot4-regression.vcd
+                         logs/day03-linux-tool-versions.txt

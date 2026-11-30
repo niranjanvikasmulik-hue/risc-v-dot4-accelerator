@@ -1,0 +1,19 @@
+
+fw.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	808082b7          	lui	t0,0x80808
+   4:	08028293          	addi	t0,t0,128 # 80808080 <__global_pointer$+0x80806858>
+   8:	80808337          	lui	t1,0x80808
+   c:	08030313          	addi	t1,t1,128 # 80808080 <__global_pointer$+0x80806858>
+  10:	10000e37          	lui	t3,0x10000
+  14:	400e2023          	sw	zero,1024(t3) # 10000400 <__global_pointer$+0xfffebd8>
+  18:	1e62838b          	.insn	4, 0x1e62838b
+  1c:	207e2023          	sw	t2,512(t3)
+  20:	400e2223          	sw	zero,1028(t3)
+
+00000024 <done>:
+  24:	0000006f          	j	24 <done>

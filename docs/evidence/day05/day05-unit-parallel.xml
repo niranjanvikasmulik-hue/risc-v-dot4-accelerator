@@ -1,0 +1,9 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796019429" />
+    <testcase name="check_masks_extremes_and_seed" classname="test_dot4_regression" file="/opt/dot4-project/tests/compare/test_dot4_regression.py" lineno="120" time="0.026244401931762695" sim_time_ns="1380.0" ratio_time="52582.64233218565" />
+    <testcase name="check_three_cycle_stall" classname="test_dot4_regression" file="/opt/dot4-project/tests/compare/test_dot4_regression.py" lineno="147" time="0.0037279129028320312" sim_time_ns="130.0" ratio_time="34872.059350217445" />
+    <testcase name="check_reset_cancels_request" classname="test_dot4_regression" file="/opt/dot4-project/tests/compare/test_dot4_regression.py" lineno="182" time="0.003556489944458008" sim_time_ns="210.0" ratio_time="59046.982637259505" />
+    <testcase name="measure_unit_latency" classname="test_latency" file="/opt/dot4-project/tests/compare/test_latency.py" lineno="10" time="0.0022590160369873047" sim_time_ns="90.0" ratio_time="39840.35461741425" />
+  </testsuite>
+</testsuites>

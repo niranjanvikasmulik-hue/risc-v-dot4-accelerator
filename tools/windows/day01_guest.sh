@@ -1,7 +1,38 @@
 #!/bin/sh
 set -eu
 exec > /dev/ttyS0 2>&1
-trap 'rc=$?; printf "\nDOT4_DAY01_EXIT=%s\n" "$rc"' EXIT
+
+suite=${1:-smoke}
+regression_checks='check_masks_extremes_and_seed check_three_cycle_stall check_reset_cancels_request'
+case "$suite" in
+    smoke)
+        day=DAY01; section=SMOKE; label=smoke
+        module=test_smoke_register
+        expected=register_resets_captures_and_holds
+        ;;
+    dot4)
+        day=DAY02; section=DOT4; label=DOT4
+        module=test_dot4
+        expected=directed_vectors
+        ;;
+    regression)
+        day=DAY03; section=REGRESSION; label='DOT4 regression'
+        module=test_dot4_regression
+        expected=$regression_checks
+        ;;
+    soc)
+        day=DAY04; section=SOC; label='PicoRV32 firmware'
+        module=test_soc
+        expected=firmware_stores_dot4_result
+        ;;
+    compare)
+        day=DAY05; label='DOT4 comparison'
+        module=test_dot4_regression
+        expected="$regression_checks measure_unit_latency"
+        ;;
+    *) printf 'Unknown test suite: %s\n' "$suite" >&2; exit 2 ;;
+esac
+trap 'rc=$?; printf "\nDOT4_%s_EXIT=%s\n" "$day" "$rc"' EXIT
 
 printf '\nDOT4_BOOTSTRAP_BEGIN\n'
 mount_dir=/mnt/dot4-input
@@ -25,10 +56,32 @@ export PATH="$venv/bin:$PATH"
 export PYTHONDONTWRITEBYTECODE=1
 
 workspace=/opt/dot4-project
-mkdir -p "$workspace/tests/smoke"
+test_dir="$workspace/tests/$suite"
+mkdir -p "$test_dir"
 cp "$mount_dir/dot4_reference.py" "$workspace/dot4_reference.py"
-cp "$mount_dir/smoke_register.sv" "$mount_dir/test_smoke_register.py" \
-    "$mount_dir/Makefile" "$workspace/tests/smoke/"
+cp "$mount_dir/Makefile" "$test_dir/Makefile"
+cp "$mount_dir/$module.py" "$test_dir/$module.py"
+if [ "$suite" = smoke ]; then
+    cp "$mount_dir/smoke_register.sv" "$test_dir/"
+else
+    mkdir -p "$workspace/rtl"
+    cp "$mount_dir/dot4.sv" "$workspace/rtl/dot4.sv"
+fi
+if [ "$suite" = soc ] || [ "$suite" = compare ]; then
+    mkdir -p "$workspace/rtl/vendor"
+    cp "$mount_dir/picorv32.v" "$workspace/rtl/vendor/"
+    cp "$mount_dir/dot4_pcpi.sv" "$mount_dir/dot4_soc.sv" "$workspace/rtl/"
+    if [ "$suite" = compare ]; then
+        soc_dir="$workspace/tests/compare_soc"
+        mkdir -p "$soc_dir"
+        cp "$mount_dir/soc.Makefile" "$soc_dir/Makefile"
+        cp "$mount_dir/test_soc.py" "$soc_dir/"
+        cp "$mount_dir/test_latency.py" "$test_dir/"
+        cp "$mount_dir/fw.hex" "$soc_dir/fw.hex"
+    else
+        cp "$mount_dir/fw.hex" "$test_dir/fw.hex"
+    fi
+fi
 
 printf '\nDOT4_VERSIONS_BEGIN\n'
 printf 'Alpine Linux '; cat /etc/alpine-release
@@ -40,22 +93,58 @@ make --version | head -n 1
 git --version
 printf 'DOT4_VERSIONS_END\n'
 
-printf '\nDOT4_SMOKE_BEGIN\n'
-cd "$workspace/tests/smoke"
-make -j2 SIM=verilator
-python - <<'PY'
+run_test() (
+    cd "$1"
+    test_section=$2
+    mode=$3
+    artifact_prefix=$4
+    printf '\nDOT4_%s_BEGIN\n' "$test_section"
+    rm -f results.xml dump.vcd
+    make -j2 SIM=verilator "PARALLEL=$mode" "COCOTB_TEST_MODULES=$module"
+    python - "$expected" "$label" <<'PY'
+import sys
 from xml.etree.ElementTree import parse
 
+expected_names, label = sys.argv[1:]
+expected = sorted(expected_names.split())
 report = parse("results.xml")
 cases = report.findall(".//testcase")
-assert len(cases) == 1, f"Expected one smoke test, found {len(cases)}"
-assert cases[0].get("name") == "register_resets_captures_and_holds"
-assert not any(child.tag in {"failure", "error", "skipped"} for child in cases[0]), "Smoke test did not pass"
-print("Verified cocotb results.xml: one passing smoke test")
+found = sorted(case.get("name", "") for case in cases)
+assert found == expected, f"Unexpected {label} tests: {found} != {expected}"
+for case in cases:
+    bad = {"failure", "error", "skipped"} & {child.tag for child in case}
+    assert not bad, f'{case.get("name")}: {bad}'
+quantity = "one" if len(cases) == 1 else len(cases)
+suffix = "" if len(cases) == 1 else "s"
+print(f"Verified cocotb results.xml: {quantity} passing {label} test{suffix}")
 PY
-printf 'DOT4_SMOKE_END\n'
+    printf 'DOT4_%s_END\n' "$test_section"
+    if [ "$suite" != smoke ]; then
+        test -s dump.vcd
+        printf '\nDOT4_%sRESULTS_BEGIN\n' "$artifact_prefix"
+        cat results.xml
+        printf '\nDOT4_%sRESULTS_END\n' "$artifact_prefix"
+        printf '\nDOT4_%sVCD_BEGIN\n' "$artifact_prefix"
+        cat dump.vcd
+        printf '\nDOT4_%sVCD_END\n' "$artifact_prefix"
+    fi
+)
 
-printf '\nDOT4_REFERENCE_BEGIN\n'
-cd "$workspace"
-python dot4_reference.py
-printf 'DOT4_REFERENCE_END\n'
+if [ "$suite" = compare ]; then
+    module=test_dot4_regression,test_latency
+    run_test "$test_dir" UNIT_SERIAL 0 UNIT_SERIAL_
+    run_test "$test_dir" UNIT_PARALLEL 1 UNIT_PARALLEL_
+    module=test_soc
+    expected=firmware_stores_dot4_result
+    label='PicoRV32 firmware'
+    run_test "$soc_dir" SOC_SERIAL 0 SOC_SERIAL_
+    run_test "$soc_dir" SOC_PARALLEL 1 SOC_PARALLEL_
+else
+    run_test "$test_dir" "$section" 0 ''
+fi
+if [ "$suite" = smoke ]; then
+    printf '\nDOT4_REFERENCE_BEGIN\n'
+    cd "$workspace"
+    python dot4_reference.py
+    printf 'DOT4_REFERENCE_END\n'
+fi

@@ -1,0 +1,21 @@
+     -.--ns INFO     gpi                                ..mbed\gpi_embed.cpp:94   in _embed_init_python              Using Python 3.11.9 interpreter at $WORKSPACE\work\dot4-toolchain\python-venv\Scripts\python.exe
+     -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 1
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from $WORKSPACE\work\dot4-toolchain\python-venv\Lib\site-packages\cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_smoke_register.register_resets_captures_and_holds (1/1)
+    50.00ns INFO     cocotb.regression                  test_smoke_register.register_resets_captures_and_holds passed
+    50.00ns INFO     cocotb.regression                  ****************************************************************************************************************
+                                                        ** TEST                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************************
+                                                        ** test_smoke_register.register_resets_captures_and_holds   PASS          50.00           0.00      32199.48  **
+                                                        ****************************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                           50.00           0.01       8500.13  **
+                                                        ****************************************************************************************************************
+Verified one passing icarus smoke test
+All four -128 x -128 products: 65536
+All lanes masked: 0
+Lanes 0 and 2 active: 16386
+One matrix result with poisoned tail padding: 346

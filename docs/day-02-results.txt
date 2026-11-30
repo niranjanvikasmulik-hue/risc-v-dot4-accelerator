@@ -1,0 +1,30 @@
+RISC-V DOT4 accelerator
+Day 2 verification record | 29 November 2026
+
+Verilator and cocotb
+  Environment    Alpine Linux 3.23.4, QEMU 11.1.3 under Windows WHPX
+  Tools          Verilator 5.042, cocotb 2.0.1, Python 3.12.16
+                 GCC 15.2.0, GNU Make 4.4.1
+  Test           directed_vectors
+  Summary        TESTS=1 PASS=1 FAIL=0 SKIP=0 at 220.00 ns
+  Guest exit     DOT4_DAY02_EXIT=0
+
+                        Signed         Result   Accept    Valid     Held   Retire
+  Positive extreme       65536     0x00010000    15 ns    55 ns    65 ns    75 ns
+  Negative extreme      -65024     0xffff0200    85 ns   125 ns   135 ns   145 ns
+  All lanes masked           0     0x00000000   155 ns   195 ns   205 ns   215 ns
+
+  Latency is four clock periods from request acceptance to first valid.
+  The VCD confirms one stalled rising edge per vector before consumption.
+  First vector running sums were 16384, 32768, 49152, and 65536.
+
+Additional checks
+  Native Verilator 5.054 passed --lint-only -Wall on rtl/dot4.sv.
+  Native Icarus 13.0 confirmed that reset canceled a request during
+  accumulation and a held response. A subsequent partial-mask request
+  returned 16386. The Day 1 smoke test passed again with Verilator and
+  Icarus after the shared launcher change.
+
+  Immutable reference capture   docs/day-02-dot4.vcd
+  Repeatable command on Windows  .\Run-Day02.ps1
+  Direct command in Linux        make -C tests/dot4 SIM=verilator
