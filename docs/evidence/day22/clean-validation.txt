@@ -1,0 +1,12 @@
+Day 22 clean extraction and independent failure check
+Source snapshot before the line-ending fix: 35c465f26debf8e0c22cd3fd3d43bee9e04c1b74
+Source snapshot after the line-ending fix: 76d50179324d1342c89d021062f960b3e60bf290
+Both fixed source extractions started with no build or logs directory.
+The passing extraction used the README Windows command from a path with spaces.
+The initial archived scale CSV used CRLF, while the generated file used LF.
+The launcher now compares exact text after normalizing line endings.
+The isolated failure check changed the archived length-1 count to 11 and exited 1.
+Generated CSV SHA-256 (LF bytes):
+scale/results.csv  B6FC92094399981B1A8C413DAB44B471AD73A87E32E27E3FDDCC86219EB782C8
+metrics/cycles.csv  BA29484DE73C5263C36FDB51B3294B99C39A3E694EA7EAA7DCD580D998C977E2
+metrics/groups.csv  B4D62B8113C60583D21A5FB313829D396C85E5C1DCAF561D8FD3C60B7B2FAEBB

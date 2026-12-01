@@ -1,0 +1,16 @@
+Python 3.11.9
+Icarus Verilog version 13.0 (stable) (v13_0)
+Icarus Verilog runtime version 13.0 (stable) (v13_0)
+Python dependencies: standard library
+PASS isa (isa.log)
+PASS python (python.log)
+PASS arithmetic (arithmetic.log)
+PASS memory (memory.log)
+PASS vector-add (vector-add.log)
+PASS stall-reset (stall-reset.log)
+PASS scale (scale.log)
+PASS metrics (metrics.log)
+MATCH scale/results.csv
+MATCH metrics/cycles.csv
+MATCH metrics/groups.csv
+PASS Day 22: 8 stages and 3 evidence tables.

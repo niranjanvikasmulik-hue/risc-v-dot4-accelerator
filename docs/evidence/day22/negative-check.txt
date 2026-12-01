@@ -1,0 +1,3 @@
+DELIBERATE CHECK: changed only the archived length-1 cycle count from 10 to 11 in an isolated source copy.
+Exit code: 1
+FAIL SIMT demo: metrics/cycles.csv differs from tracked reference docs/evidence/day21/cycles.csv

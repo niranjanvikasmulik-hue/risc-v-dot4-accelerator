@@ -96,7 +96,7 @@ the [design report](docs/day-12-design-report.pdf) and
 
 The [Day 13 reference model](docs/evidence/day13/README.md) and
 [Day 14 masked-ADD RTL](docs/evidence/day14/README.md) now agree on the
-arithmetic cases. The [SIMT run commands](simt/README.md#run-the-arithmetic-checkpoint)
+arithmetic cases. The [SIMT run commands](simt/README.md#run-the-individual-checks)
 reproduce the Python tests and the sparse-mask waveform.
 
 [Day 15 adds masked loads and stores](docs/evidence/day15/README.md).
@@ -110,6 +110,10 @@ The [board checklist](docs/dot4-board-bring-up.md) lists the inputs for hardware
 [Day 19 verifies stalls and reset recovery](docs/evidence/day19/README.md).
 [Day 20 checks five seeded vector lengths](docs/evidence/day20/README.md)
 and records the single accepted tail store at length 17.
+
+[Day 21 measures SIMT cycles and lane activity](docs/evidence/day21/README.md).
+[Day 22 runs the full SIMT regression with one documented command](simt/README.md#reproduce-the-full-simt-demo)
+and verifies the [clean-run evidence](docs/evidence/day22/README.md).
 
 ## Project files
 

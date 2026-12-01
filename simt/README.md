@@ -51,7 +51,31 @@ The hand trace gives every active load and store address.
 [ISA and interface contract](isa.md) · [Hand trace](examples/vector_add_trace.md) ·
 [ROM image](examples/vector_add.hex) · [Day 12 verification](../docs/evidence/day12/README.md)
 
-## Run the arithmetic checkpoint
+## Reproduce the full SIMT demo
+
+From the repository root with Python and Icarus (`iverilog` and `vvp`) on PATH:
+
+```powershell
+python -B -m simt.run_demo
+```
+
+On the original Windows workstation, use the portable Icarus directory below.
+The explicit tool path works in a clean source copy at a different location.
+
+```powershell
+$sim = Join-Path $env:USERPROFILE 'Documents/Codex/2026-11-26/ho/work/gpu-tools/ucrt64/bin'
+python -B -m simt.run_demo --tool-dir $sim
+```
+
+The launcher generates ROM and fixture copies, runs eight checks, and compares
+three CSVs with the tracked evidence after normalizing line endings. Logs,
+versions, and generated tables
+are under `build/simt/demo/`. It returns an error status if a stage or CSV
+check fails. Python dependencies are all in the standard library.
+
+[Detailed clean-run evidence](../docs/evidence/day22/README.md)
+
+## Run the individual checks
 
 Day 13 provides an instruction-level Python reference. Day 14 provides
 clocked SystemVerilog for ADD, SETMASK, and HALT. Days 15 and 16 add the
@@ -66,6 +90,7 @@ python -B -m simt.run_memory
 python -B -m simt.run_vector_add
 python -B -m simt.run_memory_stalls
 python -B -m simt.run_vector_scale
+python -B -m simt.run_vector_metrics
 ```
 
 The RTL runner compares all thirty-two lane registers and shared control
@@ -80,3 +105,5 @@ sparse mask. Use the Day 14 notes to point at the portable Windows tools.
 
 [Day 19 stall and reset checks](../docs/evidence/day19/README.md) ·
 [Day 20 seeded vector-length checks](../docs/evidence/day20/README.md)
+
+[Day 21 cycle and lane metrics](../docs/evidence/day21/README.md)

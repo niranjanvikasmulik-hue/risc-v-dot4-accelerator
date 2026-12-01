@@ -1,0 +1,4 @@
+Python 3.11.9
+Icarus Verilog version 13.0 (stable) (v13_0)
+Icarus Verilog runtime version 13.0 (stable) (v13_0)
+Python dependencies: standard library
