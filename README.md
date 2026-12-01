@@ -99,6 +99,10 @@ The [Day 13 reference model](docs/evidence/day13/README.md) and
 arithmetic cases. The [SIMT run commands](simt/README.md#run-the-arithmetic-checkpoint)
 reproduce the Python tests and the sparse-mask waveform.
 
+[Day 15 adds masked loads and stores](docs/evidence/day15/README.md).
+[Day 16 runs vector add through ROM, arithmetic, and memory](docs/evidence/day16/README.md),
+including a guarded one-lane tail.
+
 ## Project files
 
 - [Two-minute demo and resume bullets](docs/demo.md)

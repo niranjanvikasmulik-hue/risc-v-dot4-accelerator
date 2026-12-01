@@ -54,13 +54,16 @@ The hand trace gives every active load and store address.
 ## Run the arithmetic checkpoint
 
 Day 13 provides an instruction-level Python reference. Day 14 provides
-clocked SystemVerilog for ADD, SETMASK, and HALT. Run the commands below
+clocked SystemVerilog for ADD, SETMASK, and HALT. Days 15 and 16 add the
+shared memory port and a complete vector-add kernel. Run the commands below
 from the repository root with Python 3.10 or newer and Icarus on PATH.
 
 ```powershell
-python -B -m unittest -v simt.tests.test_reference
+python -B -m unittest -v simt.tests.test_reference simt.tests.test_vector_add
 python -B -m simt.tests.test_reference
 python -B -m simt.run_rtl
+python -B -m simt.run_memory
+python -B -m simt.run_vector_add
 ```
 
 The RTL runner compares all thirty-two lane registers and shared control
@@ -69,3 +72,6 @@ sparse mask. Use the Day 14 notes to point at the portable Windows tools.
 
 [Day 13 Python evidence](../docs/evidence/day13/README.md) ·
 [Day 14 RTL evidence and Windows commands](../docs/evidence/day14/README.md)
+
+[Day 15 memory checks](../docs/evidence/day15/README.md) ·
+[Day 16 vector-add checks](../docs/evidence/day16/README.md)
