@@ -10,8 +10,12 @@ ROM = ROOT / "simt/examples/vector_add.hex"
 C_SLOTS = 8
 
 
+def read_rom():
+    return tuple(int(line, 16) for line in ROM.read_text(encoding="ascii").splitlines())
+
+
 def kernel_trials():
-    words = tuple(int(line, 16) for line in ROM.read_text(encoding="ascii").splitlines())
+    words = read_rom()
     for name, a, b in (
         ("length-4", (1, 2, 3, 4), (10, 20, 30, 40)),
         ("length-5", (1, 2, 3, 4, 5), (10, 20, 30, 40, 50)),
@@ -23,9 +27,9 @@ def kernel_trials():
         yield Trial(name, words, a, b, groups)
 
 
-def model_trial(trial):
+def model_trial(trial, *, slots=C_SLOTS):
     memory = {base + 4 * index: value for base, words in
-              ((A_BASE, trial.a), (B_BASE, trial.b), (C_BASE, (GUARD,) * C_SLOTS))
+              ((A_BASE, trial.a), (B_BASE, trial.b), (C_BASE, (GUARD,) * slots))
               for index, value in enumerate(words)}
     core = Core(memory)
     accesses = []
@@ -40,9 +44,9 @@ def model_trial(trial):
             raise AssertionError(f"{trial.name}: Python dispatch {group} did not reach HALT")
 
     n = len(trial.a)
-    result = [memory[C_BASE + 4 * index] for index in range(C_SLOTS)]
+    result = [memory[C_BASE + 4 * index] for index in range(slots)]
     expected = [(left + right) & WORD_MASK for left, right in zip(trial.a, trial.b, strict=True)]
-    expected += [GUARD] * (C_SLOTS - n)
+    expected += [GUARD] * (slots - n)
     if result != expected:
         raise AssertionError(f"{trial.name}: Python result or guards differ: {result}")
     reads = [access.address for access in accesses if not access.write]

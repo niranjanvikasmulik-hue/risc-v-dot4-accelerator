@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 
-module memory_tb;
+module memory_tb #(parameter int SLOTS = 8);
     logic clk = 0;
     always #5 clk = ~clk;
 
@@ -14,10 +14,10 @@ module memory_tb;
     logic [15:0] sampled_pc;
     logic [31:0] a_word, b_word;
     integer valid_words, rom_length, group_count, input_file;
-    integer group_id = -1, cycle = 0;
+    integer group_id = -1, cycle = 0, trace_group;
 
     simt_core dut (.*);
-    memory_stub memory (.req_block(1'b0), .rsp_block(1'b0), .*);
+    memory_stub #(.SLOTS(SLOTS)) memory (.req_block(1'b0), .rsp_block(1'b0), .*);
     assign rom_data = rom_addr < rom_length ? rom[rom_addr[3:0]] : 16'h0000;
 
     always @(posedge clk) begin
@@ -40,11 +40,13 @@ module memory_tb;
         input_file = $fopen("fixture.txt", "r");
         if (input_file == 0 ||
             $fscanf(input_file, "%d %d %d", valid_words, rom_length, group_count) != 3 ||
-            valid_words < 1 || valid_words > 8 || rom_length < 1 || rom_length > 16 ||
+            valid_words < 1 || valid_words > SLOTS || rom_length < 1 || rom_length > 16 ||
             group_count < 1)
             $fatal(1, "Invalid memory test fixture");
+        if (!$value$plusargs("TRACE_GROUP=%d", trace_group))
+            trace_group = -1;
         $readmemh("rom.hex", rom, 0, rom_length - 1);
-        for (int index = 0; index < 8; index++) begin
+        for (int index = 0; index < SLOTS; index++) begin
             memory.a[index] = 'hdeadbeef;
             memory.b[index] = 'hfeedface;
             memory.c[index] = 32'd99;
@@ -65,6 +67,13 @@ module memory_tb;
             a_base = 'h1000;
             b_base = 'h2000;
             c_base = 'h3000;
+            if (group_id == trace_group) begin
+                $dumpfile("tail.vcd");
+                $dumpvars(0, clk, group_id, start_valid, start_ready, rom_addr, rom_data,
+                          dut.group_q, dut.effective_mask, mem_req_valid, mem_req_ready,
+                          mem_req_write, mem_req_addr, mem_req_wdata,
+                          mem_rsp_valid, mem_rsp_ready, mem_rsp_rdata, done);
+            end
             start_valid = 1;
             @(posedge clk);
             if (!start_ready)
@@ -89,7 +98,7 @@ module memory_tb;
                 $fatal(1, "Dispatch %0d did not reach HALT", group_id);
         end
         $write("RESULT");
-        for (int index = 0; index < 8; index++)
+        for (int index = 0; index < SLOTS; index++)
             $write(" %08h", memory.c[index]);
         $display("");
         $fclose(input_file);

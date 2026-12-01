@@ -1,0 +1,4 @@
+DIAGNOSTIC CHECK: intentionally changed expected C[0] from 0 to 1.
+length=5 case_seed=20261211
+length-5: C[0] RTL=0x00000000, expected=0x00000001
+Fixture and accepted-transfer log remained available in the isolated negative run.

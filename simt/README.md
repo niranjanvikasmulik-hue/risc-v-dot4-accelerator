@@ -64,6 +64,8 @@ python -B -m simt.tests.test_reference
 python -B -m simt.run_rtl
 python -B -m simt.run_memory
 python -B -m simt.run_vector_add
+python -B -m simt.run_memory_stalls
+python -B -m simt.run_vector_scale
 ```
 
 The RTL runner compares all thirty-two lane registers and shared control
@@ -75,3 +77,6 @@ sparse mask. Use the Day 14 notes to point at the portable Windows tools.
 
 [Day 15 memory checks](../docs/evidence/day15/README.md) ·
 [Day 16 vector-add checks](../docs/evidence/day16/README.md)
+
+[Day 19 stall and reset checks](../docs/evidence/day19/README.md) ·
+[Day 20 seeded vector-length checks](../docs/evidence/day20/README.md)

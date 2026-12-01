@@ -1,0 +1,6 @@
+length,case_seed,groups,final_mask,reads,stores,status
+1,20261215,1,0x1,2,1,PASS
+3,20261213,1,0x7,6,3,PASS
+4,20261210,1,0xf,8,4,PASS
+5,20261211,2,0x1,10,5,PASS
+17,20261199,5,0x1,34,17,PASS

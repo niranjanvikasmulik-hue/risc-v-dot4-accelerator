@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 
-module memory_stub (
+module memory_stub #(parameter int SLOTS = 8) (
     input  logic clk, reset,
     input  integer valid_words,
     input  logic req_block, rsp_block,
@@ -14,7 +14,7 @@ module memory_stub (
     localparam logic [31:0] A_BASE = 32'h1000, B_BASE = 32'h2000, C_BASE = 32'h3000;
 
     logic waiting;
-    logic [31:0] a [0:7], b [0:7], c [0:7];
+    logic [31:0] a [0:SLOTS-1], b [0:SLOTS-1], c [0:SLOTS-1];
 
     assign mem_req_ready = !reset && !req_block && !waiting;
     assign mem_rsp_valid = !reset && !rsp_block && waiting;

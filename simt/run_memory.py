@@ -81,16 +81,16 @@ def read_trace(text, trial):
     return accesses, result
 
 
-def compile_memory(iverilog, folder):
+def compile_memory(iverilog, folder, *, slots=8):
     folder.mkdir(parents=True, exist_ok=True)
     output = folder / "memory.vvp"
-    run_tool([iverilog, "-g2012", "-Wall", "-s", "memory_tb", "-o", str(output),
+    run_tool([iverilog, "-g2012", "-Wall", "-s", "memory_tb", f"-Pmemory_tb.SLOTS={slots}", "-o", str(output),
               str(ROOT / "simt/rtl/simt_core.sv"), str(ROOT / "simt/tests/memory_stub.sv"),
               str(ROOT / "simt/tests/memory_tb.sv")], folder, "compile.log")
     return output
 
 
-def run_trial(vvp, compiled, folder, trial, expected_accesses, expected_c):
+def run_trial(vvp, compiled, folder, trial, expected_accesses, expected_c, *, trace_group=None):
     output = folder / trial.name
     output.mkdir(exist_ok=True)
     (output / "rom.hex").write_text("".join(f"{word:04x}\n" for word in trial.rom),
@@ -101,17 +101,29 @@ def run_trial(vvp, compiled, folder, trial, expected_accesses, expected_c):
             print(f"{left:08x} {right:08x}", file=stream)
         for base, mask in trial.groups:
             print(base, f"{mask:x}", file=stream)
-    text = run_tool([vvp, str(compiled)], output, "bus.log")
+    command = [vvp, str(compiled)]
+    if trace_group is not None:
+        (output / "tail.vcd").unlink(missing_ok=True)
+        command.append(f"+TRACE_GROUP={trace_group}")
+    text = run_tool(command, output, "bus.log")
     accesses, result = read_trace(text, trial)
-    if accesses != expected_accesses or result != expected_c:
-        raise AssertionError(f"{trial.name}: RTL {accesses}, C={result}\n"
-                             f"Expected {expected_accesses}, C={expected_c}")
+    if len(result) != len(expected_c):
+        raise AssertionError(f"{trial.name}: C has {len(result)} words, expected {len(expected_c)}")
+    for index, (actual, expected) in enumerate(zip(result, expected_c, strict=True)):
+        if actual != expected:
+            raise AssertionError(f"{trial.name}: C[{index}] RTL=0x{actual:08x}, expected=0x{expected:08x}")
+    if len(accesses) != len(expected_accesses):
+        raise AssertionError(f"{trial.name}: {len(accesses)} accesses, expected {len(expected_accesses)}")
+    for index, (actual, expected) in enumerate(zip(accesses, expected_accesses, strict=True)):
+        if actual != expected:
+            raise AssertionError(f"{trial.name}: access {index} RTL={actual}, expected={expected}")
     for access in accesses:
         direction = "W" if access.write else "R"
         print(f"{trial.name}: group={access.group} pc={access.pc} {direction} "
               f"0x{access.address:08x} = 0x{access.value:08x}")
     writes = sum(access.write for access in accesses)
     print(f"PASS {trial.name}: reads={len(accesses) - writes} stores={writes} C={result}")
+    return accesses, result
 
 
 def runner_args(description, day):

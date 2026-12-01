@@ -1,0 +1,7 @@
+Icarus Verilog 13.0, 1 ps VCD. Tail capture starts on dispatch index 4 (zero-based).
+1105 ns: accepted start. Latched group base = 16, effective mask = 0x1.
+1125 ns: read A at 0x1040. Response at 1135 ns = 0x150cbf86.
+1155 ns: read B at 0x2040. Response at 1165 ns = 0x9be5c785.
+1195 ns: only accepted tail store, address 0x3040, word 0xb0f2870b.
+1205 ns: HALT. C[17:20] remains [99, 99, 99].
+PASS: repeated fixtures, CSV, transfer summary, and waveform events matched.

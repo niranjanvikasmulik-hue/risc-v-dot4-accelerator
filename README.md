@@ -107,6 +107,10 @@ including a guarded one-lane tail.
 [Day 18 verifies reset and repeat in simulation](docs/evidence/day18/README.md).
 The [board checklist](docs/dot4-board-bring-up.md) lists the inputs for hardware bring-up.
 
+[Day 19 verifies stalls and reset recovery](docs/evidence/day19/README.md).
+[Day 20 checks five seeded vector lengths](docs/evidence/day20/README.md)
+and records the single accepted tail store at length 17.
+
 ## Project files
 
 - [Two-minute demo and resume bullets](docs/demo.md)
