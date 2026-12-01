@@ -1,0 +1,10 @@
+Yosys 0.71 (b4c586fd3), ECP5 synthesis-only check
+read_verilog -sv dot4.sv dot4_selftest.sv dot4_board_top.sv
+chparam -set PARALLEL <mode> dot4_board_top
+synth_ecp5 -top dot4_board_top -json netlist.json
+check -assert
+stat
+Board timing and pin placement require the actual part, package, clock, and pinout.
+PARALLEL=0: 4 ports, LUT4=88, FF=57, DSP=1, check passed
+PARALLEL=1: 4 ports, LUT4=190, FF=102, DSP=4, check passed
+Warning: Replacing memory \parallel_datapath.products with list of registers. See dot4.sv:41

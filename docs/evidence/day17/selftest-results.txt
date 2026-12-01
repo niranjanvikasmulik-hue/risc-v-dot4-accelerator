@@ -1,0 +1,22 @@
+START case=3 run=1 time_ns=25
+START case=2 run=1 time_ns=25
+START case=1 run=1 time_ns=25
+START case=0 run=1 time_ns=25
+REQ case=0 run=1 vector=0 time_ns=35 a=80808080 b=80808080 mask=f
+REQ case=1 run=1 vector=0 time_ns=35 a=80808080 b=80808080 mask=f
+REQ case=2 run=1 vector=0 time_ns=35 a=80808080 b=80808080 mask=f
+REQ case=3 run=1 vector=0 time_ns=35 a=80808080 b=80808080 mask=f
+DONE case=3 run=1 sampled_ns=46 pass=0 fail=1 requests=1 responses=0
+RSP case=2 run=1 vector=0 time_ns=65 result=65536
+RSP case=1 run=1 vector=0 time_ns=65 result=65536
+REQ case=1 run=1 vector=1 time_ns=75 a=63636381 b=636363c4 mask=1
+REQ case=2 run=1 vector=1 time_ns=75 a=63636381 b=636363c4 mask=1
+RSP case=0 run=1 vector=0 time_ns=85 result=65536
+REQ case=0 run=1 vector=1 time_ns=95 a=63636381 b=636363c4 mask=1
+RSP case=2 run=1 vector=1 time_ns=105 result=7620
+RSP case=1 run=1 vector=1 time_ns=105 result=7620
+DONE case=2 run=1 sampled_ns=106 pass=0 fail=1 requests=2 responses=2
+DONE case=1 run=1 sampled_ns=106 pass=1 fail=0 requests=2 responses=2
+RSP case=0 run=1 vector=1 time_ns=145 result=7620
+DONE case=0 run=1 sampled_ns=146 pass=1 fail=0 requests=2 responses=2
+PASS Day 17: serial, parallel, deliberate mismatch, and timeout.
