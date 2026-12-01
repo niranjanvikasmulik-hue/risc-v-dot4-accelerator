@@ -88,16 +88,21 @@ def compare_trials(text, case_ids):
     return checked
 
 
+def find_simulator(parser, tool_dir):
+    search_path = str(tool_dir.resolve()) if tool_dir else None
+    iverilog = shutil.which("iverilog", path=search_path)
+    vvp = shutil.which("vvp", path=search_path)
+    if not iverilog or not vvp:
+        parser.error("iverilog and vvp are required on PATH or in --tool-dir")
+    return iverilog, vvp
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tool-dir", type=Path, help="directory containing iverilog and vvp")
     parser.add_argument("--output", type=Path, default=ROOT / "build/simt/day14")
     args = parser.parse_args()
-    search_path = str(args.tool_dir.resolve()) if args.tool_dir else None
-    iverilog = shutil.which("iverilog", path=search_path)
-    vvp = shutil.which("vvp", path=search_path)
-    if not iverilog or not vvp:
-        parser.error("iverilog and vvp are required on PATH or in --tool-dir")
+    iverilog, vvp = find_simulator(parser, args.tool_dir)
 
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)

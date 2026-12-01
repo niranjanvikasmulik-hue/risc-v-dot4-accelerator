@@ -35,7 +35,7 @@ CASES = (
     Case("alternate_registers", 0xF, (0x1138, HALT), LEFT,
          (11, 523, 1035, 1547), (0xF, 0), dest=0),
     Case("illegal_reserved", 0xF, (0x1651,), LEFT, (99, 99, 99, 99), (0,), True),
-    Case("deferred_memory", 0xF, (0x3200,), LEFT, (99, 99, 99, 99), (0,), True),
+    Case("illegal_memory_word", 0xF, (0x3201,), LEFT, (99, 99, 99, 99), (0,), True),
 )
 
 

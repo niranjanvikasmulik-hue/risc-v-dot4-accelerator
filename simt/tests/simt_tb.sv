@@ -16,7 +16,12 @@ module simt_tb;
     logic [15:0] scanned_word;
     logic [31:0] scanned_reg;
 
-    simt_core dut (.*);
+    logic mem_req_valid, mem_req_write, mem_rsp_ready;
+    logic [31:0] mem_req_addr, mem_req_wdata;
+    simt_core dut (
+        .group_base(32'd0), .a_base(32'd0), .b_base(32'd0), .c_base(32'd0),
+        .mem_req_ready(1'b0), .mem_rsp_valid(1'b0), .mem_rsp_rdata(32'd0), .*
+    );
     assign rom_data = (rom_addr < rom_length) ? rom[rom_addr[2:0]] : 16'h0000;
 
     task automatic print_state;

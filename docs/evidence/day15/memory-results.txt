@@ -1,0 +1,6 @@
+masked-copy: group=0 pc=0 R 0x00001000 = 0x0000000b
+masked-copy: group=0 pc=0 R 0x00001008 = 0x00000021
+masked-copy: group=0 pc=1 W 0x00003000 = 0x0000000b
+masked-copy: group=0 pc=1 W 0x00003008 = 0x00000021
+PASS masked-copy: reads=2 stores=2 C=[11, 99, 33, 99, 99, 99, 99, 99]
+PASS zero-mask-copy: reads=0 stores=0 C=[99, 99, 99, 99, 99, 99, 99, 99]
