@@ -89,6 +89,11 @@ result through the fixture, firmware, and RTL before the SIMT design work.
 It includes the [implementation report](docs/day-11-baseline-report.pdf)
 and [step-by-step guide](docs/day-11-step-by-step.pdf).
 
+[Day 12 four-lane SIMT design](simt/README.md) defines the instruction,
+dispatch, and memory contracts and gives a worked vector-add trace. See
+the [design report](docs/day-12-design-report.pdf) and
+[step-by-step guide](docs/day-12-step-by-step.pdf).
+
 ## Project files
 
 - [Two-minute demo and resume bullets](docs/demo.md)

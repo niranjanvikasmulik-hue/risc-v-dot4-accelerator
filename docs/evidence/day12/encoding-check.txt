@@ -1,0 +1,10 @@
+word PC 0: 0x3200 -> LD_A 1
+word PC 1: 0x4400 -> LD_B 2
+word PC 2: 0x1650 -> ADD 3 1 2
+word PC 3: 0x5600 -> ST_C 3
+word PC 4: 0xf000 -> HALT
+All 16 SETMASK encodings and eight illegal-word examples checked.
+base 0, effective mask 0xf: reads=8, stores=4
+base 4, effective mask 0x1: reads=2, stores=1
+C after both dispatches: [11, 22, 33, 44, 55, 99, 99, 99]
+PASS: ROM words, address arithmetic, write counts, and guards agree with the hand trace.

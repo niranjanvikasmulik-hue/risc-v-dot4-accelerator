@@ -1,0 +1,52 @@
+# Four-lane SIMT core
+
+Day 12 defines the simulator-first core for one warp of four lanes. A shared
+instruction stream operates on independent 32-bit register values in lanes
+0 through 3. The first kernel computes five vector additions in two
+dispatches and leaves the three inactive output slots untouched.
+
+```mermaid
+flowchart LR
+    Host["Dispatch: group base, mask, A/B/C bases"] --> Ctrl["Shared PC, decode and mask control"]
+    Ctrl -->|"16-bit word address"| ROM["Instruction ROM"]
+    ROM -->|"instruction word"| Ctrl
+    Ctrl --> Lanes["4 lanes × 8 registers × 32 bits"]
+    Lanes -->|"one enabled lane at a time"| Mem["Single 32-bit data memory port"]
+    Mem -->|"read writeback"| Lanes
+```
+
+## Execution contract
+
+- **Dispatch.** On an idle start handshake, latch the dispatch mask, group
+  base, and three byte addresses. Clear lane registers, start at word PC 0,
+  and initialize the program mask to `0xf`.
+- **Mask.** The effective mask is the dispatch mask AND the program mask.
+  Bit `i` controls lane `i`. `SETMASK` changes the program mask only.
+  An inactive lane keeps its registers and generates zero memory requests.
+- **Address.** Each selected lane uses `base + 4 * (group_base + lane_id)`.
+  The host supplies aligned bases and in-range addresses. Lane data and
+  arithmetic results use 32-bit bit patterns.
+- **Execution.** `ADD` wraps modulo 2^32. `LD_A`, `LD_B`, and `ST_C`
+  visit enabled lanes in ascending order through one port. The PC waits
+  until the final access finishes. A zero-mask instruction still retires.
+- **Control.** `HALT` holds its own PC and asserts completion. An illegal
+  word terminates with a fault. Synchronous reset has priority and clears
+  pending state. Reset of the memory stub cancels unanswered reads.
+
+## First program
+
+| Word PC | Encoding | Operation |
+| ---: | --- | --- |
+| 0 | `3200` | `LD_A r1` |
+| 1 | `4400` | `LD_B r2` |
+| 2 | `1650` | `ADD r3, r1, r2` |
+| 3 | `5600` | `ST_C r3` |
+| 4 | `f000` | `HALT` |
+
+Dispatch group base 0 with mask `0xf` and group base 4 with mask `0x1`.
+With inputs `[1,2,3,4,5]` and `[10,20,30,40,50]`, the destination
+contains `[11,22,33,44,55,99,99,99]` when guards start at 99.
+The hand trace gives every active load and store address.
+
+[ISA and interface contract](isa.md) · [Hand trace](examples/vector_add_trace.md) ·
+[ROM image](examples/vector_add.hex) · [Day 12 verification](../docs/evidence/day12/README.md)
