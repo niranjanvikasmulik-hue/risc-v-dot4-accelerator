@@ -1,0 +1,11 @@
+test_all_results_match_isolated_programs (simt.tests.test_two_warp_model.TwoWarpModelTest.test_all_results_match_isolated_programs) ... ok
+test_blocked_request_keeps_owner (simt.tests.test_two_warp_model.TwoWarpModelTest.test_blocked_request_keeps_owner) ... ok
+test_blocked_store_preserves_payload (simt.tests.test_two_warp_model.TwoWarpModelTest.test_blocked_store_preserves_payload) ... ok
+test_fault_isolated_from_zero_mask (simt.tests.test_two_warp_model.TwoWarpModelTest.test_fault_isolated_from_zero_mask) ... ok
+test_masks_and_round_robin (simt.tests.test_two_warp_model.TwoWarpModelTest.test_masks_and_round_robin) ... ok
+test_reset_drops_response_and_restores_priority (simt.tests.test_two_warp_model.TwoWarpModelTest.test_reset_drops_response_and_restores_priority) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+OK
