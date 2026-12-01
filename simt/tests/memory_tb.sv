@@ -12,6 +12,8 @@ module memory_tb #(parameter int SLOTS = 8);
     logic [31:0] mem_req_addr, mem_req_wdata, mem_rsp_rdata;
     logic [15:0] rom [0:15];
     logic [15:0] sampled_pc;
+    logic [3:0] sampled_lane_writes;
+    bit measure;
     logic [31:0] a_word, b_word;
     integer valid_words, rom_length, group_count, input_file;
     integer group_id = -1, cycle = 0, trace_group;
@@ -22,6 +24,8 @@ module memory_tb #(parameter int SLOTS = 8);
 
     always @(posedge clk) begin
         cycle = cycle + 1;
+        if (measure && !reset && start_valid && start_ready)
+            $display("START %0d %0d %0d %h", group_id, cycle, group_base, dispatch_mask);
         if (mem_req_valid && mem_req_ready)
             $display("REQ %0d %0d %0d %0d %08h %08h", group_id, cycle, rom_addr,
                      mem_req_write, mem_req_addr, mem_req_wdata);
@@ -29,14 +33,20 @@ module memory_tb #(parameter int SLOTS = 8);
             $display("RSP %0d %0d %0d %08h", group_id, cycle, rom_addr, mem_rsp_rdata);
         if (!reset && busy) begin
             sampled_pc = rom_addr;
+            sampled_lane_writes = dut.lane_we;
             #1;
-            if (rom_addr != sampled_pc || done)
+            if (rom_addr != sampled_pc || done) begin
                 $display("RET %0d %0d %0d %0d %0d %0d", group_id, cycle,
                          sampled_pc, rom_addr, done, fault);
+                if (measure)
+                    $display("LANES %0d %0d %0d %h", group_id, cycle,
+                             sampled_pc, sampled_lane_writes);
+            end
         end
     end
 
     initial begin
+        measure = $test$plusargs("MEASURE");
         input_file = $fopen("fixture.txt", "r");
         if (input_file == 0 ||
             $fscanf(input_file, "%d %d %d", valid_words, rom_length, group_count) != 3 ||

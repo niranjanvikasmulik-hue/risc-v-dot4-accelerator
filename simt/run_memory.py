@@ -90,7 +90,8 @@ def compile_memory(iverilog, folder, *, slots=8):
     return output
 
 
-def run_trial(vvp, compiled, folder, trial, expected_accesses, expected_c, *, trace_group=None):
+def run_trial(vvp, compiled, folder, trial, expected_accesses, expected_c, *,
+              trace_group=None, measure=False):
     output = folder / trial.name
     output.mkdir(exist_ok=True)
     (output / "rom.hex").write_text("".join(f"{word:04x}\n" for word in trial.rom),
@@ -102,6 +103,8 @@ def run_trial(vvp, compiled, folder, trial, expected_accesses, expected_c, *, tr
         for base, mask in trial.groups:
             print(base, f"{mask:x}", file=stream)
     command = [vvp, str(compiled)]
+    if measure:
+        command.append("+MEASURE")
     if trace_group is not None:
         (output / "tail.vcd").unlink(missing_ok=True)
         command.append(f"+TRACE_GROUP={trace_group}")
