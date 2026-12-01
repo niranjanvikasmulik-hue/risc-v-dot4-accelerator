@@ -3,6 +3,7 @@
 module memory_stub (
     input  logic clk, reset,
     input  integer valid_words,
+    input  logic req_block, rsp_block,
     input  logic mem_req_valid, mem_req_write,
     output logic mem_req_ready,
     input  logic [31:0] mem_req_addr, mem_req_wdata,
@@ -15,8 +16,8 @@ module memory_stub (
     logic waiting;
     logic [31:0] a [0:7], b [0:7], c [0:7];
 
-    assign mem_req_ready = !reset && !waiting;
-    assign mem_rsp_valid = !reset && waiting;
+    assign mem_req_ready = !reset && !req_block && !waiting;
+    assign mem_rsp_valid = !reset && !rsp_block && waiting;
 
     always @(posedge clk) begin
         if (reset) begin

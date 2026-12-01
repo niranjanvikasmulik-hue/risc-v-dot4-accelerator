@@ -17,7 +17,7 @@ module memory_tb;
     integer group_id = -1, cycle = 0;
 
     simt_core dut (.*);
-    memory_stub memory (.*);
+    memory_stub memory (.req_block(1'b0), .rsp_block(1'b0), .*);
     assign rom_data = rom_addr < rom_length ? rom[rom_addr[3:0]] : 16'h0000;
 
     always @(posedge clk) begin

@@ -1,0 +1,30 @@
+STALL t=45 pc=0 write=0 addr=00001000 data=00000000
+STALL t=55 pc=0 write=0 addr=00001000 data=00000000
+STALL t=65 pc=0 write=0 addr=00001000 data=00000000
+REQ case=1 t=75 pc=0 write=0 addr=00001000 data=00000000
+RESPONSE_WAIT t=85 pc=0 r1=0
+RESPONSE_WAIT t=95 pc=0 r1=0
+RESPONSE_WAIT t=105 pc=0 r1=0
+RSP case=1 t=115 pc=0 data=0000000b
+ADV case=1 sampled=116 pc=0 next_pc=1
+LOAD_WRITE case=1 sampled=116 r1=0000000b
+STALL t=135 pc=1 write=1 addr=00003000 data=0000000b
+STALL t=145 pc=1 write=1 addr=00003000 data=0000000b
+STALL t=155 pc=1 write=1 addr=00003000 data=0000000b
+REQ case=1 t=165 pc=1 write=1 addr=00003000 data=0000000b
+ADV case=1 sampled=166 pc=1 next_pc=2
+COUNTS case=1 reads=1 responses=1 stores=1 load_writes=1 advances=2
+REQ case=2 t=215 pc=0 write=0 addr=00001004 data=00000000
+ABORT t=220 pending_word=77 committed_c0=11
+RESET_CLEARED t=230 c0=11 c1=99 outstanding=0
+REQ case=3 t=265 pc=0 write=0 addr=00001000 data=00000000
+RSP case=3 t=275 pc=0 data=0000002a
+ADV case=3 sampled=276 pc=0 next_pc=1
+LOAD_WRITE case=3 sampled=276 r1=0000002a
+REQ case=3 t=295 pc=1 write=1 addr=00003000 data=0000002a
+ADV case=3 sampled=296 pc=1 next_pc=2
+COUNTS case=3 reads=1 responses=1 stores=1 load_writes=1 advances=2
+ADV case=4 sampled=346 pc=0 next_pc=1
+ADV case=4 sampled=356 pc=1 next_pc=2
+COUNTS case=4 reads=0 responses=0 stores=0 load_writes=0 advances=2
+PASS Day 19: request stalls, delayed response, reset recovery, and zero mask.
