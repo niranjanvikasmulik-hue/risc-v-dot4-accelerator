@@ -118,6 +118,10 @@ and records the single accepted tail store at length 17.
 [Day 22 runs the full SIMT regression with one documented command](simt/README.md#reproduce-the-full-simt-demo)
 and verifies the [clean-run evidence](docs/evidence/day22/README.md).
 
+[Day 23 packages the reviewer demo](docs/evidence/day23/README.md).
+[Day 24 closes the SIMT simulation sprint](docs/evidence/day24/README.md)
+with a clean acceptance run, decoded tail waveform, and follow-up experiments.
+
 ## Project files
 
 - [Two-minute demo and resume bullets](docs/demo.md)
