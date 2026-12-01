@@ -1,0 +1,112 @@
+$date
+	Tue Dec  1 15:17:08 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module simt_tb $end
+$var reg 1 ! clk $end
+$upscope $end
+$scope module simt_tb $end
+$var reg 1 " reset $end
+$upscope $end
+$scope module simt_tb $end
+$var reg 1 # start_valid $end
+$upscope $end
+$scope module simt_tb $end
+$var wire 1 $ start_ready $end
+$upscope $end
+$scope module simt_tb $end
+$var wire 16 % rom_addr [15:0] $end
+$upscope $end
+$scope module simt_tb $end
+$var wire 16 & rom_data [15:0] $end
+$upscope $end
+$scope module simt_tb $end
+$var wire 1 ' busy $end
+$upscope $end
+$scope module simt_tb $end
+$var wire 1 ( done $end
+$upscope $end
+$scope module simt_tb $end
+$var wire 1 ) fault $end
+$upscope $end
+$scope module simt_tb $end
+$scope module dut $end
+$var wire 4 * effective_mask [3:0] $end
+$upscope $end
+$upscope $end
+$scope module simt_tb $end
+$scope module dut $end
+$var wire 4 + lane_we [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 +
+bx *
+x)
+x(
+x'
+bx &
+bx %
+0$
+0#
+1"
+0!
+$end
+#5000
+b10000000000101 &
+b0 *
+0)
+0(
+0'
+b0 %
+1!
+#10000
+1#
+0!
+#15000
+1!
+#20000
+1$
+0"
+0!
+#25000
+0$
+b1111 *
+1'
+1!
+#30000
+0!
+#35000
+b101 +
+b1011001010000 &
+b101 *
+b1 %
+1!
+#40000
+0!
+#45000
+b0 +
+b1111000000000000 &
+b10 %
+1!
+#50000
+0!
+#55000
+1$
+1(
+0'
+1!
+#60000
+b0 &
+0#
+0!

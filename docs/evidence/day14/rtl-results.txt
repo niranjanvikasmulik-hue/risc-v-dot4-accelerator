@@ -1,0 +1,11 @@
+PASS full: r3=[11, 22, 33, 44], final_pc=1, fault=0
+PASS sparse: r3=[11, 99, 33, 99], final_pc=2, fault=0
+PASS zero: r3=[99, 99, 99, 99], final_pc=2, fault=0
+PASS wrap: r3=[0, 22, 33, 44], final_pc=1, fault=0
+PASS dispatch_cap: r3=[11, 99, 33, 99], final_pc=2, fault=0
+PASS alternate_registers: r0=[11, 523, 1035, 1547], final_pc=1, fault=0
+PASS illegal_reserved: r3=[99, 99, 99, 99], final_pc=0, fault=1
+PASS deferred_memory: r3=[99, 99, 99, 99], final_pc=0, fault=1
+Checked 17 instruction-edge snapshots across 8 RTL trials.
+PASS sparse: r3=[11, 99, 33, 99], final_pc=2, fault=0
+Sparse replay produced masked-add.vcd.

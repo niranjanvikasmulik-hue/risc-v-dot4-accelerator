@@ -94,6 +94,11 @@ dispatch, and memory contracts and gives a worked vector-add trace. See
 the [design report](docs/day-12-design-report.pdf) and
 [step-by-step guide](docs/day-12-step-by-step.pdf).
 
+The [Day 13 reference model](docs/evidence/day13/README.md) and
+[Day 14 masked-ADD RTL](docs/evidence/day14/README.md) now agree on the
+arithmetic cases. The [SIMT run commands](simt/README.md#run-the-arithmetic-checkpoint)
+reproduce the Python tests and the sparse-mask waveform.
+
 ## Project files
 
 - [Two-minute demo and resume bullets](docs/demo.md)

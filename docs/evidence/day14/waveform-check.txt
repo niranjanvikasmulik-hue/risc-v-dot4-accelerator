@@ -1,0 +1,6 @@
+Icarus Verilog 13.0 (stable), sparse-only replay
+Rising edge | pre PC/word/mask/lane_we | post PC/mask/done
+35 ns | 0/0x2005/0xf/0x0 | 1/0x5/0
+45 ns | 1/0x1650/0x5/0x5 | 2/0x5/0
+55 ns | 2/0xf000/0x5/0x0 | 2/0x5/1
+PASS: fresh output matched the first run. VCD events are identical after excluding its date header.

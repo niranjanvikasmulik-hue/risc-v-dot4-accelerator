@@ -50,3 +50,22 @@ The hand trace gives every active load and store address.
 
 [ISA and interface contract](isa.md) · [Hand trace](examples/vector_add_trace.md) ·
 [ROM image](examples/vector_add.hex) · [Day 12 verification](../docs/evidence/day12/README.md)
+
+## Run the arithmetic checkpoint
+
+Day 13 provides an instruction-level Python reference. Day 14 provides
+clocked SystemVerilog for ADD, SETMASK, and HALT. Run the commands below
+from the repository root with Python 3.10 or newer and Icarus on PATH.
+
+```powershell
+python -B -m unittest -v simt.tests.test_reference
+python -B -m simt.tests.test_reference
+python -B -m simt.run_rtl
+```
+
+The RTL runner compares all thirty-two lane registers and shared control
+at every instruction edge. Its output includes a short VCD for the
+sparse mask. Use the Day 14 notes to point at the portable Windows tools.
+
+[Day 13 Python evidence](../docs/evidence/day13/README.md) ·
+[Day 14 RTL evidence and Windows commands](../docs/evidence/day14/README.md)
