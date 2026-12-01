@@ -1,0 +1,31 @@
+RESET run=1 sampled_ns=26 statuses=0
+START case=0 run=1 time_ns=35
+START case=1 run=1 time_ns=35
+REQ case=1 run=1 vector=0 time_ns=45 a=80808080 b=80808080 mask=f
+REQ case=0 run=1 vector=0 time_ns=45 a=80808080 b=80808080 mask=f
+AUTO_START run=1 time_ns=55
+RSP case=1 run=1 vector=0 time_ns=75 result=65536
+REQ case=1 run=1 vector=1 time_ns=85 a=63636381 b=636363c4 mask=1
+RSP case=0 run=1 vector=0 time_ns=95 result=65536
+REQ case=0 run=1 vector=1 time_ns=105 a=63636381 b=636363c4 mask=1
+RSP case=1 run=1 vector=1 time_ns=115 result=7620
+DONE case=1 run=1 sampled_ns=116 pass=1 fail=0 requests=2 responses=2
+RSP case=0 run=1 vector=1 time_ns=155 result=7620
+DONE case=0 run=1 sampled_ns=156 pass=1 fail=0 requests=2 responses=2
+HOLD run=1 time_ns=230 serial=pass parallel=pass board_top=pass auto_starts=1
+RESET run=2 sampled_ns=256 statuses=0
+START case=1 run=2 time_ns=265
+START case=0 run=2 time_ns=265
+REQ case=0 run=2 vector=0 time_ns=275 a=80808080 b=80808080 mask=f
+REQ case=1 run=2 vector=0 time_ns=275 a=80808080 b=80808080 mask=f
+AUTO_START run=2 time_ns=285
+RSP case=1 run=2 vector=0 time_ns=305 result=65536
+REQ case=1 run=2 vector=1 time_ns=315 a=63636381 b=636363c4 mask=1
+RSP case=0 run=2 vector=0 time_ns=325 result=65536
+REQ case=0 run=2 vector=1 time_ns=335 a=63636381 b=636363c4 mask=1
+RSP case=1 run=2 vector=1 time_ns=345 result=7620
+DONE case=1 run=2 sampled_ns=346 pass=1 fail=0 requests=2 responses=2
+RSP case=0 run=2 vector=1 time_ns=385 result=7620
+DONE case=0 run=2 sampled_ns=386 pass=1 fail=0 requests=2 responses=2
+HOLD run=2 time_ns=460 serial=pass parallel=pass board_top=pass auto_starts=1
+PASS Day 18: two fresh runs in both modes and one automatic start per board reset.

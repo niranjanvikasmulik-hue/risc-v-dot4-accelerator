@@ -103,6 +103,10 @@ reproduce the Python tests and the sparse-mask waveform.
 [Day 16 runs vector add through ROM, arithmetic, and memory](docs/evidence/day16/README.md),
 including a guarded one-lane tail.
 
+[Day 17 adds the DOT4 board self-test](docs/evidence/day17/README.md).
+[Day 18 verifies reset and repeat in simulation](docs/evidence/day18/README.md).
+The [board checklist](docs/dot4-board-bring-up.md) lists the inputs for hardware bring-up.
+
 ## Project files
 
 - [Two-minute demo and resume bullets](docs/demo.md)

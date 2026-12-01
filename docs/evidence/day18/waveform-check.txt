@@ -1,0 +1,9 @@
+Parsed 1 ps Icarus VCD. Times below are rising clock edges in ns.
+Accepted manual starts: 35, 265. Board automatic starts: 55, 285.
+serial request edges: [45, 105, 275, 335]
+serial response edges and words: [(95, 65536), (155, 7620), (325, 65536), (385, 7620)]
+serial pass edges: [155, 385]
+parallel request edges: [45, 85, 275, 315]
+parallel response edges and words: [(75, 65536), (115, 7620), (305, 65536), (345, 7620)]
+parallel pass edges: [115, 345]
+PASS: reset at the 245 ns edge clears prior PASS. Both modes and board top finish the second run with sticky PASS.

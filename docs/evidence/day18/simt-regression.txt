@@ -1,0 +1,45 @@
+length-4: group=0 pc=0 R 0x00001000 = 0x00000001
+length-4: group=0 pc=0 R 0x00001004 = 0x00000002
+length-4: group=0 pc=0 R 0x00001008 = 0x00000003
+length-4: group=0 pc=0 R 0x0000100c = 0x00000004
+length-4: group=0 pc=1 R 0x00002000 = 0x0000000a
+length-4: group=0 pc=1 R 0x00002004 = 0x00000014
+length-4: group=0 pc=1 R 0x00002008 = 0x0000001e
+length-4: group=0 pc=1 R 0x0000200c = 0x00000028
+length-4: group=0 pc=3 W 0x00003000 = 0x0000000b
+length-4: group=0 pc=3 W 0x00003004 = 0x00000016
+length-4: group=0 pc=3 W 0x00003008 = 0x00000021
+length-4: group=0 pc=3 W 0x0000300c = 0x0000002c
+PASS length-4: reads=8 stores=4 C=[11, 22, 33, 44, 99, 99, 99, 99]
+length-5: group=0 pc=0 R 0x00001000 = 0x00000001
+length-5: group=0 pc=0 R 0x00001004 = 0x00000002
+length-5: group=0 pc=0 R 0x00001008 = 0x00000003
+length-5: group=0 pc=0 R 0x0000100c = 0x00000004
+length-5: group=0 pc=1 R 0x00002000 = 0x0000000a
+length-5: group=0 pc=1 R 0x00002004 = 0x00000014
+length-5: group=0 pc=1 R 0x00002008 = 0x0000001e
+length-5: group=0 pc=1 R 0x0000200c = 0x00000028
+length-5: group=0 pc=3 W 0x00003000 = 0x0000000b
+length-5: group=0 pc=3 W 0x00003004 = 0x00000016
+length-5: group=0 pc=3 W 0x00003008 = 0x00000021
+length-5: group=0 pc=3 W 0x0000300c = 0x0000002c
+length-5: group=1 pc=0 R 0x00001010 = 0x00000005
+length-5: group=1 pc=1 R 0x00002010 = 0x00000032
+length-5: group=1 pc=3 W 0x00003010 = 0x00000037
+PASS length-5: reads=10 stores=5 C=[11, 22, 33, 44, 55, 99, 99, 99]
+wrap-length-5: group=0 pc=0 R 0x00001000 = 0xffffffff
+wrap-length-5: group=0 pc=0 R 0x00001004 = 0x80000000
+wrap-length-5: group=0 pc=0 R 0x00001008 = 0x00000003
+wrap-length-5: group=0 pc=0 R 0x0000100c = 0x00000004
+wrap-length-5: group=0 pc=1 R 0x00002000 = 0x00000001
+wrap-length-5: group=0 pc=1 R 0x00002004 = 0x80000000
+wrap-length-5: group=0 pc=1 R 0x00002008 = 0x0000001e
+wrap-length-5: group=0 pc=1 R 0x0000200c = 0x00000028
+wrap-length-5: group=0 pc=3 W 0x00003000 = 0x00000000
+wrap-length-5: group=0 pc=3 W 0x00003004 = 0x00000000
+wrap-length-5: group=0 pc=3 W 0x00003008 = 0x00000021
+wrap-length-5: group=0 pc=3 W 0x0000300c = 0x0000002c
+wrap-length-5: group=1 pc=0 R 0x00001010 = 0xfffffffe
+wrap-length-5: group=1 pc=1 R 0x00002010 = 0x00000005
+wrap-length-5: group=1 pc=3 W 0x00003010 = 0x00000003
+PASS wrap-length-5: reads=10 stores=5 C=[0, 0, 33, 44, 3, 99, 99, 99]
