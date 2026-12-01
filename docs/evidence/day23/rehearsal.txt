@@ -1,0 +1,12 @@
+Rehearsal from the existing repository and a fresh launcher run.
+1. Opened the architecture, run command, and original evidence.
+2. All 20 displayed RESULT words match the archived and fresh length-17 RTL logs.
+3. Group 4 has base 16, effective mask 0x1, and one store at PC 3 to 0x3040.
+4. The live launcher output shows eight passing stages and three matching tables.
+
+Narration allowance at an estimated 130 words per minute:
+0:00-0:25 Architecture: 45 words, 21 s estimated in 25 s.
+0:25-0:55 Correct length-17 output: 45 words, 21 s estimated in 30 s.
+0:55-1:30 Explain the masked tail: 55 words, 25 s estimated in 35 s.
+1:30-2:00 Show reproducibility: 47 words, 22 s estimated in 30 s.
+Total: 192 words, about 89 s of narration, with the rest of two minutes reserved for opening the evidence.

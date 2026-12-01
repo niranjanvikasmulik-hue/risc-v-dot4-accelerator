@@ -1,19 +1,54 @@
 # Four-lane SIMT core
 
-Day 12 defines the simulator-first core for one warp of four lanes. A shared
-instruction stream operates on independent 32-bit register values in lanes
-0 through 3. The first kernel computes five vector additions in two
-dispatches and leaves the three inactive output slots untouched.
+This single-warp SystemVerilog core executes a shared 16-bit instruction
+stream across four independent 32-bit register banks. An effective mask
+selects which lanes write registers or access memory. A single data port
+serializes the selected lane accesses.
+
+The vector-add demo checks seeded lengths **1, 3, 4, 5, and 17** against
+Python, including overflow, guard words, stalls, and reset recovery.
+The 17-element case uses five dispatches. Its final group writes one
+word, at `0x3040`, with effective mask `0x1`.
+
+[Two-minute demo and resume bullet](demo.md) ·
+[Reproduce the full SIMT demo](#reproduce-the-full-simt-demo)
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    Host["Dispatch: group base, mask, A/B/C bases"] --> Ctrl["Shared PC, decode and mask control"]
-    Ctrl -->|"16-bit word address"| ROM["Instruction ROM"]
+    Host["Dispatch<br/>group base, A/B/C bases, dispatch mask"] --> Ctrl["Shared PC and instruction decode"]
+    Ctrl -->|"word PC"| ROM["16-bit instruction ROM"]
     ROM -->|"instruction word"| Ctrl
-    Ctrl --> Lanes["4 lanes × 8 registers × 32 bits"]
-    Lanes -->|"one enabled lane at a time"| Mem["Single 32-bit data memory port"]
-    Mem -->|"read writeback"| Lanes
+    Ctrl --> Mask["Effective mask<br/>dispatch AND program mask"]
+    Ctrl -->|"decoded operation"| Lanes["Four lane register banks<br/>8 × 32-bit registers per lane"]
+    Mask -->|"lane enables"| Lanes
+    Mask -->|"select pending lanes"| Mem["Serialized data port<br/>one outstanding read"]
+    Lanes -->|"address and store data"| Mem
+    Mem -->|"read response"| Lanes
+    AB["A and B input words"] -->|"read data"| Mem
+    Mem -->|"accepted stores"| C["C output words<br/>guard words preserved"]
 ```
+
+## Verified vector-add results
+
+These are Icarus Verilog **simulation cycles**, summed from accepted start
+to HALT for each dispatch. The baseline stub accepts requests when idle
+and presents each read response on the next edge. Both test block controls
+are low.
+
+| Vector length | Groups | Final mask | Simulated cycles | Reads | Stores |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| 1 | 1 | 0x1 | 10 | 2 | 1 |
+| 3 | 1 | 0x7 | 20 | 6 | 3 |
+| 4 | 1 | 0xf | 25 | 8 | 4 |
+| 5 | 2 | 0x1 | 35 | 10 | 5 |
+| 17 | 5 | 0x1 | 110 | 34 | 17 |
+
+[Cycle CSV](../docs/evidence/day21/cycles.csv) ·
+[Length-17 waveform](../docs/evidence/day20/length-17-tail.png) ·
+[Raw accepted tail events](../docs/evidence/day20/length-17-tail.log) ·
+[Python oracle](reference.py) · [Python checks](tests/test_reference.py) and [vector checks](tests/test_vector_add.py)
 
 ## Execution contract
 
@@ -69,8 +104,7 @@ python -B -m simt.run_demo --tool-dir $sim
 
 The launcher generates ROM and fixture copies, runs eight checks, and compares
 three CSVs with the tracked evidence after normalizing line endings. Logs,
-versions, and generated tables
-are under `build/simt/demo/`. It returns an error status if a stage or CSV
+versions, and generated tables are under `build/simt/demo/`. It returns an error status if a stage or CSV
 check fails. Python dependencies are all in the standard library.
 
 [Detailed clean-run evidence](../docs/evidence/day22/README.md)
