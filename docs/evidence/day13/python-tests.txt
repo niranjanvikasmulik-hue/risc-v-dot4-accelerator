@@ -1,0 +1,8 @@
+test_decode_and_mask (simt.tests.test_reference.ReferenceTests.test_decode_and_mask) ... ok
+test_directed_programs (simt.tests.test_reference.ReferenceTests.test_directed_programs) ... ok
+test_lifecycle (simt.tests.test_reference.ReferenceTests.test_lifecycle) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
