@@ -141,3 +141,11 @@ sparse mask. Use the Day 14 notes to point at the portable Windows tools.
 [Day 20 seeded vector-length checks](../docs/evidence/day20/README.md)
 
 [Day 21 cycle and lane metrics](../docs/evidence/day21/README.md)
+
+## Two-warp simulation
+
+An extension adds two independent four-lane contexts and a shared
+round-robin data port. Run `python -B -m simt.run_two_warp` with Icarus
+on PATH, or pass the same Windows `--tool-dir` as in the baseline demo.
+[Design and model](two-warp-contract.md) ·
+[RTL verification, waveform, and run commands](../docs/evidence/day26/README.md)

@@ -1,4 +1,4 @@
-# Day 1–24 verification archive
+# Day 1–26 verification archive
 
 These files record the completed simulation runs and SIMT design checks. The `dayNN-linux-tool-versions.txt` files record the Alpine guest tool versions. The Windows Icarus log uses `$WORKSPACE` in place of the local folder path. VCD files record simulator signals over time and can be opened in a waveform viewer such as GTKWave.
 
@@ -28,6 +28,8 @@ These files record the completed simulation runs and SIMT design checks. The `da
 | [Day 22](day22/) | Clean run of the one-command SIMT launcher, dependencies, and exact table checks |
 | [Day 23](day23/) | Reviewer diagram, timed SIMT demo, and evidence-backed resume bullet |
 | [Day 24](day24/) | Final clean acceptance, decoded tail, and follow-up experiments |
+| [Day 25](day25/) | Two-warp port contract, Python assertions, and predicted edge trace |
+| [Day 26](day26/) | Two-warp RTL, five matched traces, held-request waveform, and baseline regression |
 
 The `firmware/` folders contain the RISC-V assembly output for Days 4 through 8. The `fw.hex` file is the simulation ROM image. The `fw.lst` file contains the disassembly. The ELF, object file, and raw binary come from the same firmware build as the ROM image in each folder.
 

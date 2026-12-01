@@ -1,0 +1,5 @@
+PASS dual_add: elapsed=34 samples=35 reads=12 stores=6 blocked=0 responses=12
+PASS held_request: elapsed=16 samples=17 reads=2 stores=2 blocked=5 responses=2
+PASS reset_drain: elapsed=13 samples=14 reads=3 stores=2 blocked=0 responses=2
+PASS fault_and_zero: elapsed=5 samples=6 reads=0 stores=0 blocked=0 responses=0
+PASS held_store: elapsed=11 samples=12 reads=2 stores=2 blocked=3 responses=2

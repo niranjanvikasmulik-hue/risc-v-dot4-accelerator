@@ -1,0 +1,783 @@
+$date
+	Tue Dec  1 20:29:35 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module two_warp_tb $end
+$var reg 1 ! clk $end
+$upscope $end
+$scope module two_warp_tb $end
+$var reg 1 " reset $end
+$upscope $end
+$scope module two_warp_tb $end
+$var reg 2 # start_valid [1:0] $end
+$upscope $end
+$scope module two_warp_tb $end
+$var wire 2 $ start_ready [1:0] $end
+$upscope $end
+$scope module two_warp_tb $end
+$var wire 32 % rom_addr [31:0] $end
+$upscope $end
+$scope module two_warp_tb $end
+$var wire 2 & done [1:0] $end
+$upscope $end
+$scope module two_warp_tb $end
+$var reg 1 ' req_block $end
+$upscope $end
+$scope module two_warp_tb $end
+$var reg 1 ( rsp_block $end
+$upscope $end
+$scope module two_warp_tb $end
+$scope module dut $end
+$var wire 64 ) a_base [63:0] $end
+$var wire 64 * b_base [63:0] $end
+$var wire 64 + c_base [63:0] $end
+$var wire 1 ! clk $end
+$var wire 8 , dispatch_mask [7:0] $end
+$var wire 64 - group_base [63:0] $end
+$var wire 1 . mem_req_valid $end
+$var wire 1 / mem_rsp_ready $end
+$var wire 1 " reset $end
+$var wire 32 0 rom_data [31:0] $end
+$var wire 2 1 start_valid [1:0] $end
+$var wire 2 2 warp_rsp_valid [1:0] $end
+$var wire 2 3 warp_rsp_ready [1:0] $end
+$var wire 2 4 warp_req_write [1:0] $end
+$var wire 64 5 warp_req_wdata [63:0] $end
+$var wire 2 6 warp_req_valid [1:0] $end
+$var wire 2 7 warp_req_ready [1:0] $end
+$var wire 64 8 warp_req_addr [63:0] $end
+$var wire 2 9 start_ready [1:0] $end
+$var wire 32 : rom_addr [31:0] $end
+$var wire 1 ; mem_rsp_valid $end
+$var wire 32 < mem_rsp_rdata [31:0] $end
+$var wire 1 = mem_req_write $end
+$var wire 32 > mem_req_wdata [31:0] $end
+$var wire 1 ? mem_req_ready $end
+$var wire 32 @ mem_req_addr [31:0] $end
+$var wire 1 A grant $end
+$var wire 2 B fault [1:0] $end
+$var wire 2 C done [1:0] $end
+$var wire 2 D busy [1:0] $end
+$var reg 1 E held $end
+$var reg 1 F held_owner $end
+$var reg 1 G prefer $end
+$var reg 1 H read_owner $end
+$var reg 1 I read_pending $end
+$scope begin context_core[0] $end
+$var parameter 2 J warp $end
+$scope module core $end
+$var wire 32 K a_base [31:0] $end
+$var wire 32 L b_base [31:0] $end
+$var wire 32 M c_base [31:0] $end
+$var wire 1 ! clk $end
+$var wire 4 N dispatch_mask [3:0] $end
+$var wire 4 O effective_mask [3:0] $end
+$var wire 32 P group_base [31:0] $end
+$var wire 1 Q is_add $end
+$var wire 1 R is_memory $end
+$var wire 1 S is_setmask $end
+$var wire 1 T lane_complete $end
+$var wire 1 U mem_req_ready $end
+$var wire 1 V mem_req_valid $end
+$var wire 1 W mem_req_write $end
+$var wire 1 X mem_rsp_ready $end
+$var wire 1 Y mem_rsp_valid $end
+$var wire 4 Z remaining [3:0] $end
+$var wire 1 " reset $end
+$var wire 16 [ rom_data [15:0] $end
+$var wire 1 \ start_ready $end
+$var wire 1 ] start_valid $end
+$var wire 3 ^ right [2:0] $end
+$var wire 4 _ opcode [3:0] $end
+$var wire 32 ` mem_rsp_rdata [31:0] $end
+$var wire 32 a mem_req_wdata [31:0] $end
+$var wire 32 b mem_req_addr [31:0] $end
+$var wire 3 c left [2:0] $end
+$var wire 4 d lane_we [3:0] $end
+$var wire 3 e dest [2:0] $end
+$var parameter 16 f HALT_WORD $end
+$var parameter 4 g OP_ADD $end
+$var parameter 4 h OP_LD_A $end
+$var parameter 4 i OP_LD_B $end
+$var parameter 4 j OP_SETMASK $end
+$var parameter 4 k OP_ST_C $end
+$var reg 32 l a_base_q [31:0] $end
+$var reg 32 m b_base_q [31:0] $end
+$var reg 1 n busy $end
+$var reg 32 o c_base_q [31:0] $end
+$var reg 4 p dispatch_mask_q [3:0] $end
+$var reg 1 q done $end
+$var reg 1 r fault $end
+$var reg 32 s group_q [31:0] $end
+$var reg 32 t memory_base [31:0] $end
+$var reg 2 u memory_lane [1:0] $end
+$var reg 3 v memory_reg [2:0] $end
+$var reg 1 w memory_write $end
+$var reg 4 x pending [3:0] $end
+$var reg 4 y program_mask [3:0] $end
+$var reg 16 z rom_addr [15:0] $end
+$var reg 2 { state [1:0] $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 | lane [31:0] $end
+$scope begin $ivl_for_loop1 $end
+$var integer 32 } reg_index [31:0] $end
+$upscope $end
+$upscope $end
+$scope begin $ivl_for_loop2 $end
+$var integer 32 ~ lane [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope begin context_core[1] $end
+$var parameter 2 !" warp $end
+$scope module core $end
+$var wire 32 "" a_base [31:0] $end
+$var wire 32 #" b_base [31:0] $end
+$var wire 32 $" c_base [31:0] $end
+$var wire 1 ! clk $end
+$var wire 4 %" dispatch_mask [3:0] $end
+$var wire 4 &" effective_mask [3:0] $end
+$var wire 32 '" group_base [31:0] $end
+$var wire 1 (" is_add $end
+$var wire 1 )" is_memory $end
+$var wire 1 *" is_setmask $end
+$var wire 1 +" lane_complete $end
+$var wire 1 ," mem_req_ready $end
+$var wire 1 -" mem_req_valid $end
+$var wire 1 ." mem_req_write $end
+$var wire 1 /" mem_rsp_ready $end
+$var wire 1 0" mem_rsp_valid $end
+$var wire 4 1" remaining [3:0] $end
+$var wire 1 " reset $end
+$var wire 16 2" rom_data [15:0] $end
+$var wire 1 3" start_ready $end
+$var wire 1 4" start_valid $end
+$var wire 3 5" right [2:0] $end
+$var wire 4 6" opcode [3:0] $end
+$var wire 32 7" mem_rsp_rdata [31:0] $end
+$var wire 32 8" mem_req_wdata [31:0] $end
+$var wire 32 9" mem_req_addr [31:0] $end
+$var wire 3 :" left [2:0] $end
+$var wire 4 ;" lane_we [3:0] $end
+$var wire 3 <" dest [2:0] $end
+$var parameter 16 =" HALT_WORD $end
+$var parameter 4 >" OP_ADD $end
+$var parameter 4 ?" OP_LD_A $end
+$var parameter 4 @" OP_LD_B $end
+$var parameter 4 A" OP_SETMASK $end
+$var parameter 4 B" OP_ST_C $end
+$var reg 32 C" a_base_q [31:0] $end
+$var reg 32 D" b_base_q [31:0] $end
+$var reg 1 E" busy $end
+$var reg 32 F" c_base_q [31:0] $end
+$var reg 4 G" dispatch_mask_q [3:0] $end
+$var reg 1 H" done $end
+$var reg 1 I" fault $end
+$var reg 32 J" group_q [31:0] $end
+$var reg 32 K" memory_base [31:0] $end
+$var reg 2 L" memory_lane [1:0] $end
+$var reg 3 M" memory_reg [2:0] $end
+$var reg 1 N" memory_write $end
+$var reg 4 O" pending [3:0] $end
+$var reg 4 P" program_mask [3:0] $end
+$var reg 16 Q" rom_addr [15:0] $end
+$var reg 2 R" state [1:0] $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 S" lane [31:0] $end
+$scope begin $ivl_for_loop1 $end
+$var integer 32 T" reg_index [31:0] $end
+$upscope $end
+$upscope $end
+$scope begin $ivl_for_loop2 $end
+$var integer 32 U" lane [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b101 B"
+b10 A"
+b100 @"
+b11 ?"
+b1 >"
+b1111000000000000 ="
+b1 !"
+b101 k
+b10 j
+b100 i
+b11 h
+b1 g
+b1111000000000000 f
+b0 J
+$end
+#0
+$dumpvars
+b0 U"
+b0 T"
+b0 S"
+bx R"
+bx Q"
+bx P"
+bx O"
+xN"
+bx M"
+b11 L"
+bx K"
+bx J"
+xI"
+xH"
+bx G"
+bx F"
+xE"
+bx D"
+bx C"
+bx <"
+b0 ;"
+bx :"
+bx 9"
+bx 8"
+bx 7"
+bx 6"
+bx 5"
+04"
+03"
+bx 2"
+b0xxx 1"
+00"
+0/"
+x."
+0-"
+0,"
+0+"
+x*"
+x)"
+x("
+b100 '"
+bx &"
+b1 %"
+b11000000000000 $"
+b10000000000000 #"
+b1000000000000 ""
+b0 ~
+b0 }
+b0 |
+bx {
+bx z
+bx y
+bx x
+xw
+bx v
+b11 u
+bx t
+bx s
+xr
+xq
+bx p
+bx o
+xn
+bx m
+bx l
+bx e
+b0 d
+bx c
+bx b
+bx a
+bx `
+bx _
+bx ^
+0]
+0\
+bx [
+b0xxx Z
+0Y
+0X
+xW
+0V
+0U
+0T
+xS
+xR
+xQ
+b0 P
+bx O
+b1 N
+b11000000000000 M
+b10000000000000 L
+b1000000000000 K
+xI
+xH
+xG
+xF
+xE
+bx D
+bx C
+bx B
+xA
+bx @
+0?
+bx >
+x=
+bx <
+0;
+bx :
+b0 9
+bx 8
+b0 7
+b0 6
+bx 5
+bx 4
+b0 3
+b0 2
+b0 1
+bx 0
+0/
+0.
+b10000000000000000000000000000000000 -
+b10001 ,
+b1100000000000000000000000000000011000000000000 +
+b1000000000000000000000000000000010000000000000 *
+b100000000000000000000000000000001000000000000 )
+0(
+0'
+bx &
+bx %
+b0 $
+b0 #
+1"
+0!
+$end
+#5000
+1)"
+1R
+0("
+0*"
+b0 5"
+b0 :"
+b1 <"
+b11 6"
+0Q
+0S
+b0 ^
+b0 c
+b1 e
+b11001000000000 2"
+b11 _
+b11001000000000 [
+b110010000000000011001000000000 0
+b1100 @
+b110000000000000000000000000000001100 8
+b1100 b
+b0 >
+b0 5
+b1100 9"
+b0 a
+b0 Z
+b0 O
+b0 B
+b0 &
+b0 C
+b0 D
+b0 8"
+0=
+b0 4
+b0 1"
+b0 &"
+b0 %
+b0 :
+1A
+0r
+0q
+0n
+0W
+0w
+b0 v
+b0 t
+b0 x
+b0 {
+b0 o
+b0 m
+b0 l
+b0 s
+b1111 y
+b0 p
+b0 z
+0I"
+0H"
+0E"
+0."
+0N"
+b0 M"
+b0 K"
+b0 O"
+b0 R"
+b0 F"
+b0 D"
+b0 C"
+b0 J"
+b1111 P"
+b0 G"
+b0 Q"
+0H
+0I
+0F
+0E
+0G
+b0 <
+b0 `
+b0 7"
+b100 S"
+b1000 T"
+b100 |
+b1000 }
+1!
+#10000
+b11 $
+b11 9
+1?
+1\
+13"
+14"
+0"
+b10 #
+b10 1
+0!
+#15000
+b11100 @
+b1110000000000000000000000000000001100 8
+b1 $
+b1 9
+b11100 9"
+03"
+b10 D
+b1 &"
+1E"
+b11000000000000 F"
+b10000000000000 D"
+b1000000000000 C"
+b100 J"
+b1 G"
+b1000 T"
+b100 S"
+1!
+#20000
+04"
+b0 #
+b0 1
+0!
+#25000
+1,"
+b10 7
+1.
+b10 6
+1-"
+b1000000010000 @
+b100000001000000000000000000000000000000001100 8
+b0 L"
+b0 1"
+b1 R"
+b1000000010000 9"
+b1000000000000 K"
+b1 M"
+b1 O"
+1!
+#30000
+0,"
+b0 7
+0?
+1'
+0!
+#35000
+1F
+1E
+1!
+#40000
+1]
+b1 #
+b1 1
+0!
+#45000
+b0 $
+b0 9
+0\
+b11 D
+b1 O
+1n
+b11000000000000 o
+b10000000000000 m
+b1000000000000 l
+b1 p
+b1000 }
+b100 |
+1!
+#50000
+0]
+b0 #
+b0 1
+0!
+#55000
+b11 6
+1V
+b100000001000000000000000000000001000000000000 8
+b0 u
+b0 Z
+b1 {
+b1000000000000 b
+b1000000000000 t
+b1 v
+b1 x
+1!
+#60000
+0!
+#65000
+1!
+#70000
+0!
+#75000
+1!
+#80000
+1,"
+b10 7
+1?
+0'
+0!
+#85000
+1+"
+10"
+0,"
+b10 2
+0.
+1/
+b1000000000000 @
+b0 7
+b1 6
+b10 3
+0A
+0?
+1;
+0-"
+1/"
+1H
+1I
+0E
+b1000101011 <
+b1000101011 `
+b1000101011 7"
+b10 R"
+1!
+#90000
+0+"
+00"
+b0 2
+0;
+1(
+0!
+#95000
+1!
+#100000
+0!
+#105000
+1!
+#110000
+0!
+#115000
+1!
+#120000
+1+"
+10"
+b10 2
+1;
+0(
+0!
+#125000
+b101 6"
+b101001000000000 2"
+b1010010000000000011001000000000 0
+1U
+b100000001110000000000000000000001000000000000 8
+b1 7
+00"
+b1000000011100 9"
+b0 2
+0+"
+1.
+0/
+b0 3
+1?
+0;
+b10000000000000000 %
+b10000000000000000 :
+0/"
+b11 L"
+0I
+b1 Q"
+b0 R"
+b0 O"
+1!
+#130000
+0!
+#135000
+b1000101011 >
+b100010101100000000000000000000000000000000 5
+1T
+b1000101011 8"
+b11000000010000 @
+0U
+1Y
+1=
+1A
+b0 7
+b1 2
+0.
+1/
+b10 6
+b1 3
+1-"
+b1100000001000000000000000000000001000000000000 8
+b10 4
+b0 L"
+b0 1"
+0?
+1;
+0V
+1X
+b1 R"
+b11000000010000 9"
+b11000000000000 K"
+1."
+1N"
+b1 O"
+b11111111111111111111111111111111 <
+b11111111111111111111111111111111 `
+b11111111111111111111111111111111 7"
+0H
+1I
+1G
+b10 {
+1!
+#140000
+0!
+#145000
+1+"
+b101 _
+b101001000000000 [
+b1010010000000000101001000000000 0
+b1100000001000000000000000000000001000000001100 8
+1,"
+b1000000001100 b
+b10 7
+0Y
+0T
+b0 2
+b0 3
+1.
+0/
+b10000000000000001 %
+b10000000000000001 :
+0X
+b11 u
+1?
+0;
+b1 z
+b0 {
+b0 x
+0I
+1!
+#150000
+0!
+#155000
+1T
+0)"
+b0 <"
+b1111 6"
+1U
+b1111000000000000 2"
+b11110000000000000101001000000000 0
+0,"
+b11111111111111111111111111111111 5
+b0 8"
+b11111111111111111111111111111111 >
+b1 7
+b11000000000000 @
+b11111111111111111111111111111111 a
+0+"
+b11000000011100 9"
+0A
+1.
+b1 6
+b100000000000000001 %
+b100000000000000001 :
+0-"
+b11 L"
+1V
+b1100000001110000000000000000000011000000000000 8
+b11 4
+b0 u
+b0 Z
+b10 Q"
+b0 R"
+b0 O"
+0G
+b1 {
+b11000000000000 b
+b11000000000000 t
+1W
+1w
+b1 x
+1!
+#160000
+0!
+#165000
+0R
+b0 e
+b1111 _
+b1111000000000000 [
+0U
+b0 >
+b0 5
+b11110000000000001111000000000000 0
+b0 7
+b11000000001100 @
+b1100000001110000000000000000000011000000001100 8
+b0 a
+0T
+b11000000001100 b
+0.
+b0 6
+b10 $
+b10 9
+b100000000000000010 %
+b100000000000000010 :
+0V
+b11 u
+b10 &
+b10 C
+13"
+b1 D
+b10 z
+b0 {
+b0 x
+1G
+1H"
+0E"
+1!
+#170000
+0!
+#175000
+b11 $
+b11 9
+b11 &
+b11 C
+1\
+b0 D
+1q
+0n
+1!
+#176000
